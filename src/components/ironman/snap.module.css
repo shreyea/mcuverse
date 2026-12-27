@@ -1,0 +1,30 @@
+/* A burning field at dusk, then a lake in the morning. */
+.snap { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; color: #fff; --focus: #fff;
+  background: radial-gradient(ellipse 60% 50% at 50% 74%, #ffb35c, #0000 72%), radial-gradient(ellipse 90% 60% at 20% 20%, #1c1220cc, #0000), radial-gradient(ellipse 80% 50% at 85% 25%, #251426cc, #0000), var(--grain), linear-gradient(#130c18, #4b1a20 38%, #b2431d 70%, #e98a35 86%, #3a1310); }
+.army { position: absolute; inset: 0; pointer-events: none; }
+.dawn { position: absolute; inset: 0; opacity: 0; background: linear-gradient(#7fa0ae, #cfd8cf 14%, #f1dfbf 23.500%, #7d9c9e 24%, #37565f 62%, #1b3038); }
+.dawn::before { content: ""; position: absolute; inset: 12% 0 76%; background: #34504a; clip-path: polygon(0 60%, 8% 32%, 15% 48%, 24% 14%, 34% 46%, 45% 30%, 55% 52%, 66% 20%, 77% 44%, 88% 12%, 100% 40%, 100% 100%, 0 100%); }
+.dawn i { position: absolute; inset: 24% 0 0; background: repeating-linear-gradient(#ffffff1f 0 2px, #0000 2px 15px); mask: radial-gradient(ellipse 46% 100% at 50% 0, #000, #0000); }
+.snap[data-stage="after"] .dawn { opacity: 1; }
+.hand { position: absolute; left: 50%; bottom: 0; height: 88%; aspect-ratio: 520 / 800; translate: -50% 0; }
+.glove { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 34px #000c); }
+.glove [data-stone], .glove [data-veins] { mix-blend-mode: screen; }
+.snap[data-stage="after"] .hand, .snap[data-stage="after"] .words { visibility: hidden; }
+.ring { position: absolute; left: calc(50% - 90px); top: 28%; width: 220px; height: 220px; margin: -110px; border-radius: 50%; opacity: 0; border: 10px solid #fff; box-shadow: 0 0 60px #ffe9b0, inset 0 0 60px #b9a2ff; }
+.flash { position: absolute; inset: 0; opacity: 0; background: #fff; pointer-events: none; }
+.words { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 6vw; font: 900 clamp(38px, 8vw, 132px)/.9 var(--font-industrial); text-shadow: 0 4px 30px #000; pointer-events: none; }
+.words span { opacity: 0; } .words span:nth-child(2) { align-self: end; margin-bottom: 12vh; } .words span:nth-child(3) { max-width: 4.2ch; }
+.before { position: absolute; left: 0; right: 0; bottom: 9%; display: grid; justify-items: center; gap: 16px; }
+.before p { font: 900 clamp(44px, 9vw, 150px)/.9 var(--font-industrial); text-align: center; text-shadow: 0 6px 40px #000; margin-bottom: 8vh; }
+.snap button { min-height: 56px; padding: 12px 38px; border: 3px solid #ffd363; background: #a3121a; color: #fff; font: 900 clamp(24px, 2.4vw, 36px)/1 var(--font-industrial); }
+.snap button:hover { background: #ffd363; color: #230407; }
+.before button { font-size: clamp(34px, 4vw, 58px); padding: 16px 64px; }
+.before label { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 0 16px; background: #130c18; font-weight: 600; font-size: 18px; cursor: pointer; } .before input { width: 22px; height: 22px; accent-color: #ffd363; }
+.gate { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 24px; padding: var(--gutter); text-align: center; background: #130c18a6; } .gate p { max-width: 16ch; font: 900 clamp(38px, 6vw, 92px)/.95 var(--font-industrial); }
+.after { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 30px var(--gutter); text-align: center; animation: arrive 1.6s both; }
+.after svg { width: min(500px, 88vw); } .after p { max-width: 52ch; font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; text-shadow: 0 1px 12px #10242c, 0 0 3px #10242c; }
+.after .heart { max-width: none; font: 900 clamp(32px, 5vw, 76px)/1 var(--font-industrial); } .after .three { font: 400 clamp(26px, 2.6vw, 40px)/1.2 var(--font-drafting); }
+@keyframes arrive { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: no-preference) { .snap[data-stage="before"] .hand { visibility: hidden; } .glove [data-stone] { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .after { animation: none; } .snap[data-stage="before"] .hand { visibility: hidden; } }
+@media (max-width: 760px) { .words { flex-direction: column; justify-content: start; align-items: center; gap: 4px; padding-top: 74px; font-size: 15vw; } .words span:nth-child(n) { align-self: auto; margin: 0; max-width: none; } .hand { height: 62%; } .ring { top: 52%; left: calc(50% - 60px); } }

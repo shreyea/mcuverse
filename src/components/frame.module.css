@@ -1,0 +1,40 @@
+/* Shared frame. Each world recolours it with --frame-ink / --frame-ground / --frame-accent. */
+.nav { position: absolute; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--gutter); color: var(--frame-ink); font: 600 17px/1 var(--font-ui); }
+.nav nav { background: var(--nav-ground, none); padding-inline: 8px; margin-right: -8px; display: flex; gap: clamp(2px, 1.5vw, 20px); }
+.nav nav a { padding: 14px 8px; text-decoration: none; text-underline-offset: 7px; text-decoration-thickness: 3px; }
+.nav nav a:hover, .nav nav a[aria-current] { text-decoration-line: underline; text-decoration-color: var(--frame-accent); }
+.brand { display: grid; padding: 7px 10px 8px; background: var(--frame-ink); color: var(--frame-ground); font: 400 15px/.95 var(--font-masthead); text-decoration: none; }
+.brand span + span { padding-left: .6em; }
+.brand:hover { background: var(--frame-accent); color: #000; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 2; padding: 14px; background: #fff; color: #000; }
+.skip:focus { top: 12px; }
+.footer { position: relative; z-index: 2; background: var(--frame-ground); color: var(--frame-ink); padding-bottom: 32px; }
+.footer p { max-width: 74ch; margin: 28px var(--gutter) 0; font: 400 15px/1.55 var(--font-ui-body); }
+.next { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 24px; padding: clamp(28px, 5vw, 64px) var(--gutter); background: var(--frame-accent); color: #0c0c0d; text-decoration: none; }
+.next span { grid-column: 1 / -1; font: 600 20px/1.3 var(--font-ui); }
+.next strong { font: 400 clamp(32px, 7vw, 100px)/1 var(--font-masthead); }
+.next svg { width: clamp(56px, 10vw, 150px); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.next:hover svg { transform: translateX(12px); }
+.short { display: none; }
+@media (max-width: 560px) {
+  .short { display: inline; } .long { display: none; }
+  .nav { font-size: 16px; gap: 4px; }
+  .nav nav { padding-inline: 4px; margin-right: -4px; } .nav nav a { padding-inline: 4px; }
+  .brand { font-size: 12px; }
+  .next svg { display: none; }
+}
+/* Page turn: ink panels sweep off as a world opens. */
+.turn { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden; }
+.turn i { background: #0c0c0d; transform: scaleY(0); transform-origin: top; animation: turn .6s cubic-bezier(.7, 0, .2, 1) backwards; }
+.turn i:nth-child(2) { animation-delay: .06s; transform-origin: bottom; }
+.turn i:nth-child(3) { animation-delay: .12s; }
+.turn i:nth-child(4) { animation-delay: .18s; transform-origin: bottom; }
+@keyframes turn { from { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .turn { display: none; } }
+
+/* Spoiler shield: takes its colours from whatever world it sits in. */
+.spoiler { padding: 12px 14px 14px; border: 2px dashed; background: repeating-linear-gradient(-45deg, #0000 0 10px, #80808026 10px 20px); pointer-events: auto; }
+.spoiler p { margin: 0; }
+.spoiler div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; justify-content: inherit; }
+.spoiler button { min-height: 44px; padding: 8px 14px; border: 2px solid; background: none; color: inherit; font: inherit; font-weight: 700; }
+.spoiler button:hover { background: #80808059; }

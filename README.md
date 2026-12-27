@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Splash Page
 
-## Getting Started
+An unofficial MCU fan archive where every section is its own universe. This is the prototype.
 
-First, run the development server:
+| Route | World |
+|---|---|
+| `/` | A comic cover that tears open as you scroll |
+| `/timeline` | All 39 films on one thread, in release or story order. `/timeline#film-slug` opens a file |
+| `/heroes/iron-man` | A blueprint that assembles into a suit, 19 armours, his whole file, and the snap |
+| `/heroes/doctor-strange` | A folding city, and portals you draw yourself |
+| `/heroes/spider-man` | A swing down an avenue at dusk, and a web you can pull |
+| `/heroes/captain-america` | A wall of 1940s posters, and a shield to ricochet |
+| `/jarvis` | J.A.R.V.I.S., who answers from the site's own archive |
+| `/assemble`, `/assemble/<film>` | A shawarma shop after the battle: a booth for every film, posts as kitchen tickets |
+| `/mixtape` | 187 songs on a 3D cassette you wind by hand, and a tape you can make and send. `/mixtape#film-slug` loads a film |
+| `/profile` | Your TVA identity card, spoiler shield and film record |
 
-```bash
+## Run it
+
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/lib/films.ts`: film data, sources, and both orders
+- `src/lib/characters.ts`: the shape every hero must fill, plus the ten-hero roster
+- `src/lib/stark.ts`: the deeper Iron Man file: life, AIs, inventions, enemies
+- `src/lib/jarvis.ts`: how J.A.R.V.I.S. understands a question. A look-up in the browser: no AI model, no key
+- `src/lib/board/`: what Assemble can do, with two backends: this browser only, or a shared Supabase database
+- `src/lib/rooms.ts`: every booth and its opening question
+- `supabase/assemble.sql`: the database and its access rules. `scripts/test-assemble-sql.mjs` attacks them
+- `src/lib/songs.ts`: every song, its film, and its Apple Music id. `tape.ts`: the visitor's own tape, and how it fits in a link
+- `src/components/mixtape/tapeScene.ts`: the cassette. The reels follow real tape arithmetic: one fills as the other empties
+- `src/components/<world>/`: each world's own components and CSS module
+- `src/lib/store.ts`, `watched.ts`, `profile.ts`: what a visitor saves, kept in their browser only
+- `src/components/Spoiler.tsx`: wrap any ending in this and name its film
+- `src/components/SceneCanvas.tsx`, `src/lib/three/`: loads 3D scenes near the screen, and lowers resolution on slow graphics
+- `src/models/shapes.ts`: sculpted 3D shapes. After editing, run `npm run models` to rebuild `public/models`
+- `src/components/FilmGlyph.tsx`, `Suit.tsx`: original artwork, drawn in code
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding a hero
 
-## Learn More
+1. Fill in a `Character` in `characters.ts`. TypeScript will not let you skip a chapter.
+2. Give it a page under `src/app/heroes/` with its own art direction.
+3. Add its frame colours to `globals.css` and its `href` to `roster`.
 
-To learn more about Next.js, take a look at the following resources:
+## Connecting Assemble
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without these steps the site still works, but tickets stay in each visitor's own browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create a Supabase project and run `supabase/assemble.sql` once in its SQL Editor.
+2. Copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key. Never the secret key.
+3. Under Authentication > URL Configuration, set the Site URL and allow `<your site>/assemble/**` and `<your site>/assemble` as redirects.
+4. Set up custom SMTP. Supabase's own mail service only writes to your project's team, and only a couple of times an hour.
+5. Rebuild. Reported posts have `hidden = true` in the `posts` table. To ban someone, add their seat id to `private.banned`.
 
-## Deploy on Vercel
+## House rules
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Every animation has a `prefers-reduced-motion` version that still shows all the content.
+- Every gesture has a button or keyboard equivalent.
+- No official artwork, logos, audio or voices. Songs play in Apple Music's own embedded player, which loads only after a visitor presses Listen. Marvel and Disney own the characters and names, and this project is not affiliated with either.
