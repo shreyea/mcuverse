@@ -7,10 +7,10 @@ const TAU = Math.PI * 2, clamp = (n: number) => Math.max(0, Math.min(1, n)), eas
 export function paint(ctx: Ctx, w: number, h: number, stop: Stop, into: number, out: number, t: number) {
   const x = w / 2, y = h / 2, far = Math.hypot(x, y) + 40;
   ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; ctx.clearRect(0, 0, w, h); ctx.lineCap = "round"; ctx.lineJoin = "round";
-  ({ warp, web, portal, bifrost, shield, suit })[stop.effect](ctx, w, h, x, y, far, into, t, stop);
+  ({ warp, web, portal, bifrost, shield, suit, smash })[stop.effect](ctx, w, h, x, y, far, into, t, stop);
   if (!out) return;
   // The way out: a hole that widens onto the new page, with a burning rim.
-  const r = rush(out) * far * 1.08 + 2, rim = { warp: stop.to, web: "#ffffff", portal: "#ff9a3c", bifrost: "#dff3ff", shield: "#ffffff", suit: "#7fe9ff" }[stop.effect];
+  const r = rush(out) * far * 1.08 + 2, rim = { warp: stop.to, web: "#ffffff", portal: "#ff9a3c", bifrost: "#dff3ff", shield: "#ffffff", suit: "#7fe9ff", smash: "#c8ff3a" }[stop.effect];
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = "destination-out"; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
   ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = rim; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); lit(ctx);
   if (stop.effect === "portal") sparks(ctx, x, y, r, t, 1 - out);
@@ -85,4 +85,19 @@ const suit: Draw = (ctx, w, h, x, y, far, into, t) => {
   }
   const r = 30 + ease(into) * 60, g = ctx.createRadialGradient(x, y, 0, x, y, r * 3.4); g.addColorStop(0, "#fff"); g.addColorStop(0.2, "#aef2ff"); g.addColorStop(1, "#0000"); ctx.globalAlpha = clamp(into * 1.6) * (0.85 + Math.sin(t * 20) * 0.1); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   ctx.strokeStyle = "#dffaff"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); lit(ctx); ctx.globalAlpha = 1;
+};
+
+/** Three hits. The page cracks a little further each time, and then it isn't there. */
+const smash: Draw = (ctx, w, h, x, y, far, into, t) => {
+  const hits = [0.06, 0.32, 0.6], n = hits.filter((a) => into > a).length, since = n ? into - hits[n - 1] : 1, kick = Math.max(0, 1 - since * 9) * 16;
+  ctx.save(); ctx.translate(Math.sin(t * 90) * kick, Math.cos(t * 77) * kick);
+  const spokes = 15, rings = 6, at = (i: number, k: number): [number, number] => { const id = (i % spokes) * 13 + k, a = ((i % spokes) / spokes) * TAU + (rnd(id) - 0.5) * 0.34, r = k ? (k / rings) ** 1.3 * far * 1.25 * (0.84 + rnd(id, 3) * 0.32) : 0; return [x + Math.cos(a) * r, y + Math.sin(a) * r]; };
+  const reach = [0, 2, 4, rings][n], gone = clamp((into - 0.6) * 4.4);
+  for (let k = 0; k < reach; k++) for (let i = 0; i < spokes; i++) {
+    const p = clamp(gone * 2.6 - (k / rings) * 1.2 - rnd(i * 7 + k) * 0.4), pts = k ? [at(i, k), at(i, k + 1), at(i + 1, k + 1), at(i + 1, k)] : [at(i, 0), at(i, 1), at(i + 1, 1)];
+    ctx.beginPath(); pts.forEach((q) => ctx.lineTo(...q)); ctx.closePath(); if (p) { ctx.fillStyle = ["#160527", "#1f0a36", "#143d0c"][Math.floor(rnd(i * 5 + k, 2) * 3)]; ctx.globalAlpha = p; ctx.fill(); ctx.globalAlpha = 1; }
+    ctx.strokeStyle = "#0d140b"; ctx.lineWidth = 9; ctx.stroke(); ctx.strokeStyle = "#9dff5a"; ctx.lineWidth = 3.5; ctx.stroke();
+  }
+  ctx.restore(); fill(ctx, w, h, "#160527", (into - 0.9) * 10);
+  const f = Math.max(0, 1 - since * 7) * 0.7; if (n && f) fill(ctx, w, h, "#e9ffb8", f);
 };

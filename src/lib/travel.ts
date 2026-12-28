@@ -2,10 +2,10 @@ import { roster } from "./characters";
 import { films } from "./films";
 
 /** How each trip looks on the way. "warp" is his own, in the colours of the place. */
-export type Effect = "warp" | "web" | "portal" | "bifrost" | "shield" | "suit";
+export type Effect = "warp" | "web" | "portal" | "bifrost" | "shield" | "suit" | "smash";
 export type Stop = { href: string; name: string; effect: Effect; from: string; to: string };
 
-const effects: Record<string, Effect> = { "spider-man": "web", "doctor-strange": "portal", thor: "bifrost", loki: "bifrost", "captain-america": "shield", "iron-man": "suit" };
+const effects: Record<string, Effect> = { "spider-man": "web", "doctor-strange": "portal", thor: "bifrost", loki: "bifrost", "captain-america": "shield", "iron-man": "suit", hulk: "smash" };
 const tint: Record<string, [string, string]> = { hulk: ["#1c4a14", "#9dff5a"], "black-widow": ["#1a0508", "#ff3b41"], "black-panther": ["#150b2e", "#b48cff"], "scarlet-witch": ["#3a0414", "#ff4f7b"] };
 const nicknames: Record<string, string[]> = {
   "iron-man": ["tony", "tony stark", "stark"], "captain-america": ["cap", "steve", "steve rogers", "captain"], "spider-man": ["spidey", "spiderman", "peter", "peter parker"], "doctor-strange": ["dr strange", "strange", "stephen strange"],

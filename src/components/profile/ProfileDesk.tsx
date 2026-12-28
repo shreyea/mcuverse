@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type PointerEvent } from "react";
-import { FilmGlyph } from "@/components/FilmGlyph";
+import { heroCast } from "@/components/comic/cast";
+import { Portrait } from "@/components/comic/Portrait";
 import { roster } from "@/lib/characters";
 import { films } from "@/lib/films";
 import { useReducedMotion } from "@/lib/motion";
@@ -14,9 +15,6 @@ import { saveCard } from "./saveCard";
 import s from "./profile.module.css";
 
 const phases = [1, 2, 3, 4, 5, 6] as const;
-
-/** Bars drawn from the variant number, so every card has its own. */
-export const barsFor = (code: string) => Array.from({ length: 34 }, (_, i) => 1 + ((code.charCodeAt(i % Math.max(1, code.length)) * (i + 3) * 7) % 4 || 0));
 
 async function shrink(file: File): Promise<string> {
   const bitmap = await createImageBitmap(file);
@@ -44,7 +42,7 @@ export function ProfileDesk() {
   const code = me.variant || "V0000";
   const name = me.name.trim() || "Unnamed variant";
   const seen = films.filter((f) => watched.includes(f.slug));
-  const next = nextRank(seen.length);
+  const next = nextRank(seen.length), rank = rankFor(seen.length);
 
   const tilt = (e: PointerEvent<HTMLDivElement>) => {
     if (still || e.pointerType !== "mouse" || !card.current) return;
@@ -77,24 +75,21 @@ export function ProfileDesk() {
         <div className={s.door} aria-hidden="true"><i /><i /><i /></div>
         <div ref={card} className={s.card} data-back={back || undefined}>
           <div className={s.front} aria-hidden={back}>
-            <header><strong>TVA</strong><span>Time Variance Authority<br />Variant identification</span></header>
-            <div className={s.photo} data-card-photo>
+            <header><strong>TVA</strong><span>Variant {code}</span></header>
+            <div className={s.art} data-card-photo>
               {/* eslint-disable-next-line @next/next/no-img-element -- a local data URL, nothing to optimise */}
-              {me.photo ? <img src={me.photo} alt="" /> : <FilmGlyph slug={look.glyph} />}
+              {me.photo ? <img src={me.photo} alt="" /> : <Portrait who={heroCast[me.hero] ?? "ironman"} />}
+              <p className={s.stamp}>{rank}</p>
+              <Aura color={look.accent} seed={code} still={still} className={s.aura} />
             </div>
-            <div className={s.who}>
+            <div className={s.plate}>
               <p className={s.name}>{name}</p>
               <dl>
-                <div><dt>Variant</dt><dd>{code}</dd></div>
-                <div><dt>Standing</dt><dd>{rankFor(seen.length)}</dd></div>
-                {fan.best >= 0 && <div><dt>Quiz rank</dt><dd>{fanRank(fan.best).name}</dd></div>}
                 <div><dt>Allegiance</dt><dd>{roster.find((h) => h.id === me.hero)?.name}</dd></div>
+                <div><dt>Quiz rank</dt><dd>{fan.best >= 0 ? fanRank(fan.best).name : "Not tested"}</dd></div>
+                <div><dt>Nexus event</dt><dd>{me.nexus}</dd></div>
               </dl>
-            </div>
-            <div className={s.event}><span>Nexus event</span><p>{me.nexus}</p></div>
-            <div className={s.foot}>
-              <div className={s.bars}>{barsFor(code).map((w, i) => <i key={i} style={{ width: w * 1.6, opacity: i % 2 ? 0 : 1 }} />)}</div>
-              <Aura color={look.accent} seed={code} still={still} className={s.aura} />
+              <div className={s.punches}><span>{seen.length} of {films.length} films</span><p>{films.map((f) => <i key={f.slug} data-on={watched.includes(f.slug) || undefined} />)}</p></div>
             </div>
           </div>
           <div className={s.back} aria-hidden={!back}>
@@ -113,7 +108,7 @@ export function ProfileDesk() {
         <div className={s.cardButtons}>
           <button type="button" aria-haspopup="dialog" onClick={() => edit.current?.showModal()}>{me.name.trim() ? "Edit your card" : "Put your name on it"}</button>
           <button type="button" onClick={() => setBack(!back)}>{back ? "Show the front" : "Turn it over"}</button>
-          <button type="button" onClick={async () => setNote((await saveCard({ me, name, code, rank: rankFor(seen.length), look, seen: seen.length, total: films.length })) ? "Card saved to your downloads." : "The image could not be made in this browser.")}>Save as image</button>
+          <button type="button" onClick={async () => setNote((await saveCard({ me, name, code, rank, look, quiz: fan.best >= 0 ? fanRank(fan.best).name : "Not tested", films: films.map((f) => watched.includes(f.slug)) })) ? "Card saved to your downloads." : "The image could not be made in this browser.")}>Save as image</button>
         </div>
         <p className={s.status} role="status">{note}</p>
         <p className={s.next}>{next ? <><strong>{next[0] - seen.length} more {next[0] - seen.length === 1 ? "film" : "films"}</strong> until you make {next[1]}. </> : <strong>Every film on record. Nothing left to prune. </strong>}<Link href="/timeline">Stamp films on the timeline</Link></p>
@@ -130,7 +125,7 @@ export function ProfileDesk() {
             {roster.map((h) => (
               <label key={h.id} title={h.name} style={{ "--hero": heroLook[h.id].ground, "--hero-ink": heroLook[h.id].ink, "--glyph-accent": heroLook[h.id].accent, "--glyph-ground": heroLook[h.id].ground } as CSSProperties}>
                 <input type="radio" name="hero" checked={me.hero === h.id} onChange={() => updateProfile({ hero: h.id })} />
-                <span><FilmGlyph slug={heroLook[h.id].glyph} /><span className="vh">{h.name}</span></span>
+                <span><Portrait who={heroCast[h.id]} /><span className="vh">{h.name}</span></span>
               </label>
             ))}
           </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Peek } from "@/components/stubs/Peek";
+import { Marquee } from "@/components/boxoffice/Marquee";
 import { TimelineExplorer } from "@/components/timeline/TimelineExplorer";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function TimelinePage() {
   return (
     <>
-      <main id="main" data-world="timeline"><TimelineExplorer /><Peek /></main>
+      <main id="main" data-world="timeline"><TimelineExplorer /><Marquee /></main>
       <SiteFooter next={{ href: "/heroes/iron-man", label: "Iron Man", line: "Next world" }} />
     </>
   );

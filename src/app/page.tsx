@@ -12,7 +12,7 @@ import { KaleidoRing } from "@/components/strange/KaleidoRing";
 import { SceneCanvas } from "@/components/SceneCanvas";
 import { Supper } from "@/components/assemble/ShopFront";
 import { SuitCanvas } from "@/components/ironman/SuitCanvas";
-import { Peek } from "@/components/stubs/Peek";
+import { Marquee } from "@/components/boxoffice/Marquee";
 import { roster } from "@/lib/characters";
 import { songs } from "@/lib/songs";
 import s from "@/components/home/home.module.css";
@@ -62,6 +62,10 @@ export default function Home() {
               <SceneCanvas scene="call" mode="card" className={s.model} label="Thor's name in hammered metal, under a storm" fallback={<FilmGlyph slug="thor" />} />
               <div className={s.caption}><h3>Thor</h3><p>Call the hammer out of the rock. Then answer his father.</p></div>
             </Link>
+            <Link href="/heroes/hulk" className={`${s.panel} ${s.hulk}`}>
+              <SceneCanvas scene="wall" mode="card" className={s.model} label="Hulk, in cracked green stone, with pieces of a wall in the air around it" fallback={<FilmGlyph slug="incredible-hulk" />} />
+              <div className={s.caption}><h3>Hulk</h3><p>158 days without incident. Try not to scroll.</p></div>
+            </Link>
           </div>
           <div className={s.roster}>
             <h2 id="roster">Same size cover for everyone</h2>
@@ -104,7 +108,7 @@ export default function Home() {
           </div>
         </section>
 
-        <Peek />
+        <Marquee />
 
       </main>
       <SiteFooter next={{ href: "/stories", label: "The newsstand", line: "Not sure? Start with a story" }} />

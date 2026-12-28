@@ -13,6 +13,7 @@ const scenes: Record<string, () => Promise<SceneFactory>> = {
   map: () => import("./starmap/mapScene").then((m) => m.createMap),
   call: () => import("./thor/callScene").then((m) => m.createCall),
   stones: () => import("./thor/stonesScene").then((m) => m.createStones),
+  wall: () => import("./hulk/wallScene").then((m) => m.createWall),
   forge: () => import("./thor/forgeScene").then((m) => m.createForge),
   bridge: () => import("./thor/bridgeScene").then((m) => m.createBridge),
   dark: () => import("./quiz/darkScene").then((m) => m.createDark),

@@ -1,3 +1,4 @@
+import { bouts, damages, life as pulse } from "../gamma";
 import { foes, life as saga, lifts } from "../asgard";
 import { facts } from "../facts";
 import { chronologicalOrder, films, formatRelease, getFilm } from "../films";
@@ -83,7 +84,7 @@ const himself: Doc[] = [
   { id: "self-jobs", title: "What J.A.R.V.I.S. can do here", href: "/jarvis", text: "What can you do? How can you help? He answers questions about the films, heroes, songs, places and relics, plans a marathon around your free days, lists films by year or director, opens places on the star map and finds pages on this site. He can speak his answers aloud." },
 ];
 
-const stark = { hero: "iron-man", href: "/heroes/iron-man" }, asgard = { hero: "thor", href: "/heroes/thor" };
+const stark = { hero: "iron-man", href: "/heroes/iron-man" }, asgard = { hero: "thor", href: "/heroes/thor" }, gamma = { hero: "hulk", href: "/heroes/hulk" };
 const deeper: Doc[] = [
   ...life.map((l, i) => ({ ...stark, id: `stark-life-${i}`, title: `Tony Stark, ${l.year}: ${l.title}`, text: l.text, spoils: l.spoils })),
   ...staff.map((x, i) => ({ ...stark, id: `stark-ai-${i}`, title: `${x.name}, Stark AI`, text: `${x.job}. ${x.text}`, spoils: x.spoils })),
@@ -92,6 +93,9 @@ const deeper: Doc[] = [
   ...saga.map((l, i) => ({ ...asgard, id: `thor-life-${i}`, title: `Thor, ${l.year}: ${l.title}`, text: l.text, spoils: l.spoils })),
   ...lifts.map((l, i) => ({ ...asgard, id: `lift-${i}`, title: `${l.who} and the hammer`, text: `Tried to lift Mjolnir in ${title(l.film)}. ${l.how}. ${l.text}`, film: l.film, spoils: l.spoils ? l.film : undefined })),
   ...foes.map((x, i) => ({ ...asgard, id: `thor-foe-${i}`, title: `${x.name}, villain`, text: `Enemy of Thor in ${title(x.film)}. Wanted: ${x.wants}. How it went: ${x.end}`, film: x.film, spoils: x.spoils ? x.film : undefined })),
+  ...pulse.map((l, i) => ({ ...gamma, id: `hulk-life-${i}`, title: `Bruce Banner, ${l.year}: ${l.title}`, text: l.text, spoils: l.spoils })),
+  ...bouts.map((x, i) => ({ ...gamma, id: `hulk-bout-${i}`, title: `Hulk against ${x.who}`, text: `Fight in ${title(x.film)}, ${x.where}. Result: ${x.score}. ${x.text}`, film: x.film, spoils: x.spoils ? x.film : undefined })),
+  ...damages.map((x, i) => ({ ...gamma, id: `hulk-broke-${i}`, title: `Broken by the Hulk: ${x.item}`, text: `Damage in ${title(x.film)}. ${x.excuse}.`, film: x.film, spoils: x.spoils ? x.film : undefined })),
   ...facts.map((f) => ({ id: `fact-${f.id}`, title: `A fact about ${title(f.film)}`, text: `${f.kind === "set" ? "Behind the scenes. " : ""}${f.text}`, href: "/facts", film: f.film, spoils: f.spoils })),
 ];
 

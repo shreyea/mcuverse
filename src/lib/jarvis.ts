@@ -2,7 +2,8 @@ import { lives, stories } from "./stories";
 import { places, stopsAt } from "./places";
 import { lots } from "./lots";
 import { foes, life as saga } from "./asgard";
-import { captainAmerica, doctorStrange, ironMan, roster, spiderMan, thor, type Character } from "./characters";
+import { bouts, damages, life as pulse } from "./gamma";
+import { captainAmerica, doctorStrange, hulk, ironMan, roster, spiderMan, thor, type Character } from "./characters";
 import { chronologicalOrder, films, formatRelease, type Film } from "./films";
 import { songs, songsIn } from "./songs";
 import { debts, inventions, life, staff } from "./stark";
@@ -22,6 +23,7 @@ export const heroes: { c: Character; names: string[] }[] = [
   { c: spiderMan, names: ["spider man", "spiderman", "peter parker", "peter", "spidey"] },
   { c: captainAmerica, names: ["captain america", "steve rogers", "steve", "cap"] },
   { c: thor, names: ["thor", "thor odinson", "odinson", "god of thunder"] },
+  { c: hulk, names: ["hulk", "the hulk", "bruce banner", "banner", "bruce"] },
 ];
 
 export const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[’']s\b/g, "").replace(/[\u0300-\u036f’']/g, "").replace(/\b([a-z])\.(?=[a-z]\b)/g, "$1").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
@@ -72,6 +74,9 @@ function aboutHero(c: Character, q: string): Reply {
   if (c === thor && any(q, "life|born|birthday|timeline|biography|history|age|old")) return { say: "About fifteen hundred years. I have kept to the busy part.", lines: saga.map((l) => ({ head: `${l.year}: ${l.title}`, text: l.text, spoils: l.spoils })), link: { href: "/heroes/thor#saga", label: "Follow the serpent" }, hero };
   if (c === thor && any(q, "weapon|weapons|hammer|hammers|axe")) return { say: "What he has carried, in order.", lines: c.forms.map((f) => ({ head: f.name, text: f.text, spoils: f.spoils })), link: { href: "/heroes/thor#forge", label: "Go to the forge" }, hero };
   if (c === thor && any(q, "die|dies|died|death|dead|alive")) return { say: "Whatever the answer is, I keep that kind of question under a cover. This is the latest on file.", lines: saga.slice(-1).map((l) => ({ head: "His most recent film", text: l.text, spoils: l.spoils })), link: { href: "/heroes/thor#stone", label: "Visit the newest stone" }, hero };
+  if (c === hulk && any(q, "villain|villains|enemy|enemies|fought|against|fights|beat|won|lost")) return { say: "His full record. Sakaar kept very careful score.", lines: bouts.map((b) => ({ head: b.spoils ? b.who : `${b.who}: ${b.score.toLowerCase()}`, text: `${b.score}. ${b.text}`, spoils: b.spoils ? b.film : undefined })), link: { href: "/heroes/hulk#bouts", label: "See the scoreboard" }, hero };
+  if (c === hulk && any(q, "life|timeline|biography|history")) return { say: "One man, two temperaments. In order.", lines: pulse.map((l) => ({ head: `${l.year}: ${l.title}`, text: l.text, spoils: l.spoils })), link: { href: "/heroes/hulk#pulse", label: "Read the heart trace" }, hero };
+  if (c === hulk && any(q, "broke|broken|break|damage|smashed|destroyed|invoice|bill")) return { say: "Mr Stark asked me to keep the receipts.", lines: damages.map((d) => ({ head: d.spoils ? "Another item" : d.item, text: d.spoils ? `${d.item}. ${d.excuse}.` : `${d.excuse}.`, spoils: d.spoils ? d.film : undefined })), link: { href: "/heroes/hulk#bill", label: "See the invoice" }, hero };
   if (any(q, "die|dies|died|death|dead|alive")) return c === ironMan
     ? { say: "I would rather you heard this from the film. If you already know, it is under the cover.", lines: ironMan.moments.filter((m) => m.film === "endgame").map((m) => ({ head: "How it ends", text: m.text, spoils: "endgame" })), link: { href: "/heroes/iron-man#snap", label: "Go to the snap" }, hero }
     : { say: `I have nothing filed under that heading for ${c.name}. Their page has the key moments, each behind its own warning.`, link, hero };
@@ -85,7 +90,7 @@ function aboutHero(c: Character, q: string): Reply {
 const chat: [string, Reply][] = [
   ["hello|hi|hey|good morning|good evening|good afternoon", { say: "Good to have you back. What would you like to know?" }],
   ["jarvis|who are you|what are you|are you real|are you jarvis|are you an ai|who made you", { say: "J.A.R.V.I.S. Strictly, a fan’s tribute to him. I look things up in this site’s archive, in your browser, and I tell you when I don’t know." }],
-  ["help|what can you do|what do you know", { say: `Films, release dates, directors, story order, ${songs.length} songs, and five heroes in depth: Iron Man, Captain America, Spider-Man, Doctor Strange and Thor. Short questions suit me best.` }],
+  ["help|what can you do|what do you know", { say: `Films, release dates, directors, story order, ${songs.length} songs, and six heroes in depth: Iron Man, Captain America, Spider-Man, Doctor Strange, Thor and the Hulk. Short questions suit me best.` }],
   ["thank you|thanks|cheers", { say: "At your service." }],
   ["who is worthy|who can lift|worthy", { say: "A short list, and it keeps a very good record of who only said they were about to.", link: { href: "/heroes/thor#lifts", label: "See who moved it" }, hero: "thor" }],
   ["i love you 3000|love you 3000|3000", { say: "I believe that figure is already taken. By someone about so high." }],

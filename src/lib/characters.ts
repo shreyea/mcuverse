@@ -304,7 +304,63 @@ export const thor: Character = {
   ],
 };
 
-for (const c of [ironMan, doctorStrange, spiderMan, captainAmerica, thor]) {
+export const hulk: Character = {
+  slug: "hulk",
+  name: "Hulk",
+  realName: "Bruce Banner",
+  intro: "Seven PhDs and one bad temper. Bruce Banner spent years looking for a way to be rid of the Hulk, and it turned out the Hulk was looking for a way to be rid of him.",
+  origin: [
+    { title: "The dose", text: "Dr Bruce Banner is told he is working on a way to survive radiation. It is really an old army project to build a better soldier. Sure that it’s safe, he sits down in the chair himself." },
+    { title: "The morning after", text: "The lab is wrecked, people are hurt, and Betty is in hospital. He remembers almost none of it. General Ross calls him army property, and he runs." },
+    { title: "One drop", text: "In Rio he works in a soda factory and keeps his heart rate down. He cuts his finger, one drop falls into one bottle, and the bottle goes to America." },
+  ],
+  forms: [
+    { id: "shorts", name: "The purple ones", film: "incredible-hulk", text: "He needs something that stretches. Betty comes back from the shop with a huge pair of purple shorts. He would rather take his chances." },
+    { id: "borrowed", name: "A security guard’s trousers", film: "avengers", text: "He falls out of the sky, through a warehouse roof, and wakes up with nothing on. The guard is very decent about it, and asks if he’s an alien." },
+    { id: "headphones", name: "The big headphones", film: "age-of-ultron", text: "For the flight home after a fight. A blanket round his shoulders, opera in his ears, and nobody speaks to him until he looks up." },
+    { id: "champion", name: "The champion’s kit", film: "ragnarok", spoils: "ragnarok", text: "Shoulder armour, a crested helmet, a hammer the size of a car and an axe to go with it. The first clothes anybody made for the Hulk." },
+    { id: "duran", name: "Tony’s spare clothes", film: "ragnarok", spoils: "ragnarok", text: "All he can find on the Quinjet. A Duran Duran T-shirt, a jacket, and trousers cut for a man who never needs to sit down." },
+    { id: "buster", name: "The Hulkbuster", film: "infinity-war", spoils: "infinity-war", text: "The suit he helped design to stop himself. With the Hulk on strike, he has to wear it, and he trips over in the first field." },
+    { id: "cardigan", name: "A cardigan, size enormous", film: "endgame", spoils: "endgame", text: "Reading glasses, soft knitwear, and good manners at the breakfast table. This is what peace looks like at eight feet tall." },
+    { id: "inhibitor", name: "The inhibitor", film: "brand-new-day", spoils: "brand-new-day", text: "A small device that keeps the Hulk asleep while Professor Banner teaches. It works perfectly for as long as it is attached." },
+  ],
+  powers: [
+    { name: "Getting angry", text: "The angrier he gets, the stronger he gets. Nobody has found the top of the scale, and nobody has volunteered to look." },
+    { name: "The thunderclap", text: "He claps once and the air does the rest. He has put out a burning helicopter with it, to save Betty." },
+    { name: "The leap", text: "He can’t fly. He jumps, and the ground takes it personally." },
+    { name: "Not dying", text: "Bullets flatten on him. Bruce once tried to end it himself, and the other guy spat the bullet out." },
+    { name: "Seven PhDs", text: "None of them is in flying alien spaceships. He did mention that." },
+    { name: "Coming back", text: "However far he goes, he can be talked down. It takes the right voice and a lot of nerve." },
+  ],
+  moments: [
+    { title: "Out of the helicopter", place: "Harlem, New York", film: "incredible-hulk", text: "He isn’t sure it will work. He looks at Betty, falls backwards out of the door, and hits the street before anything green happens." },
+    { title: "“I’m always angry”", place: "Park Avenue, New York", film: "avengers", text: "Steve suggests that now might be a good time to get angry. Bruce tells him his secret over his shoulder, and stops a flying whale with one fist." },
+    { title: "Veronica", place: "Johannesburg", film: "age-of-ultron", text: "Tony drops a bigger suit from orbit and keeps apologising while he uses it. When the dust clears, the Hulk sees the faces in the street." },
+    { title: "The long way down", place: "Asgard", film: "ragnarok", text: "Bruce knows that if he changes again he may never come back. He jumps anyway, and lands on his face on the rainbow bridge, still Bruce." },
+    { title: "“No”", place: "New York", film: "infinity-war", text: "Aliens in the street, everyone watching, and Bruce straining until he goes a bit green around the neck. Then a very deep voice says no." },
+    { title: "Everybody comes home", place: "Avengers Compound", film: "endgame", text: "Nobody else would survive it. He puts on all six stones and clicks his fingers, and outside the window the birds are back." },
+  ],
+  relationships: [
+    { name: "Betty Ross", role: "The one who isn’t scared", text: "She walks up to him in the rain, in a cave, and tells him it’s all right. For her, it always was." },
+    { name: "General Ross", role: "Her father", text: "Built the problem, then spent years hunting it with tanks." },
+    { name: "Natasha Romanoff", role: "The sun’s getting low", spoils: "endgame", text: "Held out a hand to him when he was at his worst. When she didn’t come home he picked up a bench and threw it across the lake." },
+    { name: "Tony Stark", role: "Poked him with a stick", text: "Everyone else spoke to Bruce carefully. Tony gave him an electric shock to see what would happen, and offered him a job." },
+    { name: "Thor", role: "Friend from work", spoils: "ragnarok", text: "Told each of them that he preferred him to the other one. They compared notes." },
+    { name: "Valkyrie", role: "Angry Girl", spoils: "ragnarok", text: "His best friend on Sakaar. They have both been drinking to forget a planet." },
+    { name: "Jennifer Walters", role: "Cousin", text: "A car crash, a cut, and some of his blood gets into hers. She had the anger under control on the first day, and explained why." },
+    { name: "Skaar", role: "From Sakaar", text: "Bruce brings him to a family barbecue at the end of She-Hulk. There is a good deal to catch up on." },
+    { name: "Peter Parker", role: "Student", spoils: "brand-new-day", text: "Bruce taught him to keep his own body in check. Then Peter had to hang off a building and do the same for Bruce." },
+  ],
+  films: ["incredible-hulk", "avengers", "iron-man-3", "age-of-ultron", "ragnarok", "infinity-war", "captain-marvel", "endgame", "shang-chi", "brand-new-day", "doomsday"],
+  music: [
+    { title: "Hulk Theme", artist: "Craig Armstrong", film: "incredible-hulk", text: "Two notes, like something large on the stairs." },
+    { title: "Bruce Goes Home", artist: "Craig Armstrong", film: "incredible-hulk", text: "Borrows the sad piano from the old television series, the one he always walked away to." },
+    { title: "Casta Diva", artist: "Maria Callas", film: "age-of-ultron", text: "What’s playing in the big headphones." },
+    { title: "Hulkbuster", artist: "Brian Tyler", film: "age-of-ultron", text: "Two very heavy things, meeting." },
+  ],
+};
+
+for (const c of [ironMan, doctorStrange, spiderMan, captainAmerica, thor, hulk]) {
   [...c.films, ...c.moments.map((m) => m.film), ...c.music.map((m) => m.film), ...c.forms.map((f) => f.film)].forEach(getFilm);
 }
 
@@ -318,7 +374,7 @@ export const roster = [
   { id: "doctor-strange", name: "Doctor Strange", world: "A city that folds", href: "/heroes/doctor-strange" },
   { id: "captain-america", name: "Captain America", world: "1940s enlistment posters", href: "/heroes/captain-america" },
   { id: "thor", name: "Thor", world: "Rune carvings and storms", href: "/heroes/thor" },
-  { id: "hulk", name: "Hulk", world: "Panels that crack" },
+  { id: "hulk", name: "Hulk", world: "Walls that crack", href: "/heroes/hulk" },
   { id: "black-widow", name: "Black Widow", world: "Redacted files" },
   { id: "spider-man", name: "Spider-Man", world: "Halftone and web lines", href: "/heroes/spider-man" },
   { id: "black-panther", name: "Black Panther", world: "Woven vibranium" },

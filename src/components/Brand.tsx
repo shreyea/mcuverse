@@ -2,16 +2,16 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import s from "./frame.module.css";
 
-/** Six stones in a ring, and the seventh in the middle: the one the fans hold. One colour, so it can wear any world's ink. */
-export function Stone({ className }: { className?: string }) {
+/** An open comic, standing up, whose pages make an M. One colour, so it can wear any world's ink. */
+export function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true" fill="currentColor">
-      <path d="M14.500 11h11l5 7H9.500zM9.300 20h6.200l3.700 9zM17.600 20h4.800L20 28.500zM24.500 20h6.200l-9.900 9z" />
-      {[0, 60, 120, 180, 240, 300].map((a) => <path key={a} d="M20-1l3 3.500L20 6l-3-3.500z" transform={`rotate(${a} 20 20)`} />)}
+      <path d="M2 9l9-4 9 13 9-13 9 4v26l-8-3.500V17L20 31.500 10 17v14.500L2 35z" />
+      <path d="M20 1l1.700 4.300L26 7l-4.300 1.700L20 13l-1.700-4.300L14 7l4.300-1.700z" />
     </svg>
   );
 }
 
 export function Brand() {
-  return <Link href="/" className={s.brand} aria-label={`${site.name}, home`}><Stone /><span>{site.words[0]}</span><span>{site.words[1]}</span></Link>;
+  return <Link href="/" className={s.brand} aria-label={`${site.name}, home`}><Mark /><span>{site.words[0]}</span><span>{site.words[1]}</span></Link>;
 }

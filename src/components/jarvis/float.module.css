@@ -4,7 +4,7 @@
 .reactor { width: 100%; height: auto; border-radius: 50%; } .slow, .fast { transform-origin: 50px 50px; animation: turn 16s linear infinite; } .fast { animation: turn 5s linear infinite reverse; } @keyframes turn { to { transform: rotate(360deg); } }
 .core { filter: drop-shadow(0 0 5px #7fdcff); animation: pulse 2.4s ease-in-out infinite alternate; } @keyframes pulse { from { opacity: .72; } }
 
-.float { position: fixed; z-index: 70; left: calc(var(--gutter) + 142px); top: 8px; font: 400 18px/1.4 var(--font-butler); color: #dff6ff; --focus: #fff; transition: left .35s cubic-bezier(.2, .8, .2, 1); } .float[data-small] { left: 14px; }
+.float { position: fixed; z-index: 70; left: calc(var(--gutter) + 176px); top: 8px; font: 400 18px/1.4 var(--font-butler); color: #dff6ff; --focus: #fff; transition: left .35s cubic-bezier(.2, .8, .2, 1); } .float[data-small] { left: 14px; }
 .orb { display: flex; align-items: center; gap: 12px; padding: 4px 22px 4px 4px; border: 0; border-radius: 40px; background: #04182be6; color: inherit; font: inherit; text-align: left; box-shadow: 0 0 0 1.500px #5fd3ff99, 0 0 26px #29b6ff80; animation: hover 4s ease-in-out infinite alternate; } @keyframes hover { to { translate: 0 5px; } }
 .orb svg { width: 56px; } .orb span { line-height: 1.15; } .orb b { display: block; font-weight: 500; font-size: 20px; color: #fff; } .orb:hover { box-shadow: 0 0 0 2px #a9ecff, 0 0 40px #29b6ffcc; }
 .float[data-small]:not([data-open]) .orb { padding: 4px; } .float[data-small]:not([data-open]) .orb span { display: none; }

@@ -1,4 +1,4 @@
-# Seventh Stone
+# Marvelous Archive
 
 An unofficial MCU fan archive where every section is its own universe. This is the prototype.
 
@@ -10,6 +10,7 @@ An unofficial MCU fan archive where every section is its own universe. This is t
 | `/heroes/doctor-strange` | A folding city, and portals you draw yourself |
 | `/heroes/spider-man` | A swing down an avenue at dusk, and a web you can pull |
 | `/heroes/thor` | A storm you call by scrolling, a forge, six stones to strike, and the rainbow bridge |
+| `/heroes/hulk` | A wall that cracks as his heart rate climbs, Loki on a string, and a lullaby. Facts are in `src/lib/gamma.ts` |
 | `/heroes/captain-america` | A wall of 1940s posters, and a shield to ricochet |
 | `/stories` | A newsstand: the whole saga in two minutes, then every film (`/stories/<film>`) and all ten heroes (`/stories/heroes/<hero>`) in plain words. Text is in `src/lib/stories.ts` |
 | `/quiz` | A bargain in the Dark Dimension: ten questions, a time loop and seven fan ranks. The face is one shader in `src/components/quiz/darkScene.ts`, and a "which hero are you?" round. Questions are in `src/lib/quiz.ts` |
@@ -19,7 +20,7 @@ An unofficial MCU fan archive where every section is its own universe. This is t
 | `/mixtape` | 187 songs on a 3D cassette you wind by hand, and a tape you can make and send. `/mixtape#film-slug` loads a film |
 | `/star-map` | 57 places from 39 films on one inked map, with a route to fly for each film. Places and stops are in `src/lib/places.ts` |
 | `/vault` | A safe door you crack by hand, then eleven relics in 3D, each with something it does. Relic models are in `src/components/vault/relics.ts` |
-| `/box-office` | Stubs, an original talking ticket, fits all 39 films around your week and saves a calendar file |
+| `/box-office` | Auntie Meridiem, the clock who hosts the site, fits all 39 films around your week and saves a calendar file |
 | `/profile` | Your TVA identity card, spoiler shield and film record |
 
 The name lives in one place, `src/lib/site.ts`. The logo is in `src/components/Brand.tsx`, with a copy for the browser tab in `src/app/icon.svg`.
@@ -41,6 +42,7 @@ npm run dev
 - `evals/`: what he is tested on
 - `src/lib/board/`: what Assemble can do, with two backends: this browser only, or a shared Supabase database
 - `src/lib/rooms.ts`: every booth and its opening question
+- `scripts/ink`: how the comics are drawn. No image model and no stock art: figures, places and props are sculpted from distance fields in TypeScript, lit, then inked and printed in dots. To redraw: `render.ts` (people), `places.ts`, `things.ts` and `sheets.ts` (props), then `press.py pack` writes `public/ink` and its size list. The build fails if a comic asks for a drawing that doesn't exist
 - `supabase/assemble.sql`: the database and its access rules. `scripts/test-assemble-sql.mjs` attacks them
 - `src/lib/songs.ts`: every song, its film, and its Apple Music id. `tape.ts`: the visitor's own tape, and how it fits in a link
 - `src/components/mixtape/tapeScene.ts`: the cassette. The reels follow real tape arithmetic: one fills as the other empties

@@ -77,7 +77,7 @@ export default function ThorPage() {
           <div><h2>On screen</h2><FilmStrip slugs={c.films} className={s.films} /></div>
         </section>
       </main>
-      <SiteFooter next={{ href: "/heroes/iron-man", label: "Iron Man", line: "Next world" }} />
+      <SiteFooter next={{ href: "/heroes/hulk", label: "Hulk", line: "Next world" }} />
     </>
   );
 }

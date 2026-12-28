@@ -27,6 +27,8 @@
 .next:hover svg { transform: translateX(12px); }
 .nav nav button { display: flex; align-items: center; gap: 8px; min-height: 45px; padding: 6px 12px; border: 0; background: var(--frame-ink); color: var(--frame-ground); font: inherit; } .nav nav button svg { width: 17px; } .nav nav button:hover { background: var(--frame-accent); color: #0c0c0d; }
 @media (max-width: 560px) { .nav { font-size: 16px; gap: 4px; } .brand { font-size: 12px; } .next svg, .wide { display: none; } .nav nav a { padding-inline: 6px; } .me span { display: none; } }
+@media (max-width: 430px) { .nav nav button { font-size: 0; gap: 0; } .nav nav button svg { width: 20px; } }
+@media (max-width: 350px) { .nav .brand span { display: none; } .nav .brand { column-gap: 0; padding-inline: 8px; } }
 @media (max-width: 1000px) { .credits { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) { .credits nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cast ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .credits li a { padding: 11px 0; } .seats { height: 52px; mask-size: 59px 52px; } .brand svg { width: 24px; height: 24px; } .brand { column-gap: 7px; padding-inline: 8px 9px; } }
 @media (max-width: 359px) { .nav { padding-inline: 10px; } .nav nav a { padding-inline: 5px; } .nav nav button { padding-inline: 7px; } .nav nav button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

@@ -1,14 +1,16 @@
+import { heroCast } from "@/components/comic/cast";
+import { portrait } from "@/components/comic/Portrait";
 import { site } from "@/lib/site";
 import type { Profile } from "@/lib/profile";
 import type { HeroLook } from "./heroLook";
-import { barsFor } from "./ProfileDesk";
+import { roster } from "@/lib/characters";
 
-type Card = { me: Profile; name: string; code: string; rank: string; look: HeroLook; seen: number; total: number };
+type Card = { me: Profile; name: string; code: string; rank: string; look: HeroLook; quiz: string; films: boolean[] };
 
 const load = (src: string) => new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
 
 /** Redraws the front of the card at print size and downloads it. Nothing is uploaded. */
-export async function saveCard({ me, name, code, rank, look, seen, total }: Card): Promise<boolean> {
+export async function saveCard({ me, name, code, rank, look, quiz, films }: Card): Promise<boolean> {
   try {
     await document.fonts.ready;
     const root = getComputedStyle(document.documentElement);
@@ -18,40 +20,37 @@ export async function saveCard({ me, name, code, rank, look, seen, total }: Card
     c.width = 1000;
     c.height = 1560;
     const g = c.getContext("2d")!;
-    const box = (x: number, y: number, w: number, h: number, r: number, fill: string) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
     const text = (t: string, x: number, y: number, font: string, fill: string, max?: number) => { g.font = font; g.fillStyle = fill; g.fillText(t, x, y, max); };
-    box(0, 0, 1000, 1560, 60, "#e9d6a8");
-    g.save(); g.beginPath(); g.roundRect(0, 0, 1000, 1560, 60); g.clip();
-    g.fillStyle = "#c8511b"; g.fillRect(0, 0, 1000, 300);
-    g.fillStyle = "#3a1a0b"; g.fillRect(0, 300, 1000, 14);
+    // Foil edge
+    const foil = g.createLinearGradient(0, 0, 1000, 1560);
+    ["#8a3a10", "#ffcf7a", "#c8611f", "#fff0c0", "#d9742a", "#ffd98a", "#8a3a10"].forEach((k, i) => foil.addColorStop(i / 6, k));
+    g.beginPath(); g.roundRect(0, 0, 1000, 1560, 64); g.fillStyle = foil; g.fill();
+    g.save(); g.beginPath(); g.roundRect(30, 30, 940, 1500, 40); g.clip();
+    g.fillStyle = "#2b1206"; g.fillRect(30, 30, 940, 940);
+    text("TVA", 70, 116, `400 84px ${slab}`, "#ff9a3c");
+    g.textAlign = "right"; text(`Variant ${code}`, 930, 106, `700 40px ${type}`, "#ffd98a"); g.textAlign = "left";
+    // The picture, on rays of the hero's colour
+    const X = 30, Y = 146, W = 940, H = 790, cx = X + W / 2, cy = Y + H * 0.62;
+    g.save(); g.beginPath(); g.rect(X, Y, W, H); g.clip();
+    g.fillStyle = look.ground; g.fillRect(X, Y, W, H);
+    g.fillStyle = "#ffffff42";
+    for (let i = 0; i < 20; i++) { const a = (i * Math.PI) / 10; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 1200, cy + Math.sin(a) * 1200); g.lineTo(cx + Math.cos(a + 0.157) * 1200, cy + Math.sin(a + 0.157) * 1200); g.fill(); }
+    const glow = g.createRadialGradient(cx, cy, 90, cx, cy, 480); glow.addColorStop(0, look.accent); glow.addColorStop(1, `${look.accent}00`); g.fillStyle = glow; g.fillRect(X, Y, W, H);
+    const im = await load(me.photo || portrait(heroCast[me.hero] ?? "ironman")), k = Math.max(W / im.width, H / im.height);
+    g.drawImage(im, X + (W - im.width * k) / 2, Y + (H - im.height * k) * (me.photo ? 0.25 : 0), im.width * k, im.height * k);
     g.restore();
-    box(400, 40, 200, 34, 17, "#fff8e8");
-    text("TVA", 64, 246, `400 170px ${slab}`, "#fbe9c8");
-    text("Time Variance Authority", 470, 190, `700 32px ${type}`, "#fbe9c8", 480);
-    text("Variant identification", 470, 236, `700 32px ${type}`, "#fbe9c8", 480);
-    box(64, 368, 400, 500, 12, "#fff8e8");
-    box(84, 388, 360, 450, 4, look.ground);
-    if (me.photo) g.drawImage(await load(me.photo), 84, 388, 360, 450);
-    else {
-      const svg = document.querySelector(`[data-card-photo] svg`) ?? document.querySelector("main svg");
-      if (svg) {
-        const copy = svg.cloneNode(true) as SVGElement;
-        copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-        copy.setAttribute("width", "260"); copy.setAttribute("height", "260"); copy.setAttribute("color", look.ink);
-        const src = new XMLSerializer().serializeToString(copy).replaceAll("var(--glyph-accent)", look.accent).replaceAll("var(--glyph-ground)", look.ground);
-        g.drawImage(await load(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(src)}`), 134, 483, 260, 260);
-      }
-    }
-    const field = (label: string, value: string, y: number) => { text(label, 510, y, `400 28px ${type}`, "#6a3517"); text(value, 510, y + 42, `700 38px ${type}`, "#2b1206", 430); g.fillStyle = "#2b1206"; g.fillRect(510, y + 58, 430, 3); };
-    field("Variant", code, 420); field("Standing", rank, 540); field("Films on record", `${seen} of ${total}`, 660);
-    text(name, 64, 970, `400 72px ${slab}`, "#2b1206", 872);
-    box(64, 1020, 872, 170, 10, "#f7e9c6");
-    text("Nexus event", 92, 1072, `400 28px ${type}`, "#6a3517"); text(me.nexus, 92, 1136, `700 38px ${type}`, "#2b1206", 816);
-    let x = 64;
-    barsFor(code).forEach((w, i) => { if (i % 2 === 0) { g.fillStyle = "#2b1206"; g.fillRect(x, 1270, w * 5, 190); } x += w * 5; });
     const aura = document.querySelector<HTMLCanvasElement>("canvas[class*=aura]");
-    if (aura) { g.save(); g.beginPath(); g.roundRect(716, 1250, 220, 220, 20); g.clip(); g.drawImage(aura, 716, 1250, 220, 220); g.restore(); }
-    text(`${site.name}, an unofficial fan project`, 64, 1522, `400 24px ${type}`, "#6a3517");
+    if (aura) { g.save(); g.beginPath(); g.arc(850, 816, 86, 0, 7); g.fillStyle = "#ffe9b8"; g.fill(); g.beginPath(); g.arc(850, 816, 78, 0, 7); g.clip(); g.drawImage(aura, 772, 738, 156, 156); g.restore(); }
+    g.save(); g.translate(76, 880); g.rotate(-0.1); g.font = `400 54px ${slab}`; const wide = Math.min(560, g.measureText(rank).width + 60);
+    g.fillStyle = "#2b1206"; g.fillRect(-10, -74, wide + 20, 106); g.fillStyle = "#ffe9b8"; g.fillRect(0, -64, wide, 86); text(rank, 30, -4, `400 54px ${slab}`, "#a8260c", wide - 60); g.restore();
+    const paper = g.createLinearGradient(0, 946, 0, 1530); paper.addColorStop(0, "#fff3d6"); paper.addColorStop(1, "#ecd29a"); g.fillStyle = paper; g.fillRect(30, 946, 940, 584);
+    text(name, 72, 1036, `400 78px ${slab}`, "#2b1206", 856);
+    const field = (label: string, value: string, x: number, y: number, max: number) => { text(label, x, y, `400 32px ${type}`, "#6a3517"); text(value, x, y + 42, `700 40px ${type}`, "#2b1206", max); };
+    field("Allegiance", roster.find((h) => h.id === me.hero)?.name ?? "", 72, 1100, 400); field("Quiz rank", quiz, 520, 1100, 410); field("Nexus event", me.nexus, 72, 1204, 856);
+    text(`${films.filter(Boolean).length} of ${films.length} films`, 72, 1326, `700 36px ${type}`, "#2b1206");
+    films.forEach((on, i) => { g.beginPath(); g.arc(90 + (i % 20) * 43.200, 1366 + Math.floor(i / 20) * 46, 15, 0, 7); g.fillStyle = on ? look.ground : "#2b120630"; g.fill(); if (on) { g.lineWidth = 5; g.strokeStyle = "#2b1206"; g.stroke(); } });
+    text(`${site.name}, an unofficial fan project`, 72, 1496, `400 28px ${type}`, "#6a3517");
+    g.restore();
     const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));
     if (!blob) return false;
     const a = document.createElement("a");

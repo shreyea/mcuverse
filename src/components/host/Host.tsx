@@ -21,6 +21,7 @@ const here: [string, Face, string][] = [
   ["/timeline", "think", "Release order for a first visit. Story order when you want to show off."],
   ["/star-map", "wow", "Mind the gap between planets."],
   ["/heroes/thor", "wow", "Do strike the stones. That’s what they are for."],
+  ["/heroes/hulk", "oops", "Do keep your voice down in there, dear."],
   ["/heroes/iron-man", "wink", "Stay to the end. He’s about to say it."],
   ["/heroes/doctor-strange", "sly", "A man who loops time. I have opinions about him."],
   ["/heroes/captain-america", "proud", "Seventy years late, and still good manners."],
@@ -29,7 +30,6 @@ const here: [string, Face, string][] = [
   ["/mixtape", "happy", "Wind it with a pencil. We all did."],
   ["/vault", "stern", "Look with your eyes, dear, not with your hands."],
   ["/jarvis", "proud", "Very clever, that one. Never on time to tea."],
-  ["/box-office", "love", "Stubs is a ticket, and a dear. Tell him your free evenings."],
   ["/profile", "proud", "Your card. Do put your name on it."],
   ["/", "happy", "Welcome in. I’m Auntie Meridiem, and I keep this place on time."],
 ];
@@ -57,7 +57,7 @@ export function Host() {
   }, [still, open, gone]);
   const [, face, line] = here.find(([p]) => (p === "/" ? path === "/" : path.startsWith(p))) ?? here[here.length - 1];
   const tell = () => { const ok = facts.map((f, i) => (safe(f.spoils) && i !== fact ? i : -1)).filter((i) => i >= 0); setFact(ok[Math.floor(Math.random() * ok.length)] ?? -1); };
-  if (gone || path === "/quiz") return null;
+  if (gone || path === "/quiz" || path === "/box-office") return null;
   return (
     <div ref={box} className={s.host} data-open={open || undefined}>
       {open && <div className={s.panel} role="dialog" aria-label="Auntie Meridiem">

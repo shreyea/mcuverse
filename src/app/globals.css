@@ -49,6 +49,7 @@ body:has([data-world="jarvis"]:not([style*="display: none"])) { --frame-ink: #e6
 body:has([data-world="spider-man"]:not([style*="display: none"])) { --frame-ink: #fff; --frame-ground: #c8141f; --frame-accent: #ffe14a; --nav-ground: #14102a; background: #14102a; }
 body:has([data-world="captain-america"]:not([style*="display: none"])) { --frame-ink: #f4e8cb; --frame-ground: #1c3158; --frame-accent: #d8372c; --nav-ground: #1c3158; background: #2a2420; }
 body:has([data-world="thor"]:not([style*="display: none"])) { --frame-ink: #eef3f7; --frame-ground: #131c26; --frame-accent: #7cc6ff; --nav-ground: #131c26; background: #131c26; }
+body:has([data-world="hulk"]:not([style*="display: none"])) { --frame-ink: #f2ffe0; --frame-ground: #160527; --frame-accent: #9dff5a; --nav-ground: #160527; background: #160527; }
 body:has([data-world="stories"]:not([style*="display: none"])) { --frame-ink: #150a10; --frame-ground: #f0567a; --frame-accent: #ffe14d; --nav-ground: #f0567a; background: #f0567a; }
 body:has([data-world="story"]:not([style*="display: none"])) { --frame-ink: #fffaf0; --frame-ground: #150a10; --frame-accent: #ffe14d; --nav-ground: #150a10; background: #fffaf0; }
 body:has([data-world="quiz"]:not([style*="display: none"])) { --frame-ink: #fff; --frame-ground: #07020f; --frame-accent: #5dffa0; --nav-ground: #07020f; background: #07020f; }
