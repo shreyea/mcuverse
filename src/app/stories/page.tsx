@@ -15,6 +15,9 @@ export const metadata: Metadata = { title: "The newsstand", description: "The wh
 const phases = [1, 2, 3, 4, 5, 6] as const, words = ["One", "Two", "Three", "Four", "Five", "Six"], strip = ["avengers", "iron-man", "winter-soldier", "infinity-war", "age-of-ultron", "endgame", "multiverse-of-madness", "doomsday"];
 const eras = ["They meet", "Things get complicated", "Everything leads to Thanos", "After the snap", "The multiverse opens", "The worlds collide"];
 
+/** Columns left over on the last row, for the era card to fill. */
+const rest = (n: number, columns: number) => columns - (n % columns);
+
 export default function StoriesPage() {
   return (
     <>
@@ -47,7 +50,7 @@ export default function StoriesPage() {
 
         <section className={s.rack} aria-labelledby="rack">
           <h2 id="rack">Every film</h2>
-          {phases.map((n) => <div key={n} className={s.shelf}><h3>{eras[n - 1]}<span>Phase {words[n - 1]}</span></h3><ul>{films.filter((f) => f.phase === n).map((f) => <li key={f.slug}><Issue film={f} line={stories[f.slug].pitch} /></li>)}</ul></div>)}
+          {phases.map((n) => { const list = films.filter((f) => f.phase === n); return <div key={n} className={s.shelf}><ul><li className={s.era} data-full={list.length % 6 === 0 || undefined} style={{ "--c6": rest(list.length, 6), "--c4": rest(list.length, 4), "--c2": rest(list.length, 2) } as CSSProperties}><h3>{eras[n - 1]}</h3><span>Phase {words[n - 1]}, {list.length}{"\u00a0"}films</span></li>{list.map((f) => <li key={f.slug}><Issue film={f} line={stories[f.slug].pitch} /></li>)}</ul></div>; })}
         </section>
       </main>
       <SiteFooter next={{ href: "/quiz", label: "The time loop", line: "Read enough? See what stuck" }} />

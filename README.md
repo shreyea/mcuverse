@@ -1,4 +1,4 @@
-# Splash Page
+# Seventh Stone
 
 An unofficial MCU fan archive where every section is its own universe. This is the prototype.
 
@@ -14,13 +14,15 @@ An unofficial MCU fan archive where every section is its own universe. This is t
 | `/stories` | A newsstand: the whole saga in two minutes, then every film (`/stories/<film>`) and all ten heroes (`/stories/heroes/<hero>`) in plain words. Text is in `src/lib/stories.ts` |
 | `/quiz` | A bargain in the Dark Dimension: ten questions, a time loop and seven fan ranks. The face is one shader in `src/components/quiz/darkScene.ts`, and a "which hero are you?" round. Questions are in `src/lib/quiz.ts` |
 | `/facts` | A capsule machine you turn by hand. Facts are in `src/lib/facts.ts` |
-| `/jarvis` | J.A.R.V.I.S., who answers from the site's own archive |
+| `/jarvis` | J.A.R.V.I.S., an AI agent who answers from the site's own archive, cites it, and can't be handed a spoiler |
 | `/assemble`, `/assemble/<film>` | A shawarma shop after the battle: a booth for every film, posts as kitchen tickets |
 | `/mixtape` | 187 songs on a 3D cassette you wind by hand, and a tape you can make and send. `/mixtape#film-slug` loads a film |
 | `/star-map` | 57 places from 39 films on one inked map, with a route to fly for each film. Places and stops are in `src/lib/places.ts` |
 | `/vault` | A safe door you crack by hand, then eleven relics in 3D, each with something it does. Relic models are in `src/components/vault/relics.ts` |
 | `/box-office` | Stubs, an original talking ticket, fits all 39 films around your week and saves a calendar file |
 | `/profile` | Your TVA identity card, spoiler shield and film record |
+
+The name lives in one place, `src/lib/site.ts`. The logo is in `src/components/Brand.tsx`, with a copy for the browser tab in `src/app/icon.svg`.
 
 ## Run it
 
@@ -34,7 +36,9 @@ npm run dev
 - `src/lib/films.ts`: film data, sources, and both orders
 - `src/lib/characters.ts`: the shape every hero must fill, plus the ten-hero roster
 - `src/lib/stark.ts`: the deeper Iron Man file: life, AIs, inventions, enemies
-- `src/lib/jarvis.ts`: how J.A.R.V.I.S. understands a question. A look-up in the browser: no AI model, no key
+- `src/lib/agent/`: J.A.R.V.I.S. himself. See [How J.A.R.V.I.S. works](#how-jarvis-works)
+- `src/lib/jarvis.ts`: his understudy. A look-up in the browser with no AI, used when there is no key or the free questions run out
+- `evals/`: what he is tested on
 - `src/lib/board/`: what Assemble can do, with two backends: this browser only, or a shared Supabase database
 - `src/lib/rooms.ts`: every booth and its opening question
 - `supabase/assemble.sql`: the database and its access rules. `scripts/test-assemble-sql.mjs` attacks them
@@ -54,6 +58,23 @@ npm run dev
 1. Fill in a `Character` in `characters.ts`. TypeScript will not let you skip a chapter.
 2. Give it a page under `src/app/heroes/` with its own art direction.
 3. Add its frame colours to `globals.css` and its `href` to `roster`.
+
+## How J.A.R.V.I.S. works
+
+1. **Search first.** `archive.ts` turns the site's data into about 900 entries and ranks them against the question (BM25). The best few go to the AI with the question, so most answers need one request.
+2. **Spoilers never reach the AI.** Entries that give away a film the visitor hasn't marked as seen are removed on the server first. The AI is told only which film they belong to.
+3. **A second lock.** Models remember Marvel from their training, so `leaks.ts` checks each sentence against patterns for the big spoilers before it is sent to the page. If one matches, the answer stops there. It can only catch what is written down: a spoiler nobody listed can still get through.
+4. **Tools.** He can search again, list films, plan a marathon, and open a place or page. `tools.ts` checks every argument. He gets three rounds, and the last has no tools, so he has to answer.
+5. **Sources.** Answers cite numbered entries. A number that doesn't exist is removed.
+6. **Voice.** With a Gemini key he speaks his answers (`voice.ts`), using one of Google's stock voices told to sound like a dry butler, not a copy of the actor. The sound is played as it arrives and moves the orb. The server signs each answer, and will only read out text it signed, so nobody can use the key to say something else. If that voice is busy or its free allowance is spent, the device's own voice takes over.
+7. **Limits.** 8 questions a minute and 40 a day per visitor, and 300 a day in all. These are counted in the server's memory, so on a host that runs several copies each keeps its own count.
+
+To switch him on, copy `.env.example` to `.env.local` and fill in one free key. On Gemini's free plan Google may use what visitors type to improve its products, and the page says so.
+
+```
+npm run eval:offline   # the search, both spoiler locks and the tools. No key, a few seconds
+npm run eval           # every question to the real AI, through a running site. Slow on purpose, to stay inside the free plan. Stop and restart freely
+```
 
 ## Connecting Assemble
 

@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Alfa_Slab_One, Architects_Daughter, Barlow, Barlow_Condensed, Big_Shoulders, Bodoni_Moda, Bowlby_One, Bungee, Chango, Courier_Prime, Gochi_Hand, Grenze, Grenze_Gotisch, League_Gothic, Libre_Caslon_Text, Lilita_One, New_Rocker, Metamorphous, Permanent_Marker, Righteous, Share_Tech_Mono, Spectral, Staatliches, Stardos_Stencil, Tenor_Sans, Unbounded, Yellowtail, Zilla_Slab } from "next/font/google";
+import { Alfa_Slab_One, Architects_Daughter, Barlow, Barlow_Condensed, Big_Shoulders, Bodoni_Moda, Bowlby_One, Bungee, Chango, Courier_Prime, Gochi_Hand, Grenze, Grenze_Gotisch, League_Gothic, Libre_Caslon_Text, Lilita_One, New_Rocker, Metamorphous, Permanent_Marker, Righteous, Saira_Semi_Condensed, Share_Tech_Mono, Spectral, Staatliches, Stardos_Stencil, Unbounded, Yellowtail, Zilla_Slab } from "next/font/google";
 import { SiteNav } from "@/components/SiteNav";
 import { Host } from "@/components/host/Host";
+import { Float } from "@/components/jarvis/Float";
+import { Teleport } from "@/components/jarvis/Teleport";
+import { home, site } from "@/lib/site";
 import "./globals.css";
 
 const masthead = Bowlby_One({ weight: "400", subsets: ["latin"], variable: "--f-masthead" });
@@ -20,7 +23,7 @@ const marker = Permanent_Marker({ weight: "400", subsets: ["latin"], variable: "
 const poster = Staatliches({ weight: "400", subsets: ["latin"], variable: "--f-poster", preload: false });
 const stencil = Stardos_Stencil({ weight: ["400", "700"], subsets: ["latin"], variable: "--f-stencil", preload: false });
 const press = Zilla_Slab({ weight: ["400", "600"], subsets: ["latin"], variable: "--f-press", preload: false });
-const butler = Tenor_Sans({ weight: "400", subsets: ["latin"], variable: "--f-butler", preload: false });
+const butler = Saira_Semi_Condensed({ weight: ["300", "400", "500"], subsets: ["latin"], variable: "--f-butler", preload: false });
 const shop = Lilita_One({ weight: "400", subsets: ["latin"], variable: "--f-shop", preload: false });
 const neon = Yellowtail({ weight: "400", subsets: ["latin"], variable: "--f-neon", preload: false });
 const hand = Gochi_Hand({ weight: "400", subsets: ["latin"], variable: "--f-hand", preload: false });
@@ -34,13 +37,18 @@ const column = Libre_Caslon_Text({ weight: ["400", "700"], style: ["normal", "it
 const showtime = New_Rocker({ weight: "400", subsets: ["latin"], variable: "--f-showtime", preload: false });
 const cosmic = Unbounded({ weight: "800", subsets: ["latin"], variable: "--f-cosmic", preload: false });
 
+const line = "Every MCU film in order, and a different world for every hero. An unofficial fan project.";
 export const metadata: Metadata = {
-  title: { default: "Splash Page: an unofficial MCU fan archive", template: "%s | Splash Page" },
-  description: "Every MCU film in order, and a different world for every hero. An unofficial fan project.",
+  metadataBase: new URL(home),
+  title: { default: `${site.name}: an unofficial MCU fan archive`, template: `%s | ${site.name}` },
+  description: line,
+  applicationName: site.name,
+  openGraph: { siteName: site.name, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const fonts = [masthead, ui, uiBody, slab, typewriter, crt, industrial, drafting, mystic, book, signage, marker, poster, stencil, press, butler, shop, neon, hand, stereo, ticket, auction, cosmic, saga, skald, headline, column, showtime].map((f) => f.variable).join(" ");
-  return <html lang="en" className={fonts}><body><SiteNav />{children}<Host /></body></html>;
+  return <html lang="en" className={fonts}><body><SiteNav /><Float />{children}<Host /><Teleport /></body></html>;
 }

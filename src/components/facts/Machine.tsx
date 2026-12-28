@@ -32,6 +32,18 @@ function draw(g: CanvasRenderingContext2D, balls: Ball[]) {
 }
 
 /** A glass bowl of capsules. Turn the handle round once, or press it, and one drops out with a fact inside. */
+/** Every fact you keep drops a capsule in the jar, five to a layer. */
+function Jar({ kept }: { kept: [string, string, string][] }) {
+  return (
+    <svg viewBox="0 0 220 280" className={s.jar} aria-hidden="true">
+      <path d="M52 44h116v20q30 12 30 44v132q0 26-26 26H48q-26 0-26-26V108q0-32 30-44z" fill="#e9fffb1f" stroke="#e9fffb" strokeWidth="6" />
+      {kept.slice(0, 40).map((c, n) => { const row = Math.floor(n / 5), x = 50 + (n % 5) * 29 + (row % 2 ? 4 : 0), y = 246 - row * 20; return <g key={n} transform={`rotate(${(n * 67) % 360} ${x} ${y})`}><circle cx={x} cy={y} r="13.500" fill={c[0]} stroke="#07211f" strokeWidth="2.500" /><path d={`M${x - 13} ${y}a13 13 0 0 0 26 0z`} fill={c[1]} /></g>; })}
+      <path d="M44 12h132v32H44z" fill="#e8412f" stroke="#e9fffb" strokeWidth="6" /><path d="M42 116v96" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity=".6" />
+      {kept.length < 16 && <g transform="rotate(-4 118 150)"><path d="M66 122h104v52H66z" fill="#ffdb3d" /><text x="118" y="156" textAnchor="middle" fontSize="26" fill="#07211f" style={{ fontFamily: "var(--font-shop)" }}>Mine</text></g>}
+    </svg>
+  );
+}
+
 export function Machine() {
   const canvas = useRef<HTMLCanvasElement>(null), stir = useRef(0), wake = useRef<() => void>(() => {}), knob = useRef<HTMLButtonElement>(null), drag = useRef<{ last: number; sum: number } | null>(null), busy = useRef(false), timer = useRef(0);
   const [turn, setTurn] = useState(0), [now, setNow] = useState<number | null>(null), [stage, setStage] = useState<"ready" | "falling" | "open">("ready"), [round, setRound] = useState(0);
@@ -84,8 +96,11 @@ export function Machine() {
         </div>
       </section>
       <section className={s.shelf} aria-labelledby="shelf">
+        <Jar kept={have.map((f) => getFilm(f.film).colors)} />
+        <div>
         <h2 id="shelf">{have.length ? `Your jar: ${have.length} of ${facts.length}` : "Your jar is empty"}</h2>
         {have.length ? <ul>{have.map((f) => { const m = getFilm(f.film); return <li key={f.id} style={{ "--g": m.colors[0], "--i": m.colors[1] } as CSSProperties}><p>{f.text}</p></li>; })}</ul> : <p>Every fact you win is kept here, so you can bring it up at dinner.</p>}
+        </div>
       </section>
     </>
   );

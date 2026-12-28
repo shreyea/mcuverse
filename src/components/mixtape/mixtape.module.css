@@ -64,7 +64,7 @@ button.track:hover span { text-decoration: underline; text-decoration-thickness:
 .shift { display: flex; } .shift button { width: 44px; height: 44px; border: 0; }
 .more { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 24px 18px; font: 600 18px/1.3 var(--font-ui); } .more a { padding: 10px 0; }
 .empty { padding: 26px 24px 30px; font: 400 26px/1.25 var(--font-hand); }
-.mine { --ground: #1d4fa3; --ink: #fff; --accent: #ffd51f; }
+.mine { position: sticky; top: 20px; --ground: #1d4fa3; --ink: #fff; --accent: #ffd51f; }
 .mine header label { display: block; margin-top: 14px; font: 600 17px/1.2 var(--font-ui); }
 .mine header input { width: 100%; margin-top: 6px; padding: 8px 12px; border: 0; border-bottom: 3px solid #5c7aa0; background: #f3ebd6; color: #1c2c66; font: 400 30px/1.2 var(--font-hand); }
 .mine header input::placeholder { color: #56648c; }
@@ -81,6 +81,6 @@ button.track:hover span { text-decoration: underline; text-decoration-thickness:
   .keys { flex-wrap: wrap; gap: 10px; } .keys input { order: 1; flex: 1 0 100%; } .sound { margin-left: auto; }
   .rack { padding: 10px 0 0; } .rack ul { overflow-x: auto; padding: 26px var(--gutter) 0; } .rack li { flex: 0 0 46px; }
   .blank { left: 8%; right: 8%; top: 230px; width: auto; }
-  .cards { grid-template-columns: minmax(0, 1fr); padding-inline: 12px; }
+  .cards { grid-template-columns: minmax(0, 1fr); padding-inline: 12px; } .mine { position: static; }
 }
 @media (prefers-reduced-motion: reduce) { .rack button, .keys button { transition: none; } }

@@ -49,7 +49,9 @@
 .ticket time { display: grid; align-content: center; justify-items: center; border-right: 4px dashed #3a1238; font: 600 18px/1.15 var(--font-ui); } .ticket time b { font: 400 44px/1 var(--font-ticket); }
 .ticket > div { align-self: center; padding: 14px 16px 14px 20px; } .ticket li { font: 600 20px/1.2 var(--font-ui); } .ticket li + li { margin-top: 5px; } .ticket p { margin-top: 8px; font: 500 17px/1.2 var(--font-ui); }
 
-/* Stubs peeking in on other pages. */
+/* Stubs peeking in on other pages, in front of the house curtain. */
+.lobby { position: relative; overflow: hidden; padding-top: 58px; background: radial-gradient(ellipse 46% 120% at 50% 100%, #ffd98a66, #0000 100%), linear-gradient(#0006, #0000 40%), repeating-linear-gradient(90deg, #4a0f2c 0, #8a1f45 26px, #a92b55 38px, #6b1736 58px, #4a0f2c 74px); border-bottom: 10px solid #ffc93d; }
+.lobby::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 44px; background: radial-gradient(ellipse 50% 100% at 50% 0, #c23560 0 82%, #ffc93d 84% 94%, #0000 96%) 50% 0/112px 44px repeat-x; }
 .peek { position: relative; z-index: 3; display: flex; align-items: end; gap: 18px; max-width: 640px; margin: 0 auto; padding: 24px var(--gutter) 0; }
 .peek > svg { flex: none; width: 108px; height: 124px; margin-bottom: 0; overflow: hidden; }
 .peek .say { min-height: 0; margin-bottom: 24px; font-size: 20px; } .peek .say::after { left: -16px; bottom: 26px; border-width: 0 0 5px 5px; } .peek a { display: inline-block; padding: 10px 0 2px; }

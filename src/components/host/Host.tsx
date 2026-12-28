@@ -9,6 +9,7 @@ import { fanRank, useFan } from "@/lib/quiz";
 import { createStore } from "@/lib/store";
 import { useSafe } from "@/lib/watched";
 import { Clock, type Face } from "./Clock";
+import { usePlay } from "./usePlay";
 import s from "./host.module.css";
 
 const here: [string, Face, string][] = [
@@ -38,7 +39,7 @@ const away = createStore<boolean>("splash-page:auntie-away", false, (raw) => raw
 /** Auntie waits in the corner of every page: a word about where you are, a fact, the quiz, and the spoiler switch. */
 export function Host() {
   const path = usePathname(), [open, setOpen] = useState(false), [fact, setFact] = useState(-1), box = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null);
-  const { shield } = useProfile(), safe = useSafe(), fan = useFan(), gone = away.use(), still = useReducedMotion(), [mood, setMood] = useState<Face>("happy"), [was, setWas] = useState(path);
+  const { shield } = useProfile(), safe = useSafe(), fan = useFan(), gone = away.use(), still = useReducedMotion(), [mood, setMood] = useState<Face>("happy"), [was, setWas] = useState(path), play = usePlay(button, box, still);
   if (was !== path) { setWas(path); setOpen(false); setFact(-1); }
   useEffect(() => {
     if (!open) return; const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); button.current?.focus(); } }, out = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
@@ -65,9 +66,11 @@ export function Host() {
         {path.startsWith("/heroes/") && <Link className={s.life} href={`/stories${path}`}>Read this hero’s whole story</Link>}
         {fan.best >= 0 && <p className={s.rank}>Your rank: <b>{fanRank(fan.best).name}</b></p>}
         <label className={s.switch}><input type="checkbox" role="switch" checked={shield} onChange={(e) => updateProfile({ shield: e.target.checked })} /><i /><span><b>Spoilers are {shield ? "covered" : "showing"}</b>{shield ? "Films you’ve marked as seen are never covered." : "Every ending on the site is in the open."}</span></label>
+        <p className={s.hint}>Go on, pick me up. I bounce.</p>
+        {play.moved && <button type="button" className={s.shoo} onClick={play.home}>Back to your corner</button>}
         <button type="button" className={s.shoo} onClick={() => away.update(() => true)}>Send her off for tea</button>
       </div>}
-      <button ref={button} type="button" className={s.dock} aria-expanded={open} aria-label={open ? "Close Auntie Meridiem" : "Ask Auntie Meridiem, the clock"} onClick={() => setOpen(!open)}><Clock face={open ? (fact >= 0 ? told[fact % told.length] : face) : mood} /></button>
+      <button ref={button} type="button" className={s.dock} aria-expanded={open} aria-label={open ? "Close Auntie Meridiem" : "Ask Auntie Meridiem, the clock"} title={open ? undefined : "Click to talk, drag to pick her up"} {...play.on} onClick={() => { if (play.thrown()) return; if (!open && innerWidth < 700) play.home(); setOpen(!open); }}><Clock face={play.face ? play.face : open ? (fact >= 0 ? told[fact % told.length] : face) : mood} /></button>
     </div>
   );
 }

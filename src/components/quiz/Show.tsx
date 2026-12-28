@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { FilmGlyph } from "@/components/FilmGlyph";
+import { site } from "@/lib/site";
 import { SceneCanvas } from "@/components/SceneCanvas";
 import { Spoiler } from "@/components/Spoiler";
 import { Clock, type Face } from "@/components/host/Clock";
@@ -88,7 +89,7 @@ export function Show() {
           <p className={s.verdict}>{r.line}{scene.before >= 0 && scene.points > scene.before ? " That’s your best yet." : ""}</p>
           <ol className={s.ladder} aria-label="All ranks">{[...fanRanks].reverse().map((x) => <li key={x.name} data-on={scene.points >= x.from || undefined} aria-current={x.name === r.name ? "true" : undefined}>{x.name}</li>)}</ol>
           {up && <p>{up.from - scene.points} more {up.from - scene.points === 1 ? "point" : "points"} would make you {up.name === "Avenger" || up.name === "Agent" ? "an" : up.name === "Worthy" ? "" : "a"} {up.name === "Worthy" ? "worthy" : up.name}.</p>}
-          <div className={s.acts}><button type="button" onClick={start}>Bargain again</button><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(`I’m ${r.name === "Worthy" ? "worthy" : `${/^A/.test(r.name) ? "an" : "a"} ${r.name}`}: ${scene.points} of ${PERFECT} on Splash Page’s Marvel quiz. ${location.origin}/quiz`); setCopied("Copied. Go and be unbearable."); } catch { setCopied("This browser wouldn’t let me copy it."); } }}>Copy my result</button><Link href="/profile">See it on my card</Link></div><p role="status">{copied}</p>
+          <div className={s.acts}><button type="button" onClick={start}>Bargain again</button><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(`I’m ${r.name === "Worthy" ? "worthy" : `${/^A/.test(r.name) ? "an" : "a"} ${r.name}`}: ${scene.points} of ${PERFECT} on ${site.name}’s Marvel quiz. ${location.origin}/quiz`); setCopied("Copied. Go and be unbearable."); } catch { setCopied("This browser wouldn’t let me copy it."); } }}>Copy my result</button><Link href="/profile">See it on my card</Link></div><p role="status">{copied}</p>
           <div className={s.source}><Spoiler film="doctor-strange" about="which scene this is, and how it really went"><p>This is the end of <Link href="/stories/doctor-strange">Doctor Strange</Link>. Strange can’t beat Dormammu, so he traps them both in the same few minutes, and is killed again and again until Dormammu begs him to stop.</p></Spoiler></div>
         </div>); })()}
 

@@ -15,7 +15,7 @@
 .title span { padding: .1em 0 .06em; background: #efe0b8; }
 .title span:last-child { font-size: .985em; }
 .wanted { position: absolute; left: 0; right: 0; bottom: 0; padding: .2em 0 .1em; background: #efe0b8; text-align: center; font: 400 min(4.9vw, 7.4svh)/1 var(--font-poster); color: #1c3158; }
-.go { position: absolute; left: var(--gutter); bottom: 26px; padding: 8px 16px; background: #1c3158; color: #f4e8cb; font: 700 20px/1.2 var(--font-stencil); }
+.go { position: absolute; z-index: 3; left: 50%; translate: -50% 0; bottom: 14px; padding: 8px 16px; background: #1c3158; color: #f4e8cb; font: 700 20px/1.2 var(--font-stencil); }
 .intro { position: absolute; right: var(--gutter); bottom: 30px; width: min(370px, 26vw); padding: 18px 22px; background: var(--grain), #efe0b8; box-shadow: 6px 10px 18px #0009; rotate: 1deg; font: 600 clamp(17px, 1.45vw, 21px)/1.35 var(--font-press); }
 
 .origin, .range, .newsreel, .tags, .notes { padding: clamp(56px, 7vw, 110px) var(--gutter); font-family: var(--font-press); font-size: 18px; }
@@ -62,7 +62,7 @@
 .skills li[data-down] > span { background: #d8372c; border-color: #d8372c; } .skills h3 { font: 400 32px/.95 var(--font-poster); margin-bottom: 5px; }
 
 /* Film stock: silver at first, colour by the end. */
-.newsreel { background: #0f0e0d; color: #efe9dc; padding-inline: 0; } .newsreel h2 { padding: 0 var(--gutter); }
+.newsreel { background: conic-gradient(from 158deg at 50% -8%, #0000, #ffeec23d 12deg 32deg, #0000 44deg), radial-gradient(ellipse 60% 30% at 50% 0, #5a4c36, #0000), #14110e; color: #efe9dc; padding-inline: 0; } .newsreel h2 { padding: 0 var(--gutter); }
 .newsreel ol { max-width: 1180px; margin: 34px auto 0; padding: 26px 74px; background: linear-gradient(#1d1b19, #1d1b19) 74px 0/calc(100% - 148px) 100% no-repeat, repeating-linear-gradient(#0000 0 18px, #efe9dc 18px 44px, #0000 44px 62px) 24px 0/28px 100% no-repeat, repeating-linear-gradient(#0000 0 18px, #efe9dc 18px 44px, #0000 44px 62px) calc(100% - 24px) 0/28px 100% no-repeat, #1d1b19; }
 .newsreel li { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 30px; align-items: center; padding: clamp(20px, 3vw, 40px); margin-bottom: 18px; color: #16130f; background: radial-gradient(circle at 18% 50%, #fff, #0000 34%), var(--grain), radial-gradient(ellipse at center, #d9d5cb, #8d8981); }
 .newsreel li:nth-child(2) { background: radial-gradient(circle at 18% 50%, #fff6dc, #0000 34%), var(--grain), radial-gradient(ellipse at center, #dccda8, #8b7a58); }

@@ -93,4 +93,4 @@
   .label { width: 190px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .node, .disc { transition: none; } .photo svg, .stamp { animation: none; } }
-.discuss { display: inline-block; margin-top: 6px; padding: 12px 0; font-weight: 700; text-underline-offset: 5px; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 20px; border-top: 2px solid #2b1206; } .actions a { display: block; padding: 11px 0; font-weight: 700; text-underline-offset: 5px; }

@@ -20,6 +20,9 @@
 # production
 /build
 
+# answers from the last test run
+/evals/results.json
+
 # misc
 .DS_Store
 *.pem

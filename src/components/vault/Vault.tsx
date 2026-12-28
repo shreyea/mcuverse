@@ -101,12 +101,12 @@ function Room() {
 
   return (
     <section ref={room} className={s.room} style={{ "--wall": lot.wall, "--ink": lot.ink } as CSSProperties} data-spell={on === "scepter"} aria-label="The viewing room">
-      <div className={s.stage}><SceneCanvas scene="lots" pick={`${lot.id}|${side(at)}`} view={view} className={s.lots} label={`${lot.name}, on a stone plinth. Drag to turn it.`} /></div>
+      <div className={s.stage} data-side={side(at)}><SceneCanvas scene="lots" pick={`${lot.id}|${side(at)}`} view={view} className={s.lots} label={`${lot.name}, on a stone plinth. Drag to turn it.`} /></div>
       <div className={s.list}>
         {lots.map((l, i) => {
           const sealed = l.id === "carrier" && !cracked, strong = l.id === "mjolnir" && worthy, back = strong ? "Set it down" : l.back, active = on === l.id;
           return (
-            <article key={l.id} id={l.id} data-lot={i} data-side={side(i)} style={{ "--ink": l.ink, "--wall": l.wall } as CSSProperties} aria-labelledby={`${l.id}-name`}>
+            <article key={l.id} id={l.id} data-lot={i} data-now={i === at} data-side={side(i)} style={{ "--ink": l.ink, "--wall": l.wall } as CSSProperties} aria-labelledby={`${l.id}-name`}>
               <div>
                 <p className={s.no}>Lot {i + 1}</p>
                 <h2 id={`${l.id}-name`}>{l.name}</h2>

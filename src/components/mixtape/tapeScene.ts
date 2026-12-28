@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import * as THREE from "three";
 import { getFilm } from "@/lib/films";
 import { createStage, paint, studio, type SceneOptions, type SceneView } from "@/lib/three/stage";
@@ -52,7 +53,7 @@ function label({ title, colors: [ground, , accent] }: Label, hand: string, print
     g.fillStyle = "#1c2c66"; g.textAlign = "left"; g.textBaseline = "alphabetic";
     let size = 118; do { g.font = `${size}px ${hand}`; size -= 4; } while (g.measureText(title).width > w - 280 && size > 44);
     g.save(); g.translate(200, 132); g.rotate(-0.008); g.fillText(title, 0, 0); g.restore();
-    g.fillStyle = "#26221c"; g.font = `34px ${print}`; g.fillText("SPLASH PAGE", 200, 214); g.textAlign = "right"; g.fillText("NORMAL BIAS", w - 64, 214);
+    g.fillStyle = "#26221c"; g.font = `34px ${print}`; g.fillText(site.name.toUpperCase(), 200, 214); g.textAlign = "right"; g.fillText("NORMAL BIAS", w - 64, 214);
     // Paper fibres, thumb marks and a worn edge.
     for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${rnd() > 0.5 ? "70,50,20" : "255,250,235"},${rnd() * 0.12})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 5, 1); }
     for (let i = 0; i < 5; i++) { const x = rnd() * w, y = rnd() * h, r = 90 + rnd() * 160, s = g.createRadialGradient(x, y, 0, x, y, r); s.addColorStop(0, "rgba(90,62,24,.1)"); s.addColorStop(1, "rgba(90,62,24,0)"); g.fillStyle = s; g.fillRect(0, 0, w, h); }

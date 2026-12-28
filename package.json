@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "models": "node scripts/bake-models.mjs"
+    "models": "node scripts/bake-models.mjs",
+    "eval:offline": "tsx evals/offline.ts",
+    "eval": "tsx evals/live.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -25,6 +27,7 @@
     "@types/three": "^0.188.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

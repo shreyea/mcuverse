@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import type { Profile } from "@/lib/profile";
 import type { HeroLook } from "./heroLook";
 import { barsFor } from "./ProfileDesk";
@@ -50,7 +51,7 @@ export async function saveCard({ me, name, code, rank, look, seen, total }: Card
     barsFor(code).forEach((w, i) => { if (i % 2 === 0) { g.fillStyle = "#2b1206"; g.fillRect(x, 1270, w * 5, 190); } x += w * 5; });
     const aura = document.querySelector<HTMLCanvasElement>("canvas[class*=aura]");
     if (aura) { g.save(); g.beginPath(); g.roundRect(716, 1250, 220, 220, 20); g.clip(); g.drawImage(aura, 716, 1250, 220, 220); g.restore(); }
-    text("Splash Page, an unofficial fan project", 64, 1522, `400 24px ${type}`, "#6a3517");
+    text(`${site.name}, an unofficial fan project`, 64, 1522, `400 24px ${type}`, "#6a3517");
     const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));
     if (!blob) return false;
     const a = document.createElement("a");

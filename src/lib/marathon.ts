@@ -1,3 +1,4 @@
+import { site } from "./site";
 import { chronologicalOrder, releaseOrder, type Film } from "./films";
 
 /** Running times in minutes, from each film's Wikipedia article. */
@@ -41,5 +42,5 @@ export function calendar(plan: Sitting[]) {
   });
   // Calendar files cap each line at 75 bytes; longer ones continue after a space.
   const fold = (l: string) => { const out: string[] = []; let line = ""; for (const c of l) { if (new TextEncoder().encode(line + c).length > 73) { out.push(line); line = ` ${c}`; } else line += c; } return [...out, line].join("\r\n"); };
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Splash Page//Marathon//EN", ...events, "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", `PRODID:-//${site.name}//Marathon//EN`, ...events, "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
 }

@@ -421,7 +421,7 @@ export const primer: { title: string; text: string; spoils?: string }[] = [
   { title: "They become the Avengers", text: "A government agent called Nick Fury puts them in a room. They argue. Then aliens attack New York, and they stop arguing." },
   { title: "Six stones run through everything", text: "The Infinity Stones are left over from the start of the universe: space, mind, reality, power, time and soul. For ten years, many of the films are secretly about one of them." },
   { title: "Thanos wants all six", text: "He thinks the universe is too full, and that with the stones he could remove half of everyone with a snap of his fingers." },
-  { title: "He gets them", spoils: "infinity-war", text: "He snaps. Half of all life turns to dust, heroes included. Five years later the survivors use time travel to bring everybody back, and Tony Stark dies to finish Thanos." },
+  { title: "He gets them", spoils: "endgame", text: "He snaps. Half of all life turns to dust, heroes included. Five years later the survivors use time travel to bring everybody back, and Tony Stark dies to finish Thanos." },
   { title: "Then it all gets wider", spoils: "endgame", text: "The next films are about what is left, and about the multiverse: other universes, with other versions of the same people. An office called the TVA tries to keep them tidy." },
   { title: "Now the worlds are colliding", spoils: "doomsday", text: "In Avengers: Doomsday only three universes are left, and Victor von Doom wants to make a new one with himself as its god. That story isn’t over." },
 ];

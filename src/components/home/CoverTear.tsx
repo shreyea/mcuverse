@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { CoverArt } from "./CoverArt";
 import { roster } from "@/lib/characters";
+import { site } from "@/lib/site";
 import s from "./cover.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -35,7 +36,7 @@ function Cover({ copy }: { copy: boolean }) {
   return (
     <div className={s.cover} aria-hidden={copy || undefined}>
       <CoverArt className={s.art} />
-      {copy ? <p className={s.masthead}><span>Splash</span> <span>Page</span></p> : <h1 className={s.masthead}><span>Splash</span> <span>Page</span></h1>}
+      {copy ? <p className={s.masthead}><span>{site.words[0]}</span> <span>{site.words[1]}</span></p> : <h1 className={s.masthead}><span>{site.words[0]}</span> <span>{site.words[1]}</span></h1>}
       <p className={s.lineLeft}><strong>All 39 films, in order.</strong> Your order or theirs.</p>
       <p className={s.lineRight}><strong>Every hero gets a world.</strong> {open} are open now.</p>
       <div className={s.print} />

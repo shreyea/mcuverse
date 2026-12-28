@@ -1,6 +1,6 @@
 import { lives, stories } from "./stories";
 import { places, stopsAt } from "./places";
-import { lots } from "./vault";
+import { lots } from "./lots";
 import { foes, life as saga } from "./asgard";
 import { captainAmerica, doctorStrange, ironMan, roster, spiderMan, thor, type Character } from "./characters";
 import { chronologicalOrder, films, formatRelease, type Film } from "./films";
@@ -16,7 +16,7 @@ export type Reply = { say: string; lines?: Line[]; link?: { href: string; label:
 /** What the conversation was last about, so "what about his music?" works. */
 export type Memory = { hero?: string; film?: string };
 
-const heroes: { c: Character; names: string[] }[] = [
+export const heroes: { c: Character; names: string[] }[] = [
   { c: ironMan, names: ["iron man", "ironman", "tony stark", "tony", "stark"] },
   { c: doctorStrange, names: ["doctor strange", "dr strange", "stephen strange", "strange"] },
   { c: spiderMan, names: ["spider man", "spiderman", "peter parker", "peter", "spidey"] },
@@ -24,7 +24,7 @@ const heroes: { c: Character; names: string[] }[] = [
   { c: thor, names: ["thor", "thor odinson", "odinson", "god of thunder"] },
 ];
 
-const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[’']s\b/g, "").replace(/[\u0300-\u036f’']/g, "").replace(/\b([a-z])\.(?=[a-z]\b)/g, "$1").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+export const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[’']s\b/g, "").replace(/[\u0300-\u036f’']/g, "").replace(/\b([a-z])\.(?=[a-z]\b)/g, "$1").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
 const has = (q: string, phrase: string) => ` ${q} `.includes(` ${phrase} `);
 const any = (q: string, words: string) => words.split("|").some((w) => has(q, w));
 
@@ -103,7 +103,7 @@ const chat: [string, Reply][] = [
 
 const relicNames: Record<string, string> = { mjolnir: "mjolnir|thors hammer", shield: "captain americas shield|caps shield|vibranium shield", tesseract: "tesseract|space stone", scepter: "scepter|sceptre|mind stone", orb: "the orb|power stone", eye: "eye of agamotto|time stone", stormbreaker: "stormbreaker", stones: "infinity stones|infinity stone|reality stone|soul stone|aether", rings: "the ten rings are|ten rings made", pym: "pym particles|pym particle" };
 
-function pickFilm(q: string) {
+export function pickFilm(q: string) {
   return titles.find((t) => has(q, t.name));
 }
 

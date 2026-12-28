@@ -6,7 +6,7 @@ import type { SceneFactory, SceneView } from "@/lib/three/stage";
 /** Every 3D scene on the site, loaded only as it comes near the screen. Add new ones here. */
 const scenes: Record<string, () => Promise<SceneFactory>> = {
   snap: () => import("./ironman/snapScene").then((m) => m.createSnap),
-  orb: () => import("./jarvis/orbScene").then((m) => m.createOrb),
+  core: () => import("./jarvis/coreScene").then((m) => m.createCore),
   swing: () => import("./spider/swingScene").then((m) => m.createSwing),
   mask: () => import("./spider/maskScene").then((m) => m.createMask),
   tape: () => import("./mixtape/tapeScene").then((m) => m.createTape),

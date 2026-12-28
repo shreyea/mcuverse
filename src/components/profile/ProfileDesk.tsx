@@ -37,6 +37,7 @@ export function ProfileDesk() {
   const card = useRef<HTMLDivElement>(null);
   const [back, setBack] = useState(false);
   const [note, setNote] = useState("");
+  const edit = useRef<HTMLDialogElement>(null);
   useEffect(ensureVariant, []);
 
   const look = heroLook[me.hero] ?? heroLook["iron-man"];
@@ -72,10 +73,10 @@ export function ProfileDesk() {
   return (
     <div className={s.desk} style={vars}>
       <section className={s.stage} aria-label="Your identity card" onPointerMove={tilt} onPointerLeave={rest}>
-        <div className={s.strap} aria-hidden="true"><i /><b /></div>
+        <h1 className="vh">Your TVA card</h1>
+        <div className={s.door} aria-hidden="true"><i /><i /><i /></div>
         <div ref={card} className={s.card} data-back={back || undefined}>
           <div className={s.front} aria-hidden={back}>
-            <span className={s.slot} />
             <header><strong>TVA</strong><span>Time Variance Authority<br />Variant identification</span></header>
             <div className={s.photo} data-card-photo>
               {/* eslint-disable-next-line @next/next/no-img-element -- a local data URL, nothing to optimise */}
@@ -110,14 +111,17 @@ export function ProfileDesk() {
           <div className={s.gloss} />
         </div>
         <div className={s.cardButtons}>
+          <button type="button" aria-haspopup="dialog" onClick={() => edit.current?.showModal()}>{me.name.trim() ? "Edit your card" : "Put your name on it"}</button>
           <button type="button" onClick={() => setBack(!back)}>{back ? "Show the front" : "Turn it over"}</button>
           <button type="button" onClick={async () => setNote((await saveCard({ me, name, code, rank: rankFor(seen.length), look, seen: seen.length, total: films.length })) ? "Card saved to your downloads." : "The image could not be made in this browser.")}>Save as image</button>
         </div>
+        <p className={s.status} role="status">{note}</p>
+        <p className={s.next}>{next ? <><strong>{next[0] - seen.length} more {next[0] - seen.length === 1 ? "film" : "films"}</strong> until you make {next[1]}. </> : <strong>Every film on record. Nothing left to prune. </strong>}<Link href="/timeline">Stamp films on the timeline</Link></p>
       </section>
 
-      <section className={s.form} aria-labelledby="form">
-        <h1 id="form">Variant intake</h1>
-        <p className={s.lede}>Fill this in and take your card. Everything stays in this browser until accounts arrive.</p>
+      <dialog ref={edit} className={s.form} aria-labelledby="form" onClick={(e) => { if (e.target === e.currentTarget) edit.current?.close(); }}><div>
+        <div className={s.formTop}><h2 id="form">Your details</h2><button type="button" onClick={() => edit.current?.close()}>Done</button></div>
+        <p className={s.lede}>The card changes as you go. Everything stays in this browser.</p>
         <label htmlFor="pf-name">Name</label>
         <input id="pf-name" type="text" maxLength={28} value={me.name} placeholder="What should we call you?" autoComplete="nickname" onChange={(e) => updateProfile({ name: e.target.value })} />
         <fieldset>
@@ -141,12 +145,7 @@ export function ProfileDesk() {
           <input type="checkbox" role="switch" checked={me.shield} onChange={(e) => updateProfile({ shield: e.target.checked })} />
           <i /><span><strong>Spoiler shield</strong> Covers endings for any film you have not stamped as watched.</span>
         </label>
-        <p className={s.status} role="status">{note}</p>
-        <div className={s.next}>
-          <p>{next ? <><strong>{next[0] - seen.length} more {next[0] - seen.length === 1 ? "film" : "films"}</strong> until you make {next[1]}.</> : <strong>Every film on record. Nothing left to prune.</strong>}</p>
-          <Link href="/timeline">Stamp films on the timeline</Link>
-        </div>
-      </section>
+      </div></dialog>
     </div>
   );
 }

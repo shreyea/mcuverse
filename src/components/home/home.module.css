@@ -1,28 +1,19 @@
 .vault { grid-column: 1 / -1; height: clamp(400px, 40vw, 600px); background: #07142e; } .relic { position: absolute; inset: 0; } .lot { position: absolute; left: clamp(22px, 4vw, 64px); top: clamp(22px, 3.6vw, 56px); font: 700 clamp(56px, 9vw, 150px)/.9 var(--font-auction); letter-spacing: -.03em; color: #dcebff; } .lot span { display: block; margin-top: 14px; font: italic 500 clamp(20px, 2vw, 32px)/1.2 var(--font-auction); letter-spacing: 0; }
 .thor { grid-column: 1 / -1; height: clamp(420px, 44vw, 660px); background: #131c26; } .thor .model { inset: 0; }
-.cosmos { grid-column: 1 / -1; height: clamp(420px, 46vw, 680px); background: #0e0529; } .cosmos .model { position: absolute; inset: 0; }
-.usher { background: #6a2465; }
+.cosmos { grid-column: 1 / -1; height: clamp(420px, 46vw, 680px); background: radial-gradient(#fff 1.300px, #0000 1.800px) 0 0/83px 71px, radial-gradient(#8ff1ff 1px, #0000 1.500px) 37px 29px/53px 67px, radial-gradient(ellipse 50% 60% at 30% 40%, #1b4bb0, #0000), radial-gradient(ellipse 50% 60% at 78% 60%, #7a1d86, #0000), #0e0529; } .cosmos .model { position: absolute; inset: 0; }
 .statement { max-width: 15ch; margin: 0 auto; text-align: center; font: 400 clamp(34px, 6.6vw, 104px)/.98 var(--font-masthead); }
-.contents { position: relative; background: #ffd51f; color: #0c0c0d; padding: clamp(36px, 6vw, 88px) var(--gutter) clamp(48px, 7vw, 110px); }
-.contents h2, .roster h2 { font: 400 clamp(30px, 4.4vw, 64px)/1 var(--font-masthead); }
+/* Three chapters, three backdrops: sun rays for the films, ink and energy for the heroes, red carpet for the rest. */
+.films { background: linear-gradient(#ffd51f00, #ffd51f 92%), radial-gradient(#0c0c0d1f 27%, #0000 30%) 0 0/16px 16px, repeating-conic-gradient(from 2deg at 84% 0, #ffb300 0 5deg, #ffd51f 5deg 10deg); color: #0c0c0d; }
+.heroes { color: #fff; --focus: #fff; background: linear-gradient(#0000 40%, #17123f), radial-gradient(#6f8bff66 28%, #0000 31%) 0 0/18px 18px, repeating-conic-gradient(from 3deg at 12% 0, #ffffff12 0 5deg, #0000 5deg 10deg), linear-gradient(#1d2a94, #3a1f86 45%, #17123f); }
+.extras { color: #fff; --focus: #fff; background: linear-gradient(90deg, #0000 calc(50% - 38vw), #ffffff14 calc(50% - 38vw) calc(50% - 37.4vw), #0000 calc(50% - 37.4vw) calc(50% + 37.4vw), #ffffff14 calc(50% + 37.4vw) calc(50% + 38vw), #0000 calc(50% + 38vw)), var(--grain), radial-gradient(ellipse 70% 30% at 50% 0, #ff6a4d, #0000), repeating-linear-gradient(45deg, #0000 0 22px, #0000001f 22px 24px), repeating-linear-gradient(-45deg, #0000 0 22px, #0000001f 22px 24px), #b3141d; }
+.contents { position: relative; padding: clamp(36px, 6vw, 88px) var(--gutter) clamp(48px, 7vw, 110px); }
+.contents h2 { font: 400 clamp(30px, 4.4vw, 64px)/1 var(--font-masthead); }
 .panels { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); margin-top: 28px; }
 .panel { position: relative; overflow: hidden; border: 6px solid #0c0c0d; color: #fff; text-decoration: none; display: block; --focus: #0c0c0d; }
 .caption { position: absolute; left: 0; bottom: 0; max-width: min(440px, 88%); padding: 14px 20px 16px; background: #fff; color: #0c0c0d; border: solid #0c0c0d; border-width: 6px 6px 0 0; margin: 0; transition: background .2s; }
 .panel:hover .caption { background: #0c0c0d; color: #fff; }
 .caption h3 { font: 400 clamp(22px, 2.4vw, 34px)/1.05 var(--font-masthead); }
 .caption p { margin-top: 6px; font: 500 20px/1.25 var(--font-ui); }
-.time { grid-column: 1 / -1; height: clamp(320px, 32vw, 460px); background: radial-gradient(ellipse 80% 70% at 50% 40%, #c8641a, #5d2a0d); }
-.strand { position: absolute; inset: 0 0 90px; }
-.strand svg { position: absolute; inset: 12% 0 auto; width: 100%; height: 76%; }
-.strand > svg path { fill: none; stroke: #ffe0a0; stroke-width: 7; }
-.strand > svg path + path { stroke: #ffb347; stroke-width: 4; }
-.strand > svg .branch { stroke: #ff5a36; stroke-dasharray: 14 8; }
-.strand > div { position: absolute; inset: 0 2%; display: flex; justify-content: space-between; align-items: center; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.strand > div span { flex: 0 1 auto; width: clamp(44px, 6.4vw, 96px); aspect-ratio: 1; padding: 1.1%; border: 4px solid #ffe0a0; border-radius: 50%; }
-.strand > div span:nth-child(odd) { translate: 0 -22%; }
-.strand > div span:nth-child(even) { translate: 0 24%; }
-.strand > div svg { position: static; width: 100%; height: 100%; }
-.time:hover .strand > div { transform: translateX(-2.500%); }
 .iron, .strange, .cap, .spider { height: clamp(420px, 46vw, 660px); }
 .iron { grid-column: span 5; background: #1457b8 linear-gradient(#9ccbff55 2px, #0000 2px) 0 0/72px 72px; background-image: linear-gradient(#9ccbff66 2px, #0000 2px), linear-gradient(90deg, #9ccbff66 2px, #0000 2px); background-size: 72px 72px; }
 .bust { position: absolute; inset: 0 0 12%; }
@@ -36,8 +27,8 @@
 .cap { grid-column: span 7; background: #eadcb8; }
 .rays { position: absolute; inset: -40%; background: var(--grain), repeating-conic-gradient(from 5deg, #b3261e 0 10deg, #eadcb8 10deg 20deg); }
 .spider { grid-column: span 5; background: radial-gradient(#0a0a2e59 26%, #0000 28%) 0 0/14px 14px, linear-gradient(#ff8a4a, #d53a5a 45%, #3a1f6e); }
-.jarvis { grid-column: 1 / -1; height: clamp(320px, 32vw, 460px); background: radial-gradient(ellipse 40% 90% at 30% 50%, #a34d0c, #0000), #1a0d04; }
-.orb { position: absolute; inset: 0 40% 0 0; } .hail { position: absolute; right: 6%; top: 50%; width: 40%; translate: 0 -80%; font: 400 clamp(26px, 3.6vw, 56px)/1.15 var(--font-butler); color: #ffd38a; }
+.jarvis { grid-column: 1 / -1; height: clamp(320px, 32vw, 460px); background: radial-gradient(ellipse 44% 100% at 30% 50%, #0b6fa8, #0000), #04213a; }
+.orb { position: absolute; inset: 0 40% 0 0; } .hail { position: absolute; right: 6%; top: 50%; width: 40%; translate: 0 -80%; font: 300 clamp(26px, 3.6vw, 56px)/1.15 var(--font-butler); color: #dff6ff; }
 .assemble { grid-column: 1 / -1; height: clamp(360px, 36vw, 520px); color: #1d1a17; background: linear-gradient(#0000 calc(100% - 3px), #c9c8bd 0) 0 0/100% 46px, linear-gradient(90deg, #0000 calc(100% - 3px), #c9c8bd 0) 0 0/46px 100%, #f4f2ea; }
 .neon { position: absolute; left: 34%; top: 7%; translate: -50% 0; padding: .1em .3em .2em .22em; font: 400 clamp(54px, 8vw, 130px)/1 var(--font-neon); color: #fff6f0; background: #1b1220; border: 5px solid #0d090f; border-radius: 16px; text-shadow: 0 0 6px #ff8b78, 0 0 18px #ff3b26, 0 0 44px #ff2a14, 0 0 90px #ff2a14; box-shadow: 0 0 80px #ff4a3057; }
 .supper { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0 2% 0 36%; background: linear-gradient(#0000 60%, #1d1a17 60% calc(60% + 4px), #a96c35 0); } .supper span { padding-bottom: 28px; } .supper i { display: grid; place-items: center; width: 62%; aspect-ratio: 1 / .9; margin: 0 auto -24%; padding: 0 16% 12%; border: 4px solid #1d1a17; border-radius: 44% 44% 0 0; } .supper svg { width: 100%; height: auto; } .supper span > svg { position: relative; }
@@ -46,8 +37,10 @@
 .side { position: absolute; left: 4%; top: 9%; color: #1a1108; font: 400 clamp(28px, 3.5vw, 54px)/1.12 var(--font-hand); rotate: -3deg; } .side span { display: block; }
 .model { position: absolute; inset: 0 0 14%; }
 .model svg { width: 60%; height: 100%; margin: auto; }
+/* While a 3D scene is on its way, its stand-in waits in the shadows. */
+.panel [data-state="waiting"] > svg { opacity: .22; }
 
-.roster { background: #131316; color: #fff; padding: clamp(48px, 7vw, 110px) var(--gutter); }
+.roster { padding-top: clamp(48px, 6vw, 96px); }
 .lede { max-width: 58ch; margin-top: 16px; font-size: 19px; }
 .roster ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.3vw, 20px); margin-top: 36px; }
 .roster li { display: grid; }
@@ -69,6 +62,5 @@ a.card:hover { transform: rotate(-1.500deg) scale(1.03); }
   .mixtape { height: 128vw; } .cassette { inset: 24% 0 22%; } .side { left: 20px; top: 20px; font-size: 32px; } .side span:nth-child(n + 3) { display: none; }
   .jarvis { height: 118vw; } .orb { inset: 24% 0 14%; } .hail { inset: 7% 20px auto; width: auto; translate: none; text-align: center; }
   .iron, .strange, .cap, .spider { grid-column: 1 / -1; height: 118vw; max-height: 620px; }
-  .strand > div span:nth-child(3n) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .panel *, .card { transition: none !important; } }

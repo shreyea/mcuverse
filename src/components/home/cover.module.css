@@ -11,8 +11,8 @@
 .print { position: absolute; inset: 0; background: var(--grain), linear-gradient(90deg, #0000 49.300%, #0003 49.900%, #fff4 50.100%, #0000 51%), linear-gradient(112deg, #fff0 30%, #ffffff30 42%, #fff0 54%), radial-gradient(ellipse at center, #0000 62%, #2a170066 104%); }
 .cover { background: #0c0c0d; }
 .masthead {
-  position: absolute; top: 66px; left: 0; right: 0; text-align: center;
-  font: 400 min(11.4vw, 24vh)/.86 var(--font-masthead); color: #ffd51f;
+  position: absolute; top: 92px; left: 0; right: 0; text-align: center;
+  font: 400 min(10.8vw, 23vh)/.86 var(--font-masthead); color: #ffd51f;
   -webkit-text-stroke: .09em #0c0c0d; paint-order: stroke fill;
   text-shadow: .02em .025em 0 #e4232b, .04em .05em 0 #e4232b, .06em .075em 0 #e4232b, .075em .095em 0 #0c0c0d, .09em .115em 0 #0c0c0d;
 }
@@ -24,7 +24,7 @@
 .inside { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 var(--gutter); color: #0c0c0d;
   background: radial-gradient(circle at 50% 50%, #ffd51f 0 34%, #ffd51f00 34%), repeating-conic-gradient(from 3deg at 50% 50%, #ffd51f 0 6deg, #ffc400 6deg 12deg); }
 @media (max-width: 700px) {
-  .masthead { font-size: min(21vw, 15vh); top: 72px; }
+  .masthead { font-size: min(18.5vw, 15vh); top: 72px; }
   .masthead span { display: block; }
   .lineLeft, .lineRight { max-width: 44vw; font-size: 17px; padding: 10px 12px; border-width: 4px; bottom: 74px; }
   .lineLeft strong, .lineRight strong { font-size: 17px; }

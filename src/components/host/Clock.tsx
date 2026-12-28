@@ -87,8 +87,6 @@ export function Clock({ face, className, ring }: { face: Face; className?: strin
         <g fill="#ff8f8a" opacity=".8"><circle cx="66" cy="152" r="11" /><circle cx="174" cy="152" r="11" /></g>
         <g className={s.eyes}>{eye(93, 0)}{eye(147, 1)}<g ref={look}>{pupil(93, 0)}{pupil(147, 1)}</g>
           {p.lids > 0 && p.lids < 1 && <g fill="#ffc7ae" stroke={L} strokeWidth="4">{[93, 147].map((x) => <path key={x} d={`M${x - 21} ${88 + p.lids * 50}V84h42v${4 + p.lids * 50}z`} style={{ clipPath: `ellipse(23px 27px at ${x}px 112px)` }} />)}</g>}</g>
-        {/* Her cat-eye glasses. */}
-        <g fill="none" stroke="#c2185f" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"><path d="M68 104L50 82l32 5q34-4 35 22 1 32-25 33-25-1-24-38zM172 104l18-22-32 5q-34-4-35 22-1 32 25 33 25-1 24-38zM116 106q4-5 8 0" /><path stroke="#ff8fb8" strokeWidth="2.500" d="M59 87l24 5M181 87l-24 5" /></g>
         <g className={s.brows} style={{ transform: `translateY(${p.brow[0]}px)` }}>{[90, 150].map((x, i) => <path key={x} {...line} strokeWidth="6" d={`M${x - 14} 76q14-10 28 0`} transform={`rotate(${(i ? -1 : 1) * p.brow[1]} ${x} 74)`} />)}</g>
         <circle cx="120" cy="140" r="6" fill={BRASS} stroke={L} strokeWidth="3" /><g className={s.mouth} key={face}>{mouth[face]}</g>
         <g fill="#fff" stroke={L} strokeWidth="3.500">{Array.from({ length: 9 }, (_, i) => { const a = 0.62 + (i / 8) * 1.9; return <circle key={i} cx={(120 + Math.cos(a) * 89).toFixed(1)} cy={(134 + Math.sin(a) * 89).toFixed(1)} r="7.500" />; })}</g>
