@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { getRoom, rooms } from "@/lib/rooms";
 
 type Props = { params: Promise<{ room: string }> };
+// Every address is built ahead of time, so there is nothing to wait for.
+export const instant = false;
 export const generateStaticParams = () => rooms.map((r) => ({ room: r.slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

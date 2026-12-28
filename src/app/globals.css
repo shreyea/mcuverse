@@ -17,6 +17,14 @@
   --font-butler: var(--f-butler), Optima, sans-serif;
   --font-shop: var(--f-shop), Impact, sans-serif;
   --font-neon: var(--f-neon), cursive;
+  --font-ticket: var(--f-ticket), "Arial Black", sans-serif;
+  --font-auction: var(--f-auction), Didot, serif;
+  --font-cosmic: var(--f-cosmic), "Arial Black", sans-serif;
+  --font-saga: var(--f-saga), Georgia, serif;
+  --font-skald: var(--f-skald), Georgia, serif;
+  --font-headline: var(--f-headline), Impact, sans-serif;
+  --font-column: var(--f-column), Georgia, serif;
+  --font-showtime: var(--f-showtime), Impact, serif;
   --font-hand: var(--f-hand), "Comic Sans MS", cursive;
   --font-stereo: var(--f-stereo), "Arial Black", sans-serif;
   /* Fine grain shared by every printed or painted surface. */
@@ -33,9 +41,17 @@ body:has([data-world="profile"]) { --frame-ink: #fbe9c8; --frame-ground: #3b1d0e
 body:has([data-world="iron-man"]) { --frame-ink: #fff; --frame-ground: #4d070c; --frame-accent: #ffc23a; background: #5e0a10; }
 body:has([data-world="assemble"]) { --frame-ink: #fff; --frame-ground: #1d1a17; --frame-accent: #f2b01e; --nav-ground: #1d1a17; background: #1d1a17; }
 body:has([data-world="mixtape"]) { --frame-ink: #fff; --frame-ground: #16294f; --frame-accent: #ff7a1a; --nav-ground: #16294f; background: #1d3a6d; }
+body:has([data-world="box-office"]) { --frame-ink: #fff; --frame-ground: #3a1238; --frame-accent: #ffc93d; --nav-ground: #3a1238; background: #6a2465; }
+body:has([data-world="vault"]) { --frame-ink: #0f1f19; --frame-ground: #f6f3ea; --frame-accent: #a3161f; --nav-ground: #f6f3ea; background: #f6f3ea; }
+body:has([data-world="star-map"]) { --frame-ink: #fff; --frame-ground: #0a0412; --frame-accent: #2fe3ff; --nav-ground: #0a0412; background: #0e0529; }
 body:has([data-world="jarvis"]) { --frame-ink: #fff1d8; --frame-ground: #1a0d04; --frame-accent: #ffb44a; background: #1a0d04; }
 body:has([data-world="spider-man"]) { --frame-ink: #fff; --frame-ground: #c8141f; --frame-accent: #ffe14a; --nav-ground: #14102a; background: #14102a; }
 body:has([data-world="captain-america"]) { --frame-ink: #f4e8cb; --frame-ground: #1c3158; --frame-accent: #d8372c; --nav-ground: #1c3158; background: #2a2420; }
+body:has([data-world="thor"]) { --frame-ink: #eef3f7; --frame-ground: #131c26; --frame-accent: #7cc6ff; --nav-ground: #131c26; background: #131c26; }
+body:has([data-world="stories"]) { --frame-ink: #150a10; --frame-ground: #f0567a; --frame-accent: #ffe14d; --nav-ground: #f0567a; background: #f0567a; }
+body:has([data-world="story"]) { --frame-ink: #fffaf0; --frame-ground: #150a10; --frame-accent: #ffe14d; --nav-ground: #150a10; background: #fffaf0; }
+body:has([data-world="quiz"]) { --frame-ink: #fff; --frame-ground: #07020f; --frame-accent: #5dffa0; --nav-ground: #07020f; background: #07020f; }
+body:has([data-world="facts"]) { --frame-ink: #07211f; --frame-ground: #17b3a3; --frame-accent: #ffdb3d; --nav-ground: #17b3a3; background: #17b3a3; }
 body:has([data-world="doctor-strange"]) { --frame-ink: #ffe9c9; --frame-ground: #052422; --frame-accent: #ff9a3c; --nav-ground: #052422; background: #052422; }
 
 *, *::before, *::after { box-sizing: border-box; }

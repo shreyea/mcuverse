@@ -55,7 +55,7 @@ export function Ticket({ post, now, seated, live, act, away }: Props) {
         </header>
         <p className={s.by}><Badge hero={post.author.hero} /><span><b>{post.author.name}</b> {ago(post.createdAt, now)}</span></p>
         {post.hidden && <p className={s.wrong}>Several people reported this, so only you can see it until it has been checked.</p>}
-        <Spoiler film={cover}>
+        <Spoiler film={cover} about="what this fan wrote">
           {post.startsAt && <p className={s.when}>{new Date(post.startsAt).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}<span> your time</span></p>}
           <p className={s.body}>{post.body}</p>
           <div className={s.choices} role="group" aria-label="Your answer">
@@ -84,7 +84,7 @@ export function Ticket({ post, now, seated, live, act, away }: Props) {
         {open && (
           <div className={s.thread}>
             {replies === null ? <p>Reading the back of the ticket.</p> : (
-              <Spoiler film={cover}><ol>{replies.filter((r) => !muted.includes(r.author.id)).map((r) => <li key={r.id}><p className={s.by}><Badge hero={r.author.hero} /><span><b>{r.author.name}</b> {ago(r.createdAt, now)}</span></p><p className={s.body}>{r.body}</p>{r.mine && <button type="button" disabled={busy} onClick={async () => { if (await run((b) => b.remove(r.id), "Reply removed.")) fetchReplies(); }}>Remove</button>}</li>)}</ol></Spoiler>
+              <Spoiler film={cover} about="what people replied"><ol>{replies.filter((r) => !muted.includes(r.author.id)).map((r) => <li key={r.id}><p className={s.by}><Badge hero={r.author.hero} /><span><b>{r.author.name}</b> {ago(r.createdAt, now)}</span></p><p className={s.body}>{r.body}</p>{r.mine && <button type="button" disabled={busy} onClick={async () => { if (await run((b) => b.remove(r.id), "Reply removed.")) fetchReplies(); }}>Remove</button>}</li>)}</ol></Spoiler>
             )}
             {seated ? <form onSubmit={reply}><label htmlFor={`r-${post.id}`}>Your reply</label><textarea id={`r-${post.id}`} rows={2} maxLength={1200} value={text} onChange={(e) => setText(e.target.value)} /><button type="submit" disabled={busy || text.trim().length < 2}>Reply</button></form> : <p>Take a seat to reply.</p>}
           </div>

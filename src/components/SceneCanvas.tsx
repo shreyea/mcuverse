@@ -10,6 +10,14 @@ const scenes: Record<string, () => Promise<SceneFactory>> = {
   swing: () => import("./spider/swingScene").then((m) => m.createSwing),
   mask: () => import("./spider/maskScene").then((m) => m.createMask),
   tape: () => import("./mixtape/tapeScene").then((m) => m.createTape),
+  map: () => import("./starmap/mapScene").then((m) => m.createMap),
+  call: () => import("./thor/callScene").then((m) => m.createCall),
+  stones: () => import("./thor/stonesScene").then((m) => m.createStones),
+  forge: () => import("./thor/forgeScene").then((m) => m.createForge),
+  bridge: () => import("./thor/bridgeScene").then((m) => m.createBridge),
+  dark: () => import("./quiz/darkScene").then((m) => m.createDark),
+  door: () => import("./vault/doorScene").then((m) => m.createDoor),
+  lots: () => import("./vault/lotScene").then((m) => m.createLots),
   shield: () => import("./cap/shieldScene").then((m) => m.createShield),
 };
 

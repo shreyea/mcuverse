@@ -1,0 +1,32 @@
+/* The star map: poster colours, black pen lines and a sky full of energy, after the cosmic comics of the 1960s. */
+.map { --ink: #0a0412; position: relative; min-height: max(100svh, 680px); background: #0e0529; color: var(--ink); overflow: hidden; --focus: #fff; }
+.sky { position: absolute; inset: 0; } .loading { position: absolute; right: 22%; top: 48%; color: #ffe32e; font: 800 24px/1 var(--font-cosmic); }
+.pins button { position: absolute; left: 0; top: 0; visibility: hidden; padding: 6px 10px 7px; border: 3px solid var(--ink); background: #fff; font: 600 17px/1 var(--font-ui); white-space: nowrap; will-change: transform; }
+.pins button:hover { background: #2fe3ff; } .pins button[data-route="true"] { background: #ffe32e; } .pins button[data-here="true"] { background: #ff2d8e; color: #0a0412; }
+.panel { position: relative; width: min(420px, 33vw); min-width: 340px; max-height: max(100svh, 680px); margin-left: var(--gutter); padding: 92px 6px 24px 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #ff2d8e #0000; }
+.panel h1 { font: 800 clamp(42px, 4.6vw, 74px)/.95 var(--font-cosmic); letter-spacing: -.05em; color: #ffe32e; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; }
+.pick, .route, .note, .hint { margin-top: 16px; padding: 16px 18px 18px; background: #fff; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); --focus: #0a0412; }
+.pick { background: #2fe3ff; } .pick label span { display: block; margin-bottom: 8px; font: 600 18px/1 var(--font-ui); }
+.pick select { width: 100%; min-height: 48px; padding: 0 10px; border: 3px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: 600 18px/1.2 var(--font-ui); }
+.zoom, .keys { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 12px; }
+.zoom button, .keys button { min-height: 46px; padding: 0 10px; border: 3px solid var(--ink); background: #fff; font: 600 18px/1 var(--font-ui); } .zoom button[aria-pressed="true"] { background: var(--ink); color: #ffe32e; } .zoom button:hover, .keys button:hover:enabled { background: #ffe32e; color: var(--ink); }
+.keys button:disabled { opacity: .45; cursor: default; } .keys .fly { background: #ff2d8e; }
+.route { background: #ffe32e; } .count { font: 600 17px/1.2 var(--font-ui); } .count b { display: block; margin-bottom: 3px; font: 800 19px/1.15 var(--font-cosmic); letter-spacing: -.03em; }
+.route ol { position: relative; display: flex; justify-content: space-between; gap: 4px; margin-top: 12px; } .route ol::before { content: ""; position: absolute; inset: 50% 8px auto; border-top: 4px dashed var(--ink); translate: 0 -2px; }
+.route ol button { position: relative; width: 40px; height: 40px; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: #fff; font: 600 18px/1 var(--font-ui); } .route ol button[data-done="true"] { background: #2fe3ff; } .route ol button[aria-current] { background: #ff2d8e; scale: 1.14; }
+.note { animation: slap .32s cubic-bezier(.2, 1.6, .4, 1); } .note h2 { font: 800 25px/1.05 var(--font-cosmic); letter-spacing: -.04em; } .now { margin-top: 8px; font-size: 18px; line-height: 1.45; } .now + p, .note > p { margin-top: 10px; }
+.note h3 { margin-top: 18px; padding-top: 14px; border-top: 4px solid; font: 600 19px/1.1 var(--font-ui); } .note ul { display: grid; gap: 14px; margin-top: 10px; }
+.note li > button { padding: 4px 0; border: 0; background: none; font: 600 18px/1.2 var(--font-ui); text-align: left; text-decoration: underline 3px #ff2d8e; text-underline-offset: 4px; } .note li > button:hover { background: #ffe32e; } .hint { font-size: 18px; }
+@keyframes slap { from { opacity: 0; transform: translateY(14px) rotate(-1.5deg); } }
+
+.index { padding: clamp(52px, 7vw, 110px) var(--gutter); background: radial-gradient(#ff2d8e 26%, #0000 29%) 0 0/14px 14px, #ff5a9f; color: #0a0412; --focus: #0a0412; }
+.index header { max-width: 760px; } .index h2 { font: 800 clamp(34px, 5.4vw, 84px)/.98 var(--font-cosmic); letter-spacing: -.05em; } .index header p, .small { width: fit-content; margin-top: 16px; padding: 10px 14px; background: #fff; border: 4px solid; font-size: 18px; line-height: 1.4; } .small { max-width: 72ch; margin-top: 28px; font-size: 16px; }
+.groups { display: grid; gap: 28px; margin-top: 32px; } .groups h3 { width: fit-content; padding: 6px 12px 8px; background: #0a0412; color: #ffe32e; font: 800 19px/1 var(--font-cosmic); letter-spacing: -.03em; } .groups ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.groups button { display: flex; align-items: baseline; gap: 10px; min-height: 46px; padding: 11px 14px; border: 4px solid #0a0412; background: #fff; font: 600 19px/1 var(--font-ui); text-align: left; } .groups button[data-been="true"] { background: #ffe32e; } .groups button:hover { background: #2fe3ff; } .groups small { font: 500 16px/1 var(--font-ui); }
+
+@media (max-width: 860px) {
+  .map { min-height: 0; } .sky { position: sticky; top: 0; inset: auto; height: 52svh; z-index: 1; } .pins { position: sticky; top: 0; height: 0; margin-top: -52svh; z-index: 2; } .map { overflow: clip; }
+  .panel { position: static; width: auto; min-width: 0; max-height: none; margin: 52svh 0 0; padding: 18px var(--gutter) 36px; overflow: visible; background: #2a0a5c; } .panel h1 { font-size: 46px; }
+  .pins button { font-size: 16px; padding: 5px 8px 6px; } .loading { right: auto; left: 50%; translate: -50%; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .note { animation: none; } }

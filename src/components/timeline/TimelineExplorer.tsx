@@ -199,8 +199,8 @@ export function TimelineExplorer() {
             </dl>
             {film.orderNote && <p className={s.note}>{film.orderNote}</p>}
             <button type="button" className={s.stampButton} aria-pressed={isWatched} onClick={() => toggleWatched(current)}>{isWatched ? "Undo watched" : "Stamp as watched"}</button>
-            <Link href={`/assemble/${current}`} className={s.discuss}>Talk about it at the table</Link>
-            {" "}<Link href={`/mixtape#${current}`} className={s.discuss} style={{ marginLeft: 18 }}>Play its tape</Link>
+            <Link href={`/stories/${current}`} className={s.discuss} style={{ marginRight: 18 }}>Read the story</Link>{" "}<Link href={`/assemble/${current}`} className={s.discuss}>Talk about it at the table</Link>
+            {" "}<Link href={`/mixtape#${current}`} className={s.discuss} style={{ marginLeft: 18 }}>Play its tape</Link>{" "}<Link href={`/star-map#film=${film.slug}`} className={s.discuss} style={{ marginLeft: 18 }}>Fly its route</Link>
           </div>
           {isWatched && <span className={s.stamp} aria-hidden="true">Watched</span>}
         </article>

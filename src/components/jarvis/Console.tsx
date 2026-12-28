@@ -79,7 +79,7 @@ export function Console() {
               {t.a ? (
                 <div className={s.reply}>
                   <p className={s.say}>{t.a.say}</p>
-                  {t.a.lines && <ul>{t.a.lines.map((l, i) => <li key={i}>{l.head && <h2>{l.head}</h2>}<Spoiler film={l.spoils}><p>{l.text}</p></Spoiler></li>)}</ul>}
+                  {t.a.lines && <ul>{t.a.lines.map((l, i) => <li key={i}>{l.head && <h2>{l.head}</h2>}<Spoiler film={l.spoils} about="the answer to this"><p>{l.text}</p></Spoiler></li>)}</ul>}
                   {t.a.link && <Link href={t.a.link.href} className={s.go}>{t.a.link.label}</Link>}
                 </div>
               ) : <p className={s.wait}>One moment.</p>}

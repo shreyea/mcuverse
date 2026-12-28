@@ -36,7 +36,7 @@ export function Armory({ forms }: { forms: Character["forms"] }) {
       <div className={s.spec} aria-live="polite">
         <h3>{form.name.split(", ")[0]}</h3>
         {form.name.includes(", ") && <p className={s.alias}>{form.name.split(", ")[1]}</p>}
-        <Spoiler key={form.id} film={form.spoils}><p>{form.text}</p></Spoiler>
+        <Spoiler key={form.id} film={form.spoils} about="what becomes of it"><p>{form.text}</p></Spoiler>
         <p className={s.first}>First seen in <strong>{getFilm(form.film).title}</strong></p>
       </div>
     </section>

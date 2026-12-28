@@ -5,6 +5,7 @@ import { FilmGlyph } from "@/components/FilmGlyph";
 import { roster } from "@/lib/characters";
 import { films } from "@/lib/films";
 import { useReducedMotion } from "@/lib/motion";
+import { fanRank, useFan } from "@/lib/quiz";
 import { ensureVariant, nexusEvents, nextRank, rankFor, updateProfile, useProfile } from "@/lib/profile";
 import { useWatched } from "@/lib/watched";
 import { Aura } from "./Aura";
@@ -29,6 +30,7 @@ async function shrink(file: File): Promise<string> {
 }
 
 export function ProfileDesk() {
+  const fan = useFan();
   const me = useProfile();
   const watched = useWatched();
   const still = useReducedMotion();
@@ -84,6 +86,7 @@ export function ProfileDesk() {
               <dl>
                 <div><dt>Variant</dt><dd>{code}</dd></div>
                 <div><dt>Standing</dt><dd>{rankFor(seen.length)}</dd></div>
+                {fan.best >= 0 && <div><dt>Quiz rank</dt><dd>{fanRank(fan.best).name}</dd></div>}
                 <div><dt>Allegiance</dt><dd>{roster.find((h) => h.id === me.hero)?.name}</dd></div>
               </dl>
             </div>

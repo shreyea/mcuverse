@@ -46,7 +46,7 @@ export default function DoctorStrangePage() {
           <h2 id="relics">Handle with care</h2>
           <ul>
             {c.forms.map((f, i) => (
-              <li key={f.id}><svg viewBox="0 0 200 250" aria-hidden="true">{relics[i]}</svg><h3>{f.name}</h3><Spoiler film={f.spoils}><p>{f.text}</p></Spoiler><p className={s.where}>First seen in <cite>{getFilm(f.film).title}</cite></p></li>
+              <li key={f.id}><svg viewBox="0 0 200 250" aria-hidden="true">{relics[i]}</svg><h3>{f.name}</h3><Spoiler film={f.spoils} about="what becomes of it"><p>{f.text}</p></Spoiler><p className={s.where}>First seen in <cite>{getFilm(f.film).title}</cite></p></li>
             ))}
           </ul>
         </section>
@@ -55,7 +55,7 @@ export default function DoctorStrangePage() {
 
         <section className={s.orbit} aria-labelledby="people">
           <h2 id="people">In his orbit</h2>
-          <ul>{c.relationships.map((r, i) => <li key={r.name} style={{ "--i": i } as CSSProperties}><h3>{r.name}</h3><p className={s.role}>{r.role}</p><Spoiler film={r.spoils}><p>{r.text}</p></Spoiler></li>)}</ul>
+          <ul>{c.relationships.map((r, i) => <li key={r.name} style={{ "--i": i } as CSSProperties}><h3>{r.name}</h3><p className={s.role}>{r.role}</p><Spoiler film={r.spoils} about={`how things go with ${r.name}`}><p>{r.text}</p></Spoiler></li>)}</ul>
         </section>
 
         <section className={s.music} aria-labelledby="music">

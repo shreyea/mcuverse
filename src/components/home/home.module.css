@@ -1,6 +1,10 @@
+.vault { grid-column: 1 / -1; height: clamp(400px, 40vw, 600px); background: #07142e; } .relic { position: absolute; inset: 0; } .lot { position: absolute; left: clamp(22px, 4vw, 64px); top: clamp(22px, 3.6vw, 56px); font: 700 clamp(56px, 9vw, 150px)/.9 var(--font-auction); letter-spacing: -.03em; color: #dcebff; } .lot span { display: block; margin-top: 14px; font: italic 500 clamp(20px, 2vw, 32px)/1.2 var(--font-auction); letter-spacing: 0; }
+.thor { grid-column: 1 / -1; height: clamp(420px, 44vw, 660px); background: #131c26; } .thor .model { inset: 0; }
+.cosmos { grid-column: 1 / -1; height: clamp(420px, 46vw, 680px); background: #0e0529; } .cosmos .model { position: absolute; inset: 0; }
+.usher { background: #6a2465; }
 .statement { max-width: 15ch; margin: 0 auto; text-align: center; font: 400 clamp(34px, 6.6vw, 104px)/.98 var(--font-masthead); }
 .contents { position: relative; background: #ffd51f; color: #0c0c0d; padding: clamp(36px, 6vw, 88px) var(--gutter) clamp(48px, 7vw, 110px); }
-.contents h2, .roster h2, .letters h2 { font: 400 clamp(30px, 4.4vw, 64px)/1 var(--font-masthead); }
+.contents h2, .roster h2 { font: 400 clamp(30px, 4.4vw, 64px)/1 var(--font-masthead); }
 .panels { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); margin-top: 28px; }
 .panel { position: relative; overflow: hidden; border: 6px solid #0c0c0d; color: #fff; text-decoration: none; display: block; --focus: #0c0c0d; }
 .caption { position: absolute; left: 0; bottom: 0; max-width: min(440px, 88%); padding: 14px 20px 16px; background: #fff; color: #0c0c0d; border: solid #0c0c0d; border-width: 6px 6px 0 0; margin: 0; transition: background .2s; }
@@ -51,24 +55,20 @@
 .texture { grid-area: 1 / 1; width: 100%; aspect-ratio: 1; }
 .badge { grid-area: 1 / 1; place-self: center; width: 64%; aspect-ratio: 1; padding: 11%; border-radius: 50%; background: var(--ground); border: 5px solid var(--ink); }
 .plate { display: flex; flex-direction: column; padding: 14px 14px 12px; border-top: 5px solid #fff; background: var(--ground); font: 500 18px/1.2 var(--font-ui); }
-.plate strong { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.05; margin-bottom: 5px; font-weight: 700; }
+.plate strong { font-synthesis: none; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.05; margin-bottom: 5px; font-weight: 700; }
 .plate em { margin-top: auto; padding-top: 14px; font-style: normal; font-weight: 600; }
 a.card .plate em { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
 a.card { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 a.card:hover { transform: rotate(-1.500deg) scale(1.03); }
 
-.letters { background: #f4f1ea; color: #131316; padding: clamp(48px, 7vw, 100px) var(--gutter); }
-.letters dl { margin-top: 30px; border-top: 5px solid; }
-.letters dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 32px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid; }
-.letters dt { font: 400 clamp(22px, 2.8vw, 40px)/1.05 var(--font-masthead); }
-.letters dd { max-width: 56ch; font-size: 19px; }
 @media (max-width: 900px) { .roster ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plate strong { font-size: 21px; } }
 @media (max-width: 760px) {
   .supper { grid-template-columns: repeat(3, minmax(0, 1fr)); bottom: 140px; padding: 0 3%; } .assemble { height: 128vw; max-height: none; } .supper span:nth-child(n + 4) { display: none; } .neon { left: 50%; font-size: 19vw; }
+  .cosmos, .thor { height: 128vw; }
+  .vault { height: 128vw; } .relic { inset: 22% 0 16%; }
   .mixtape { height: 128vw; } .cassette { inset: 24% 0 22%; } .side { left: 20px; top: 20px; font-size: 32px; } .side span:nth-child(n + 3) { display: none; }
   .jarvis { height: 118vw; } .orb { inset: 24% 0 14%; } .hail { inset: 7% 20px auto; width: auto; translate: none; text-align: center; }
   .iron, .strange, .cap, .spider { grid-column: 1 / -1; height: 118vw; max-height: 620px; }
   .strand > div span:nth-child(3n) { display: none; }
-  .letters dl div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .panel *, .card { transition: none !important; } }

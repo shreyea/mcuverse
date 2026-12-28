@@ -249,7 +249,62 @@ export const captainAmerica: Character = {
   ],
 };
 
-for (const c of [ironMan, doctorStrange, spiderMan, captainAmerica]) {
+export const thor: Character = {
+  slug: "thor",
+  name: "Thor",
+  realName: "Thor Odinson",
+  intro: "Fifteen hundred years old, and still finding out what he’s for. He was sent to Earth as a punishment, and kept coming back because he liked the people.",
+  origin: [
+    { title: "A prince", text: "He grows up in Asgard with a brother, a throne waiting for him and a hammer that wins every argument. On the day he is to be crowned, Frost Giants break into the vault." },
+    { title: "A war by lunchtime", text: "Told to leave it alone, he takes his friends to Jotunheim and starts a fight a thousand years of peace had been holding off. Odin has to come and fetch him." },
+    { title: "Nobody", text: "Odin takes his power, his armour and his hammer, and throws him to Earth. He lands in New Mexico, where a scientist hits him with her car." },
+  ],
+  forms: [
+    { id: "mjolnir", name: "Mjolnir", film: "thor", text: "Uru metal, from the heart of a dying star. Odin whispers a rule to it on the way down: whoever holds this hammer, if they be worthy, shall have the power of Thor." },
+    { id: "swords", name: "Borrowed swords", film: "ragnarok", text: "No hammer, no hair, no cape. On Sakaar he goes into the arena with whatever is on the rack, and finds out who the champion is." },
+    { id: "shards", name: "Mjolnir, in pieces", film: "ragnarok", spoils: "ragnarok", text: "Hela stops it with one hand and closes her fingers. The pieces lie in the grass on a Norwegian cliff for years." },
+    { id: "stormbreaker", name: "Stormbreaker", film: "infinity-war", spoils: "infinity-war", text: "He holds a star’s furnace open with his bare hands while Eitri pours the metal. Groot gives his own arm for the handle. It calls the Bifröst, too." },
+    { id: "mended", name: "Mjolnir, mended", film: "love-and-thunder", spoils: "love-and-thunder", text: "He once asked it to look after Jane, and it did as it was told. The cracks still glow, and the pieces can fly apart and come back." },
+    { id: "thunderbolt", name: "Zeus’s Thunderbolt", film: "love-and-thunder", spoils: "love-and-thunder", text: "Taken from Zeus after a short disagreement. He uses it to lend his power to a crowd of kidnapped children, one teddy bear included." },
+  ],
+  powers: [
+    { name: "Lightning", text: "He used to call it down through the hammer. Later it comes straight from him." },
+    { name: "Flight, more or less", text: "He throws the hammer very hard and doesn’t let go. It looks better than it sounds." },
+    { name: "Strength", text: "He can trade punches with the Hulk, and will tell anyone who asks that he won." },
+    { name: "Taking a beating", text: "He has stood in the full blast of a star and lived. He wouldn’t recommend it." },
+    { name: "The call", text: "He holds out a hand and waits. Whatever is in the way is about to have a door in it." },
+    { name: "A very long life", text: "Around fifteen centuries so far. He describes most of the last ten as his youth." },
+  ],
+  moments: [
+    { title: "It won’t move", place: "Puente Antiguo, New Mexico", film: "thor", text: "He fights through a whole S.H.I.E.L.D. camp in the rain to reach the hammer. It stays exactly where it is, and he kneels down in the mud." },
+    { title: "The Bifröst breaks", place: "Asgard", film: "thor", text: "He smashes the bridge to save the Frost Giants he once wanted dead, and with it his only way back to Jane." },
+    { title: "Funeral boats", place: "Asgard", film: "dark-world", text: "Frigga’s boat goes over the edge of the world, and the whole city lets its lights go up after her." },
+    { title: "A friend from work", place: "The arena, Sakaar", film: "ragnarok", text: "The champion comes through the gate, and Thor is the only person in the building who is delighted." },
+    { title: "“I’m still worthy”", place: "Asgard, 2013", film: "endgame", text: "He goes back to the day his mother died. She knows who he is at once. He holds out his hand, and the hammer still comes." },
+    { title: "Uncle Thor", place: "Everywhere they’re needed", film: "love-and-thunder", text: "Pancakes first. Then he and Gorr’s daughter go off to save somebody, and she carries the axe." },
+  ],
+  relationships: [
+    { name: "Loki", role: "Brother", spoils: "infinity-war", text: "Betrayed him more times than either could count, and died saving him. Thor never really stopped looking for him." },
+    { name: "Odin", role: "Father", text: "Took everything away to teach him something. Annoyingly, it worked." },
+    { name: "Frigga", role: "Mother", spoils: "endgame", text: "“Everyone fails at who they’re supposed to be.” He needed fifteen hundred years and a time machine to hear it." },
+    { name: "Jane Foster", role: "The one he should have called", spoils: "love-and-thunder", text: "Hit him with a car, twice, then changed what he wanted. In the end she was Thor as well, and died in his arms." },
+    { name: "Valkyrie", role: "The last of the Valkyries", spoils: "endgame", text: "He gave her his throne because she was already doing the job." },
+    { name: "Bruce Banner", role: "Friend from work", text: "The strongest Avenger. Thor would like that recount." },
+    { name: "Rocket", role: "The rabbit", spoils: "infinity-war", text: "Gave him an eye, a lift to a dying star, and somebody to say it all out loud to." },
+    { name: "Heimdall", role: "The one who sees", spoils: "infinity-war", text: "Kept the gate, broke the rules when it mattered, and used his last breath to send Hulk home." },
+    { name: "Love", role: "The family he chose", spoils: "love-and-thunder", text: "Gorr’s daughter, brought back by Eternity. She calls him Uncle Thor." },
+  ],
+  films: ["thor", "avengers", "dark-world", "age-of-ultron", "ragnarok", "infinity-war", "endgame", "love-and-thunder", "doomsday"],
+  music: [
+    { title: "Immigrant Song", artist: "Led Zeppelin", film: "ragnarok", text: "Written after a trip to Iceland. It mentions the hammer of the gods, so this was only a matter of time." },
+    { title: "Earth to Asgard", artist: "Patrick Doyle", film: "thor", text: "The first theme: homesick, in both directions." },
+    { title: "Into Eternity", artist: "Brian Tyler", film: "dark-world", text: "A choir for the funeral boats." },
+    { title: "Ragnarok Suite", artist: "Mark Mothersbaugh", film: "ragnarok", text: "Norse gods and an old synthesiser. It should not work." },
+    { title: "Sweet Child O’ Mine", artist: "Guns N’ Roses", film: "love-and-thunder", text: "The last big one, for him and for Love." },
+  ],
+};
+
+for (const c of [ironMan, doctorStrange, spiderMan, captainAmerica, thor]) {
   [...c.films, ...c.moments.map((m) => m.film), ...c.music.map((m) => m.film), ...c.forms.map((f) => f.film)].forEach(getFilm);
 }
 
@@ -262,7 +317,7 @@ export const roster = [
   { id: "iron-man", name: "Iron Man", world: "Blueprints that build themselves", href: "/heroes/iron-man" },
   { id: "doctor-strange", name: "Doctor Strange", world: "A city that folds", href: "/heroes/doctor-strange" },
   { id: "captain-america", name: "Captain America", world: "1940s enlistment posters", href: "/heroes/captain-america" },
-  { id: "thor", name: "Thor", world: "Rune carvings and storms" },
+  { id: "thor", name: "Thor", world: "Rune carvings and storms", href: "/heroes/thor" },
   { id: "hulk", name: "Hulk", world: "Panels that crack" },
   { id: "black-widow", name: "Black Widow", world: "Redacted files" },
   { id: "spider-man", name: "Spider-Man", world: "Halftone and web lines", href: "/heroes/spider-man" },

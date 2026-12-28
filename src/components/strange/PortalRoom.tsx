@@ -178,7 +178,7 @@ export function PortalRoom({ moments }: { moments: Character["moments"] }) {
         <canvas ref={canvas} aria-hidden="true" />
         <div className={s.placard} aria-live="polite" data-away={next !== null || undefined}>
           <h3>{place.title}</h3>
-          <Spoiler key={here} film={place.film}><p>{place.text}</p></Spoiler>
+          <Spoiler key={here} film={place.film} about="what happens in this place"><p>{place.text}</p></Spoiler>
           <p className={s.where}>{place.place}, <cite>{getFilm(place.film).title}</cite></p>
         </div>
       </div>

@@ -124,3 +124,5 @@
   .relics p { font-size: 17px; } .relics h3 { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .fold { height: auto; } .sky { position: relative; } .record { animation: none; } .wheel, .wheel button, .placard, .relics svg { transition: none; } }
+
+.relics li { min-width: 0; }

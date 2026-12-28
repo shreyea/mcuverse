@@ -49,13 +49,13 @@ export default function IronManPage() {
         <section className={s.moments} aria-labelledby="moments">
           <h2 id="moments" className="vh">Key moments</h2>
           <ol>
-            {c.moments.map((m) => <li key={m.title}><h3>{m.title}</h3><div><Spoiler film={m.film}><p>{m.text}</p></Spoiler><p className={s.where}>{m.place}, <cite>{getFilm(m.film).title}</cite></p></div></li>)}
+            {c.moments.map((m) => <li key={m.title}><h3>{m.title}</h3><div><Spoiler film={m.film} about="how this scene goes"><p>{m.text}</p></Spoiler><p className={s.where}>{m.place}, <cite>{getFilm(m.film).title}</cite></p></div></li>)}
           </ol>
         </section>
 
         <section className={s.circuit} aria-labelledby="people">
           <h2 id="people">Wired to Tony</h2>
-          <ul>{c.relationships.map((r) => <li key={r.name}><div><h3>{r.name}</h3><p className={s.role}>{r.role}</p><Spoiler film={r.spoils}><p>{r.text}</p></Spoiler></div></li>)}</ul>
+          <ul>{c.relationships.map((r) => <li key={r.name}><div><h3>{r.name}</h3><p className={s.role}>{r.role}</p><Spoiler film={r.spoils} about={`how things go with ${r.name}`}><p>{r.text}</p></Spoiler></div></li>)}</ul>
         </section>
 
         <Debts />

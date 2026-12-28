@@ -44,12 +44,12 @@ export default function CaptainAmericaPage() {
 
         <section className={s.newsreel} aria-labelledby="moments">
           <h2 id="moments">The newsreel</h2>
-          <ol>{c.moments.map((m, i) => <li key={m.title}><svg viewBox="0 0 220 220" aria-hidden="true">{frames[i]}</svg><div><h3>{m.title}</h3><Spoiler film={m.film}><p>{m.text}</p></Spoiler><p className={s.where}>{m.place}, <cite>{getFilm(m.film).title}</cite></p></div></li>)}</ol>
+          <ol>{c.moments.map((m, i) => <li key={m.title}><svg viewBox="0 0 220 220" aria-hidden="true">{frames[i]}</svg><div><h3>{m.title}</h3><Spoiler film={m.film} about="how this scene goes"><p>{m.text}</p></Spoiler><p className={s.where}>{m.place}, <cite>{getFilm(m.film).title}</cite></p></div></li>)}</ol>
         </section>
 
         <section className={s.tags} aria-labelledby="people">
           <h2 id="people">The ones he carries</h2>
-          <ul>{c.relationships.map((r) => <li key={r.name}><h3>{r.name}</h3><p className={s.role}>{r.role}</p><Spoiler film={r.spoils}><p>{r.text}</p></Spoiler></li>)}</ul>
+          <ul>{c.relationships.map((r) => <li key={r.name}><h3>{r.name}</h3><p className={s.role}>{r.role}</p><Spoiler film={r.spoils} about={`how things go with ${r.name}`}><p>{r.text}</p></Spoiler></li>)}</ul>
         </section>
 
         <section className={s.notes} aria-labelledby="music">
@@ -63,7 +63,7 @@ export default function CaptainAmericaPage() {
           </div>
         </section>
       </main>
-      <SiteFooter next={{ href: "/heroes/iron-man", label: "Iron Man", line: "Next world" }} />
+      <SiteFooter next={{ href: "/heroes/thor", label: "Thor", line: "Next world" }} />
     </>
   );
 }

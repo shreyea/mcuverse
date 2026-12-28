@@ -22,7 +22,7 @@ export function ShieldRack({ forms }: { forms: Character["forms"] }) {
       <div className={s.standBox}><SceneCanvas scene="shield" mode="stand" pick={form.id} className={s.stand} label={`${form.name}. Drag to turn it.`} fallback={<FilmGlyph slug="first-avenger" />} /></div>
       <div className={s.label} aria-live="polite">
         <h3>{form.name}</h3>
-        <Spoiler key={form.id} film={form.spoils}><p>{form.text}</p></Spoiler>
+        <Spoiler key={form.id} film={form.spoils} about="what becomes of it"><p>{form.text}</p></Spoiler>
         <p className={s.where}>Issued in <cite>{getFilm(form.film).title}</cite></p>
       </div>
     </section>

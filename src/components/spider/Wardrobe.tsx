@@ -20,7 +20,7 @@ export function Wardrobe({ forms }: { forms: Character["forms"] }) {
           {forms.map((f) => <label key={f.id}><input type="radio" name="suit" checked={f.id === id} onChange={() => setId(f.id)} /><span>{f.name}</span></label>)}
         </fieldset>
         <div className={s.tag} aria-live="polite">
-          <Spoiler key={form.id} film={form.spoils}><p>{form.text}</p></Spoiler>
+          <Spoiler key={form.id} film={form.spoils} about="what becomes of it"><p>{form.text}</p></Spoiler>
           <p className={s.where}>First seen in <cite>{getFilm(form.film).title}</cite></p>
         </div>
       </div>

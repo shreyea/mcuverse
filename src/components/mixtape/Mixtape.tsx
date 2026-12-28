@@ -91,7 +91,7 @@ export function Mixtape() {
               </div>
               {playing === song.id
                 ? <><iframe key={song.id} className={s.player} src={`https://embed.music.apple.com/us/song/${song.apple}?theme=dark`} title={`Apple Music player: ${song.title}, ${song.artist}`} height={175} allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" /><p className={s.small}>Press play on Apple’s player. It gives a short preview unless you sign in there.</p></>
-                : <Spoiler key={`${loaded.kind}-${song.id}`} film={song.spoils}><p className={s.note}>{song.text}</p></Spoiler>}
+                : <Spoiler key={`${loaded.kind}-${song.id}`} film={song.spoils} about="the scene this song plays over"><p className={s.note}>{song.text}</p></Spoiler>}
               <div className={s.acts}>
                 {song.apple > 0 && <button type="button" className={s.play} onClick={() => { clunk(0.7); setPlaying(playing === song.id ? null : song.id); }}>{playing === song.id ? "Stop" : "Listen"}</button>}
                 <button type="button" aria-pressed={on} disabled={!on && full} onClick={() => { clunk(0.4); toggleSong(song.id); }}>{on ? "On my tape" : full ? "My tape is full" : "Add to my tape"}</button>

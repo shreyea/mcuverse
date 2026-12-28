@@ -1,8 +1,8 @@
 import * as THREE from "three";
 import { createStage, paint, studio, turntable, type SceneOptions, type SceneView } from "@/lib/three/stage";
 
-type Paint = { outer: string; ring: string; field: string; star: string; marks?: "claws" | "broken"; wear: number };
-const paints: Record<string, Paint> = {
+export type Paint = { outer: string; ring: string; field: string; star: string; marks?: "claws" | "broken"; wear: number };
+export const paints: Record<string, Paint> = {
   vibranium: { outer: "#a3151c", ring: "#c9ccd0", field: "#173a86", star: "#d9dce0", wear: 0.5 },
   stealth: { outer: "#1c2f55", ring: "#8d949e", field: "#1c2f55", star: "#a9b0b9", wear: 0.5 },
   scratched: { outer: "#96141b", ring: "#bfc3c8", field: "#16346f", star: "#ced2d7", marks: "claws", wear: 1 },
@@ -44,7 +44,7 @@ const grain = () => paint(256, 256, (g) => {
   g.putImageData(d, 0, 0);
 }, false);
 
-function roundShield() {
+export function roundShield() {
   const g = new THREE.Group(), prof: THREE.Vector2[] = [];
   for (let i = 0; i <= 48; i++) { const r = (i / 48) * 2; prof.push(new THREE.Vector2(r, 0.44 * (1 - (r / 2) ** 2))); }
   const shell = new THREE.LatheGeometry(prof, 128).rotateX(Math.PI / 2);

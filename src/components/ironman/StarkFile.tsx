@@ -11,7 +11,7 @@ export function Life() {
         <h2 id="life">The man in the suit</h2>
         <dl>{figures.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
       </div>
-      <ol>{life.map((l) => <li key={l.title}><strong>{l.year}</strong><div><h3>{l.title}</h3><Spoiler film={l.spoils}><p>{l.text}</p></Spoiler></div></li>)}</ol>
+      <ol>{life.map((l) => <li key={l.title}><strong>{l.year}</strong><div><h3>{l.title}</h3><Spoiler film={l.spoils} about="this chapter of his life"><p>{l.text}</p></Spoiler></div></li>)}</ol>
     </section>
   );
 }
@@ -22,8 +22,8 @@ export function Workshop() {
     <section className={s.shop} aria-labelledby="shop">
       <h2 id="shop">The workshop</h2>
       <p className={s.lede}>He is a mechanic first. These are the things he built, and the ones that answered back.</p>
-      <ul className={s.staff}>{staff.map((x) => <li key={x.name}><h3>{x.name}</h3><p className={s.job}>{x.job}</p><Spoiler film={x.spoils}><p>{x.text}</p></Spoiler></li>)}</ul>
-      <ul className={s.parts}>{inventions.map((x) => <li key={x.name}><h3>{x.name}</h3><Spoiler film={x.spoils}><p>{x.text}</p></Spoiler><p className={s.from}>{getFilm(x.film).title}</p></li>)}</ul>
+      <ul className={s.staff}>{staff.map((x) => <li key={x.name}><h3>{x.name}</h3><p className={s.job}>{x.job}</p><Spoiler film={x.spoils} about={`what became of ${x.name}`}><p>{x.text}</p></Spoiler></li>)}</ul>
+      <ul className={s.parts}>{inventions.map((x) => <li key={x.name}><h3>{x.name}</h3><Spoiler film={x.spoils} about="what he built it for"><p>{x.text}</p></Spoiler><p className={s.from}>{getFilm(x.film).title}</p></li>)}</ul>
     </section>
   );
 }
@@ -34,7 +34,7 @@ export function Debts() {
     <section className={s.debts} aria-labelledby="debts">
       <div className={s.sheet}>
         <header><h2 id="debts">Outstanding debts</h2><p>Stark Industries, accounts department. Most of his enemies had met him before.</p></header>
-        <ol>{debts.map((d) => <li key={d.name}><h3>{d.name}</h3><p className={s.wants}><span>Wanted</span>{d.wants}</p><Spoiler film={d.spoils}><p>{d.because}</p></Spoiler><p className={s.from}>{getFilm(d.film).title}</p></li>)}</ol>
+        <ol>{debts.map((d) => <li key={d.name}><h3>{d.name}</h3><p className={s.wants}><span>Wanted</span>{d.wants}</p><Spoiler film={d.spoils} about="why they came after him"><p>{d.because}</p></Spoiler><p className={s.from}>{getFilm(d.film).title}</p></li>)}</ol>
       </div>
     </section>
   );
