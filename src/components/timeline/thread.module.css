@@ -1,0 +1,24 @@
+/* 39 covers share one row. Each is a sliver --u wide; the open one is --w. */
+.stage { --h: 190px; --w: 172px; --u: calc((100cqw - var(--w)) / 38); position: relative; container-type: inline-size; height: calc(var(--h) + 104px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage[data-tall] { --h: clamp(220px, 36svh, 310px); --w: calc(var(--h) * .9); }
+.strand { position: absolute; left: 0; top: calc(var(--h) - 52px); width: 100%; height: 156px; pointer-events: none; }
+.film, .phase { position: absolute; left: calc(var(--i) * var(--u) + var(--past) * (var(--w) - var(--u))); transition: left .32s cubic-bezier(.2, .8, .2, 1), width .32s cubic-bezier(.2, .8, .2, 1), top .5s cubic-bezier(.3, 1.5, .5, 1); }
+.film { top: 0; width: var(--u); height: calc(var(--h) + 34px); padding: 0; border: 0; background: none; cursor: pointer; color: #fff; -webkit-touch-callout: none; }
+.film[data-open] { width: var(--w); z-index: 2; } .film[data-off] { top: 46px; }
+.cover { position: absolute; inset: 0 0 34px; overflow: hidden; background: var(--c); border: solid #0c0c0d; border-width: 4px 0 4px 3px; }
+.cover img { position: absolute; left: 50%; top: 0; width: calc(var(--h) * .909); max-width: none; height: 100%; object-fit: cover; translate: -50% 0; filter: saturate(1.15); }
+.film:not([data-open]) .cover img { filter: saturate(1.1) brightness(.86); }
+.film[data-open] .cover { inset: -8px -3px 34px -3px; border-width: 5px; outline: 4px solid #fff; box-shadow: 0 0 34px #ff9a3c; }
+.film[data-off] .cover { border-color: #ff3d2a; } .film[data-off][data-open] .cover { outline-color: #ff3d2a; }
+/* The bead on the thread: hollow until you've seen the film. */
+.film i { position: absolute; left: 50%; bottom: 5px; width: min(14px, calc(var(--u) - 1px)); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: #4a1c08; border: 2px solid #ffcf82; }
+.film i[data-seen] { background: #fff6df; box-shadow: 0 0 12px 3px #ffb347; } .film[data-open] i { width: 20px; bottom: 2px; border-width: 4px; }
+.film[data-off] i { border-color: #ff3d2a; }
+.film em { position: absolute; z-index: 3; left: 50%; bottom: -28px; translate: -50% 0; padding: 2px 8px 3px; background: #ffd51f; color: #0c0c0d; border: 3px solid #0c0c0d; font: 700 15px/1.15 var(--font-ui); white-space: nowrap; }
+.film:first-of-type em { left: 0; translate: 0 0; }
+.film:focus-visible { outline: none; } .film:focus-visible .cover { outline: 5px solid #ffd51f; }
+.phase { top: calc(var(--h) + 72px); padding-left: 7px; border-left: 3px solid #ffcf82; color: #ffcf82; font: 600 17px/1.1 var(--font-ui); white-space: nowrap; pointer-events: none; } .phase b { font-weight: inherit; }
+.lever { display: flex; margin: 0; padding: 0; border: 4px solid #0c0c0d; background: #fff; min-width: 0; } .lever label { position: relative; cursor: pointer; } .lever input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lever span { display: block; padding: 11px 16px; color: #0c0c0d; font: 600 18px/1.2 var(--font-ui); } .lever input:checked + span { background: #ffd51f; } .lever label:hover input:not(:checked) + span { background: #ececec; } .lever input:focus-visible + span { outline: 3px solid #1a49d6; outline-offset: -6px; }
+@media (max-width: 700px) { .stage { --h: 176px; --w: 150px; } .stage[data-tall] { --h: 230px; --w: 196px; } .cover { border-left-width: 1px; } .phase b { position: absolute; clip-path: inset(50%); } .phase { padding-left: 4px; border-left-width: 2px; } .film i { border-width: 1px; } .lever { width: 100%; } .lever label { flex: 1; text-align: center; } .lever span { padding: 12px 8px; } }
+@media (prefers-reduced-motion: reduce) { .film, .phase { transition: none; } }

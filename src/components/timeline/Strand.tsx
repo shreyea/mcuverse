@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, type RefObject } from "react";
 
+/** x is in pixels along the scroller, or a share of its width when it is 1 or less. */
 export type BranchPoint = { x: number; dir: 1 | -1 };
 type Props = { scroller: RefObject<HTMLDivElement | null>; gauge: RefObject<HTMLElement | null>; branches: BranchPoint[]; still: boolean; className: string };
 
@@ -60,15 +61,15 @@ export function Strand({ scroller, gauge, branches, still, className }: Props) {
       // Films outside the main timeline leave on a branch that frays before it can rejoin.
       let alarm = 0;
       for (const b of branches) {
-        const x0 = b.x - left - 160;
-        alarm = Math.max(alarm, 1 - Math.min(1, Math.abs(b.x - left - w / 2) / 420));
+        const bx = b.x <= 1 ? b.x * w : b.x - left, reach = b.x <= 1 ? 0.45 : 1, x0 = bx - 160 * reach;
+        alarm = Math.max(alarm, 1 - Math.min(1, Math.abs(bx - w / 2) / 420));
         if (x0 > w + 40 || x0 < -520) continue;
         for (let k = 0; k < 11; k++) {
           ctx.beginPath();
           for (let i = 0; i <= 48; i++) {
             const p = i / 48, e = Math.min(1, p * 2.5), rise = e * e * (3 - 2 * e) * 96;
             const fray = Math.max(0, p - 0.46) ** 1.3 * (k - 5) * 34;
-            ctx.lineTo(x0 + p * 460, mid - b.dir * rise + fray + Math.sin(p * 9 + t * 2 + k) * (2 + p * 5));
+            ctx.lineTo(x0 + p * 460 * reach, mid - (b.dir * rise + -fray) * (reach < 1 ? 0.62 : 1) + Math.sin(p * 9 + t * 2 + k) * (2 + p * 5));
           }
           const g = ctx.createLinearGradient(x0, 0, x0 + 460, 0);
           g.addColorStop(0, "rgba(255,210,130,.9)"); g.addColorStop(0.42, "rgba(255,80,44,.85)"); g.addColorStop(1, "rgba(255,50,40,0)");

@@ -17,7 +17,6 @@
   --font-butler: var(--f-butler), Optima, sans-serif;
   --font-shop: var(--f-shop), Impact, sans-serif;
   --font-neon: var(--f-neon), cursive;
-  --font-ticket: var(--f-ticket), "Arial Black", sans-serif;
   --font-auction: var(--f-auction), Didot, serif;
   --font-cosmic: var(--f-cosmic), "Arial Black", sans-serif;
   --font-saga: var(--f-saga), Georgia, serif;
@@ -42,7 +41,6 @@ body:has([data-world="profile"]:not([style*="display: none"])) { --frame-ink: #f
 body:has([data-world="iron-man"]:not([style*="display: none"])) { --frame-ink: #fff; --frame-ground: #4d070c; --frame-accent: #ffc23a; background: #5e0a10; }
 body:has([data-world="assemble"]:not([style*="display: none"])) { --frame-ink: #fff; --frame-ground: #1d1a17; --frame-accent: #f2b01e; --nav-ground: #1d1a17; background: #1d1a17; }
 body:has([data-world="mixtape"]:not([style*="display: none"])) { --frame-ink: #fff; --frame-ground: #16294f; --frame-accent: #ff7a1a; --nav-ground: #16294f; background: #1d3a6d; }
-body:has([data-world="box-office"]:not([style*="display: none"])) { --frame-ink: #fff; --frame-ground: #3a1238; --frame-accent: #ffc93d; --nav-ground: #3a1238; background: #6a2465; }
 body:has([data-world="vault"]:not([style*="display: none"])) { --frame-ink: #0f1f19; --frame-ground: #f6f3ea; --frame-accent: #a3161f; --nav-ground: #f6f3ea; background: #f6f3ea; }
 body:has([data-world="star-map"]:not([style*="display: none"])) { --frame-ink: #fff; --frame-ground: #0a0412; --frame-accent: #2fe3ff; --nav-ground: #0a0412; background: #0e0529; }
 body:has([data-world="jarvis"]:not([style*="display: none"])) { --frame-ink: #e6f8ff; --frame-ground: #04182b; --frame-accent: #5fd3ff; background: #04182b; }
@@ -73,3 +71,5 @@ svg, canvas { display: block; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* J.A.R.V.I.S. brings his own way in, so the ordinary page turn stands aside. */
 html[data-jump] body > div[class*="turn"] { display: none; }
+/* A phone has no room for company while somebody is typing. */
+@media (max-width: 820px) { body:has([data-chat]) [data-companion] { display: none; } }

@@ -72,8 +72,8 @@ export function TimelineExplorer() {
     if (focus) nodes.current.get(slug)?.focus({ preventScroll: true });
   };
   const step = (by: number, focus = false) => {
-    const next = list[Math.min(list.length - 1, Math.max(0, index + by))];
-    pick(next.slug, focus);
+    const to = list[Math.min(list.length - 1, Math.max(0, index + by))];
+    pick(to.slug, focus);
   };
   const switchOrder = (next: Order) => {
     setOrder(next);
@@ -124,7 +124,7 @@ export function TimelineExplorer() {
     });
   }, [list, order]);
 
-  const colors = { "--ground": film.colors[0], "--ink": film.colors[1], "--glyph-accent": film.colors[2], "--glyph-ground": film.colors[0] } as CSSProperties;
+  const next = list.find((f) => !watched.includes(f.slug));
 
   return (
     <>
@@ -186,7 +186,8 @@ export function TimelineExplorer() {
 
       <section className={s.office} aria-label="Case file">
         <article className={s.file} aria-live="polite">
-          <div className={s.photo} style={colors}><FilmGlyph key={film.slug} slug={film.slug} /></div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- already sized */}
+          <div className={s.photo} style={{ background: film.colors[0] } as CSSProperties}><img key={film.slug} src={`/covers/${film.slug}.webp`} alt="" width={420} height={462} /></div>
           <div className={s.form}>
             <h2>{film.title}</h2>
             <p className={s.logline}>{film.logline}</p>
@@ -204,13 +205,9 @@ export function TimelineExplorer() {
           {isWatched && <span className={s.stamp} aria-hidden="true">Watched</span>}
         </article>
         <aside className={s.ledger} aria-labelledby="ledger">
-          <h2 id="ledger">Your punch card</h2>
-          <p><strong>{watched.length}</strong> of {releaseOrder.length} watched. Saved in this browser only.</p>
-          <ol>
-            {list.map((f) => (
-              <li key={f.slug}><button type="button" title={f.title} aria-label={`${f.title}${watched.includes(f.slug) ? ", watched" : ""}`} aria-current={f.slug === current || undefined} data-on={watched.includes(f.slug) || undefined} onClick={() => pick(f.slug)} /></li>
-            ))}
-          </ol>
+          <h2 id="ledger">What to watch next</h2>
+          {next ? <><p className={s.upNext}>{next.title}</p><p>{next.logline}</p><button type="button" onClick={() => pick(next.slug)}>Open its file</button></> : <p className={s.upNext}>You’ve seen them all.</p>}
+          <p><strong>{watched.length}</strong> of {releaseOrder.length} watched. <Link href="/profile">Stamp the rest on your card</Link></p>
           <p className={s.small}>Story order follows Wikipedia and Rotten Tomatoes. A few placements are disputed, and those files say so.</p>
         </aside>
       </section>

@@ -1,41 +1,39 @@
+import Link from "next/link";
+import { Vignette } from "@/components/comic/Comic";
 import { Spoiler } from "@/components/Spoiler";
-import { getFilm } from "@/lib/films";
-import { debts, figures, inventions, life, staff } from "@/lib/stark";
+import { ironMan as c } from "@/lib/characters";
+import { life } from "@/lib/stark";
 import s from "./file.module.css";
 
-/** His life on a drafting roll: one long dimension line with a tick for each year. */
+const at = (title: string) => { const l = life.find((x) => x.title === title); if (!l) throw new Error(`No chapter called ${title}`); return l; };
+const press = c.origin[2];
+/** Nine panels: what happens, then who is drawn, how, and where. */
+const strip = [
+  { ...at("16 December"), who: "tony", pose: "stand", mood: "sad", place: "night", span: 4 },
+  { ...at("Afghanistan"), who: "mk1", pose: "arms", mood: "calm", place: "cave", span: 8 },
+  { year: "2010", title: press.title, text: press.text, spoils: undefined, who: "suit", pose: "raise", mood: "calm", place: "tv", span: 7 },
+  { ...at("New York"), who: "ironman", pose: "fly", mood: "calm", place: "city", span: 5 },
+  { ...at("Christmas without sleep"), who: "tony", pose: "kneel", mood: "shock", place: "ice", span: 4 },
+  { ...at("Ultron"), who: "tony", pose: "cast", mood: "calm", place: "lab", span: 4 },
+  { ...at("The Accords"), who: "ironman", pose: "punch", mood: "angry", place: "vault", span: 4 },
+  { ...at("Titan"), who: "ironman", pose: "raise", mood: "angry", place: "ruins", span: 7 },
+  { ...at("The last job"), who: "tony", pose: "think", mood: "smile", place: "farm", span: 5 },
+];
+
+/** His life as one page of a comic. */
 export function Life() {
   return (
     <section className={s.life} aria-labelledby="life">
-      <div className={s.lifeHead}>
-        <h2 id="life">The man in the suit</h2>
-        <dl>{figures.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
-      </div>
-      <ol>{life.map((l) => <li key={l.title}><strong>{l.year}</strong><div><h3>{l.title}</h3><Spoiler film={l.spoils} about="this chapter of his life"><p>{l.text}</p></Spoiler></div></li>)}</ol>
-    </section>
-  );
-}
-
-/** A pegboard over the bench: name plates for the AIs, tagged parts for the inventions. */
-export function Workshop() {
-  return (
-    <section className={s.shop} aria-labelledby="shop">
-      <h2 id="shop">The workshop</h2>
-      <p className={s.lede}>He is a mechanic first. These are the things he built, and the ones that answered back.</p>
-      <ul className={s.staff}>{staff.map((x) => <li key={x.name}><h3>{x.name}</h3><p className={s.job}>{x.job}</p><Spoiler film={x.spoils} about={`what became of ${x.name}`}><p>{x.text}</p></Spoiler></li>)}</ul>
-      <ul className={s.parts}>{inventions.map((x) => <li key={x.name}><h3>{x.name}</h3><Spoiler film={x.spoils} about="what he built it for"><p>{x.text}</p></Spoiler><p className={s.from}>{getFilm(x.film).title}</p></li>)}</ul>
-    </section>
-  );
-}
-
-/** His enemies, entered as what the company owed them. */
-export function Debts() {
-  return (
-    <section className={s.debts} aria-labelledby="debts">
-      <div className={s.sheet}>
-        <header><h2 id="debts">Outstanding debts</h2><p>Stark Industries, accounts department. Most of his enemies had met him before.</p></header>
-        <ol>{debts.map((d) => <li key={d.name}><h3>{d.name}</h3><p className={s.wants}><span>Wanted</span>{d.wants}</p><Spoiler film={d.spoils} about="why they came after him"><p>{d.because}</p></Spoiler><p className={s.from}>{getFilm(d.film).title}</p></li>)}</ol>
-      </div>
+      <header><h2 id="life">The man in the suit</h2><Link href="/stories/heroes/iron-man">Read his whole story</Link></header>
+      <ol>
+        {strip.map((l, i) => (
+          <li key={l.title} data-span={l.span}>
+            <Vignette who={l.who} seed={i + 1} shot={{ text: "", place: l.place, items: [{ id: l.who, pose: l.pose, mood: l.mood, flip: false, close: false, back: false }] }} />
+            <strong>{l.year}</strong>
+            <div><h3>{l.title}</h3><Spoiler film={l.spoils} about="this chapter of his life"><p>{l.text}</p></Spoiler></div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

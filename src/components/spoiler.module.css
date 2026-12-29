@@ -1,0 +1,22 @@
+/* An invisible force field: pale, curved, printed in blue dots, with only dashed outlines where the words should be. */
+.field { margin-block: 9px 6px; position: relative; isolation: isolate; container-type: inline-size; width: 100%; min-width: 0; overflow: hidden; overflow-wrap: anywhere; color: #0a2540; --focus: #0a2540; pointer-events: auto; text-align: left; text-shadow: none; border-radius: 26px; border: 4px solid #0a2540; outline: 3px dashed #bfe9ff; outline-offset: 3px;
+  background: radial-gradient(ellipse 70% 40% at 24% 0, #fff, #fff0), radial-gradient(#4a9fe04d 27%, #0000 31%) 0 0/9px 9px, radial-gradient(ellipse at 50% 40%, #e9f8ff 30%, #9ed8fb 100%); }
+.inside { position: relative; padding: 16px 18px 18px; font: 500 18px/1.3 var(--font-ui-body); }
+.field p { margin: 0; max-width: none; font: inherit; color: inherit; }
+.lines { display: grid; gap: 7px; } .lines i { height: 13px; border: 2px dashed #2f7ec0; border-radius: 8px; } .lines i + i { width: 62%; }
+.field .gives { margin-top: 12px; max-width: 42ch; } .gives b { font-weight: 700; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.buttons button { flex: 1 1 auto; max-width: 230px; min-height: 46px; padding: 8px 14px; border: 3px solid #0a2540; background: #0a2540; color: #fff; font: 600 18px/1.1 var(--font-ui); text-align: center; cursor: pointer; } .buttons button + button { background: #ffffffb3; color: #0a2540; } .buttons button:hover { background: #ffd51f; color: #0a2540; }
+/* On wide fields you can just see who is doing this. She fades out towards her feet. */
+.field > img { display: none; position: absolute; z-index: -1; right: 10px; top: 10px; height: 190%; width: auto; max-width: none; margin: 0; mask: linear-gradient(#000 14%, #0004 46%, #0000 54%); }
+@container (min-width: 640px) { .inside { padding-right: 236px; } .field > img { display: block; } }
+@container (max-width: 250px) { .buttons button { flex-basis: 100%; max-width: none; padding-inline: 6px; } .inside { padding: 14px 12px; } }
+.shown { position: relative; min-width: 0; }
+.shown > button { min-height: 44px; margin-top: 4px; padding: 4px 0; border: 0; background: none; color: inherit; font: 600 17px/1.2 var(--font-ui); text-decoration: underline; text-underline-offset: 4px; pointer-events: auto; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .field { animation: hold .3s ease-out; } @keyframes hold { from { opacity: .4; } }
+  .buttons button:first-child { transition: background .15s; }
+  .shown > div { animation: appear .75s cubic-bezier(.3, 0, .2, 1); } @keyframes appear { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150% at var(--x) var(--y)); } }
+  .shown::before { content: ""; position: absolute; z-index: 1; left: var(--x); top: var(--y); width: 60px; height: 60px; margin: -30px; border-radius: 50%; border: 5px solid #8fdcff; box-shadow: 0 0 22px #8fdcff, inset 0 0 22px #8fdcff; pointer-events: none; animation: ripple .75s ease-out both; } @keyframes ripple { to { scale: 9; opacity: 0; } }
+  .shown { overflow: clip; } .shown[data-fading] > div { animation: vanish .42s ease-in both; } .shown[data-fading]::before { display: none; } @keyframes vanish { 60% { opacity: .5; filter: blur(2px) saturate(0); } to { opacity: 0; filter: blur(7px); } }
+}

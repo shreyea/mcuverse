@@ -29,7 +29,7 @@
 .after { min-height: 30px; margin-top: 14px; font: 600 19px/1.4 var(--font-ui-body); }
 .list dl { margin-top: 18px; border-top: 2px solid; } .list dl div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); } .list dt { font: 600 17px/1.4 var(--font-ui); } .list dd { font-size: 17px; line-height: 1.4; }
 .list h3 { margin-top: 24px; font: 700 26px/1.1 var(--font-auction); }
-.owners { display: grid; gap: 12px; margin-top: 12px; } .owners p + p { margin-top: 12px; } .owners b { display: block; font: 600 19px/1.25 var(--font-ui); } .owners a { white-space: nowrap; font-weight: 600; }
+.owners { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; } .owners p + p { margin-top: 12px; } .owners b { display: block; font: 600 19px/1.25 var(--font-ui); } .owners a { font-weight: 600; }
 
 /* Gallery wall: a picture light over the plinth, tall mouldings, a dado rail. */
 .stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 34% 62% at 74% 40%, #ffffff40, #0000 100%), linear-gradient(90deg, var(--wall) 46%, #0000 56%), linear-gradient(#0000 calc(78% - 5px), #00000038 calc(78% - 5px) calc(78% - 2px), #ffffff2e calc(78% - 2px) 78%, #0000001f 78%), repeating-linear-gradient(90deg, #0000 0 26px, #00000024 26px 28px, #ffffff1f 28px 30px, #0000 30px 250px, #ffffff1f 250px 252px, #00000024 252px 254px, #0000 254px 280px), radial-gradient(ellipse at center, #0000 55%, #0000003d); }

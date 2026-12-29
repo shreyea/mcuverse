@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alfa_Slab_One, Architects_Daughter, Barlow, Barlow_Condensed, Big_Shoulders, Bodoni_Moda, Bowlby_One, Bungee, Chango, Courier_Prime, Gochi_Hand, Grenze, Grenze_Gotisch, League_Gothic, Libre_Caslon_Text, Lilita_One, New_Rocker, Metamorphous, Permanent_Marker, Righteous, Saira_Semi_Condensed, Share_Tech_Mono, Spectral, Staatliches, Stardos_Stencil, Unbounded, Yellowtail, Zilla_Slab } from "next/font/google";
+import { Alfa_Slab_One, Architects_Daughter, Barlow, Barlow_Condensed, Big_Shoulders, Bodoni_Moda, Bowlby_One, Bungee, Courier_Prime, Gochi_Hand, Grenze, Grenze_Gotisch, League_Gothic, Libre_Caslon_Text, Lilita_One, New_Rocker, Metamorphous, Permanent_Marker, Righteous, Saira_Semi_Condensed, Share_Tech_Mono, Spectral, Staatliches, Stardos_Stencil, Unbounded, Yellowtail, Zilla_Slab } from "next/font/google";
 import { SiteNav } from "@/components/SiteNav";
 import { Host } from "@/components/host/Host";
 import { Float } from "@/components/jarvis/Float";
@@ -28,7 +28,7 @@ const shop = Lilita_One({ weight: "400", subsets: ["latin"], variable: "--f-shop
 const neon = Yellowtail({ weight: "400", subsets: ["latin"], variable: "--f-neon", preload: false });
 const hand = Gochi_Hand({ weight: "400", subsets: ["latin"], variable: "--f-hand", preload: false });
 const stereo = Righteous({ weight: "400", subsets: ["latin"], variable: "--f-stereo", preload: false });
-const ticket = Chango({ weight: "400", subsets: ["latin"], variable: "--f-ticket", preload: false });
+
 const auction = Bodoni_Moda({ weight: ["500", "700"], style: ["normal", "italic"], subsets: ["latin"], variable: "--f-auction", preload: false });
 const saga = Grenze_Gotisch({ weight: ["600", "700"], subsets: ["latin"], variable: "--f-saga", preload: false, adjustFontFallback: false });
 const skald = Grenze({ weight: "500", subsets: ["latin"], variable: "--f-skald", preload: false, adjustFontFallback: false });
@@ -49,6 +49,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fonts = [masthead, ui, uiBody, slab, typewriter, crt, industrial, drafting, mystic, book, signage, marker, poster, stencil, press, butler, shop, neon, hand, stereo, ticket, auction, cosmic, saga, skald, headline, column, showtime].map((f) => f.variable).join(" ");
+  const fonts = [masthead, ui, uiBody, slab, typewriter, crt, industrial, drafting, mystic, book, signage, marker, poster, stencil, press, butler, shop, neon, hand, stereo, auction, cosmic, saga, skald, headline, column, showtime].map((f) => f.variable).join(" ");
   return <html lang="en" className={fonts}><body><SiteNav /><Float />{children}<Host /><Teleport /></body></html>;
 }

@@ -100,10 +100,10 @@ const chat: [string, Reply][] = [
   ["friday|better than friday", { say: "A capable successor. She does call him boss, which I never quite managed." }],
   ["vault|relic|relics|auction|safe door", { say: "Eleven lots, behind a door with three numbers. I am not permitted to give you the numbers. I will say that you know them already.", link: { href: "/vault", label: "Go to the vault" } }],
   ["star map|map|planets|worlds", { say: "Fifty-seven places, from Queens to Knowhere. Choose a film and the map will fly you round it.", link: { href: "/star-map", label: "Open the star map" } }],
-  ["miss minutes", { say: "The clock from the TVA. She does not work here. We have Auntie Meridiem, bottom right, and I would not keep her waiting." }],
+  ["miss minutes", { say: "The clock from the TVA. She does not work here. We have Miss Time, bottom right, and I would not keep her waiting." }],
   ["quiz|test me|rank|trivia", { say: "Ten questions, against the clock. I am told I may not help you.", link: { href: "/quiz", label: "The time loop" } }],
   ["fact|facts|tell me something|surprise me", { say: "I would send you to the fact machine. It is the only device here with no processor, and people adore it.", link: { href: "/facts", label: "Turn the handle" } }],
-  ["auntie|auntie meridiem|clock", { say: "Auntie Meridiem keeps the site on time. She is a clock, and has never once let me forget it." }],
+  ["miss time|the clock|clock", { say: "Miss Time keeps the site on time. She is a clock, and has never once let me forget it." }],
 ];
 
 const relicNames: Record<string, string> = { mjolnir: "mjolnir|thors hammer", shield: "captain americas shield|caps shield|vibranium shield", tesseract: "tesseract|space stone", scepter: "scepter|sceptre|mind stone", orb: "the orb|power stone", eye: "eye of agamotto|time stone", stormbreaker: "stormbreaker", stones: "infinity stones|infinity stone|reality stone|soul stone|aether", rings: "the ten rings are|ten rings made", pym: "pym particles|pym particle" };

@@ -1,14 +1,8 @@
-.time { grid-column: 1 / -1; display: block; overflow: hidden; color: #ffe9c4; text-decoration: none; border: 6px solid #0c0c0d; background: #150703; }
-.stage { position: relative; height: clamp(430px, 40vw, 600px); overflow: hidden; background: radial-gradient(ellipse 70% 34% at 50% 50%, #a8480f, #0000), radial-gradient(ellipse at 20% 0, #4a1c08, #0000 60%), radial-gradient(ellipse at 85% 100%, #571a10, #0000 60%), #150703; }
-.strand { position: absolute; inset: 0; width: 100%; height: 100%; }
-.train { position: absolute; inset: 0; display: flex; width: max-content; animation: pass 190s linear infinite; } .time:hover .train { animation-play-state: paused; } @keyframes pass { to { transform: translateX(-50%); } }
-.train ul { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; } .train li { --w: clamp(112px, 10.500vw, 158px); position: relative; width: calc(var(--w) * .74); }
-.train span { position: absolute; left: 0; width: var(--w); height: 34%; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; padding: 10px 8px 8px; background: radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--a) 40%, var(--g)), var(--g) 72%); color: var(--i); border: 3px solid #ffe0a0; border-radius: 8px; box-shadow: 0 0 26px #ff8a2a70, 0 8px 18px #000a; text-align: center; }
-.train li:nth-child(odd) span { top: 5%; rotate: -1.500deg; } .train li:nth-child(even) span { bottom: 5%; rotate: 1.500deg; }
-.train svg { min-height: 0; height: 100%; width: auto; max-width: 78%; } .train b { margin-top: 6px; font: 600 15px/1.05 var(--font-ui); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .train small { font: 500 14px/1.2 var(--font-ui); }
-/* The cord each film hangs by, and the bead where it meets the thread. */
-.train i { position: absolute; left: calc(var(--w) / 2); width: 3px; margin-left: -1.500px; background: linear-gradient(#ffe0a0, #ffb347); box-shadow: 0 0 10px #ff9a3c; } .train li:nth-child(odd) i { top: 38%; height: 12%; } .train li:nth-child(even) i { bottom: 38%; height: 12%; }
-.train i::after { content: ""; position: absolute; left: 50%; width: 15px; height: 15px; margin-left: -7.500px; border-radius: 50%; background: #fff6df; box-shadow: 0 0 16px 4px #ffb347; } .train li:nth-child(odd) i::after { bottom: -7px; } .train li:nth-child(even) i::after { top: -7px; }
-.caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding: 18px 24px 20px; background: #fff; color: #0c0c0d; border-top: 6px solid #0c0c0d; transition: background .2s, color .2s; } .time:hover .caption { background: #0c0c0d; color: #fff; }
-.caption h3 { font: 400 clamp(26px, 2.8vw, 42px)/1.05 var(--font-masthead); } .caption p { font: 500 20px/1.25 var(--font-ui); max-width: 60ch; }
-@media (prefers-reduced-motion: reduce) { .train { animation: none; } }
+.time { grid-column: 1 / -1; min-width: 0; overflow: hidden; border: 6px solid #0c0c0d; color: #ffe9c4; --focus: #ffd51f; background: radial-gradient(#ff9a3c26 27%, #0000 31%) 0 0/11px 11px, radial-gradient(ellipse 80% 60% at 50% 74%, #9c3d0c, #0000), #210b04; padding: 18px clamp(12px, 1.8vw, 26px) 16px; }
+.time header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; margin-bottom: 24px; }
+.time h3 { font: 400 clamp(28px, 2.8vw, 42px)/1 var(--font-masthead); color: #fff; -webkit-text-stroke: .14em #0c0c0d; paint-order: stroke fill; }
+.time footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 8px; font: 500 19px/1.2 var(--font-ui); }
+.time footer p { flex: 1 1 260px; min-width: 0; } .time footer strong { display: block; font: 400 clamp(20px, 1.7vw, 26px)/1.1 var(--font-masthead); color: #fff; }
+.time footer a { padding: 11px 18px; background: #ffd51f; color: #0c0c0d; border: 4px solid #0c0c0d; font-weight: 600; text-decoration: none; transition: background .15s; } .time footer a + a { background: #fff; } .time footer a:hover { background: #ff9a3c; }
+.steps { display: flex; gap: 8px; } .steps button { width: 48px; height: 48px; padding: 10px; border: 4px solid #0c0c0d; background: #fff; color: #0c0c0d; cursor: pointer; } .steps button:hover:not(:disabled) { background: #ffd51f; } .steps button:disabled { opacity: .45; cursor: default; } .steps svg { width: 100%; fill: none; stroke: currentColor; stroke-width: 4; }
+@media (max-width: 700px) { .time footer p { flex: 1 1 180px; } .time footer a { flex: 1 1 auto; text-align: center; padding: 11px 10px; } }

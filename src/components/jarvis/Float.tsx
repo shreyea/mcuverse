@@ -51,7 +51,7 @@ export function Float() {
   // He has a whole page of his own, and the thing in the time loop would rather nobody helped.
   if (path === "/jarvis" || path === "/quiz") return null;
   return (
-    <div ref={box} className={s.float} data-open={open || undefined}>
+    <div ref={box} className={s.float} data-companion data-open={open || undefined}>
       <button ref={orb} type="button" className={s.orb} aria-expanded={open} aria-label={open ? "Close J.A.R.V.I.S." : "J.A.R.V.I.S.: ask anything, or teleport somewhere"} onClick={() => setOpen(!open)}><Reactor /><span><b>J.A.R.V.I.S.</b>Where to?</span></button>
       {open && <Panel path={path} />}
     </div>
@@ -93,7 +93,7 @@ function Panel({ path }: { path: string }) {
           {answer.text && <p>{answer.text.replace(/\s*\[\d+\]/g, "")}</p>}
           {answer.sealed && <p>The rest belongs to <cite>{getFilm(answer.sealed).title}</cite>, so I’ll keep it covered until you’ve seen it.</p>}
           {answer.doing && !answer.text && <p className={s.doing}>{answer.doing}</p>}
-          {answer.cards.map((c, i) => (c.kind === "plan" ? <Link key={i} href="/box-office">Your marathon is planned at the box office</Link> : <Link key={i} href={c.href}>{c.label}</Link>))}
+          {answer.cards.map((c, i) => (c.kind === "plan" ? <Link key={i} href="/jarvis">Your marathon is ready. See the plan</Link> : <Link key={i} href={c.href}>{c.label}</Link>))}
           {answer.link && <Link href={answer.link.href}>{answer.link.label}</Link>}
         </>}
       </div>

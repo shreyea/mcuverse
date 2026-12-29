@@ -5,8 +5,8 @@ An unofficial MCU fan archive where every section is its own universe. This is t
 | Route | World |
 |---|---|
 | `/` | A comic cover that tears open as you scroll |
-| `/timeline` | All 39 films on one thread, in release or story order. `/timeline#film-slug` opens a file |
-| `/heroes/iron-man` | A blueprint that assembles into a suit, 19 armours, his whole file, and the snap |
+| `/timeline` | All 39 films on an amber TVA monitor you drag along, in release or story order. (The home page has its own compact strip of covers.) `/timeline#film-slug` opens a file |
+| `/heroes/iron-man` | A full-page inked opening, his life in nine panels, a workshop (suits, reactor, AIs, inventions), and the snap |
 | `/heroes/doctor-strange` | A folding city, and portals you draw yourself |
 | `/heroes/spider-man` | A swing down an avenue at dusk, and a web you can pull |
 | `/heroes/thor` | A storm you call by scrolling, a forge, six stones to strike, and the rainbow bridge |
@@ -16,12 +16,12 @@ An unofficial MCU fan archive where every section is its own universe. This is t
 | `/quiz` | A bargain in the Dark Dimension: ten questions, a time loop and seven fan ranks. The face is one shader in `src/components/quiz/darkScene.ts`, and a "which hero are you?" round. Questions are in `src/lib/quiz.ts` |
 | `/facts` | A capsule machine you turn by hand. Facts are in `src/lib/facts.ts` |
 | `/jarvis` | J.A.R.V.I.S., an AI agent who answers from the site's own archive, cites it, and can't be handed a spoiler |
-| `/assemble`, `/assemble/<film>` | A shawarma shop after the battle: a booth for every film, posts as kitchen tickets |
+| `/assemble`, `/assemble/<film>` | Live chat rooms, one for every film and one for everything, drawn as a comic as people talk |
+| `/assemble/private#<code>` | A private room for two people or twenty. The code never reaches the server's logs, because it sits after the `#` |
 | `/mixtape` | 187 songs on a 3D cassette you wind by hand, and a tape you can make and send. `/mixtape#film-slug` loads a film |
 | `/star-map` | 57 places from 39 films on one inked map, with a route to fly for each film. Places and stops are in `src/lib/places.ts` |
 | `/vault` | A safe door you crack by hand, then eleven relics in 3D, each with something it does. Relic models are in `src/components/vault/relics.ts` |
-| `/box-office` | Auntie Meridiem, the clock who hosts the site, fits all 39 films around your week and saves a calendar file |
-| `/profile` | Your TVA identity card, spoiler shield and film record |
+| `/profile` | Your TVA case file: identity card, spoiler shield and film record |
 
 The name lives in one place, `src/lib/site.ts`. The logo is in `src/components/Brand.tsx`, with a copy for the browser tab in `src/app/icon.svg`.
 
@@ -40,16 +40,15 @@ npm run dev
 - `src/lib/agent/`: J.A.R.V.I.S. himself. See [How J.A.R.V.I.S. works](#how-jarvis-works)
 - `src/lib/jarvis.ts`: his understudy. A look-up in the browser with no AI, used when there is no key or the free questions run out
 - `evals/`: what he is tested on
-- `src/lib/board/`: what Assemble can do, with two backends: this browser only, or a shared Supabase database
-- `src/lib/rooms.ts`: every booth and its opening question
+- `src/lib/chat/`: the chat rooms, with two ways to carry them: this site's own server (`server.ts`, `own.ts`) or Supabase Realtime (`supabase.ts`)
+- `src/lib/rooms.ts`: every room and its opening question
 - `scripts/ink`: how the comics are drawn. No image model and no stock art: figures, places and props are sculpted from distance fields in TypeScript, lit, then inked and printed in dots. To redraw: `render.ts` (people), `places.ts`, `things.ts` and `sheets.ts` (props), then `press.py pack` writes `public/ink` and its size list. The build fails if a comic asks for a drawing that doesn't exist
-- `supabase/assemble.sql`: the database and its access rules. `scripts/test-assemble-sql.mjs` attacks them
 - `src/lib/songs.ts`: every song, its film, and its Apple Music id. `tape.ts`: the visitor's own tape, and how it fits in a link
 - `src/components/mixtape/tapeScene.ts`: the cassette. The reels follow real tape arithmetic: one fills as the other empties
 - `src/components/<world>/`: each world's own components and CSS module
 - `src/lib/store.ts`, `watched.ts`, `profile.ts`: what a visitor saves, kept in their browser only
-- `src/components/Spoiler.tsx`: wrap any ending in this, name its film, and say what it hides with `about`
-- `src/components/host/`: Auntie Meridiem, the original clock who sits in the corner of every page, hosts the quiz and holds the spoiler switch
+- `src/components/Spoiler.tsx`: wrap any ending in this and Sue Storm hides it. Name its film, and say what it hides with `about`
+- `src/components/host/`: Miss Time, the original clock who sits in the corner of every page, hosts the quiz and holds the spoiler switch
 - `src/components/SiteNav.tsx`: the menu. A new page needs a tile in `places` and a line in `SiteFooter.tsx`
 - `src/components/SceneCanvas.tsx`, `src/lib/three/`: loads 3D scenes near the screen, and lowers resolution on slow graphics
 - `src/models/shapes.ts`: sculpted 3D shapes. After editing, run `npm run models` to rebuild `public/models`
@@ -78,15 +77,17 @@ npm run eval:offline   # the search, both spoiler locks and the tools. No key, a
 npm run eval           # every question to the real AI, through a running site. Slow on purpose, to stay inside the free plan. Stop and restart freely
 ```
 
-## Connecting Assemble
+## How the chat rooms work
 
-Without these steps the site still works, but tickets stay in each visitor's own browser.
+Nobody signs up: a visitor picks a hero and a nickname. Out of the box, rooms live in the memory of the running server. That is right for your own computer or a host that runs **one** server. It does not work on a host that runs many short-lived copies, such as Vercel, because each copy would have its own rooms.
 
-1. Create a Supabase project and run `supabase/assemble.sql` once in its SQL Editor.
-2. Copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key. Never the secret key.
-3. Under Authentication > URL Configuration, set the Site URL and allow `<your site>/assemble/**` and `<your site>/assemble` as redirects.
-4. Set up custom SMTP. Supabase's own mail service only writes to your project's team, and only a couple of times an hour.
-5. Rebuild. Reported posts have `hidden = true` in the `posts` table. To ban someone, add their seat id to `private.banned`.
+For those, connect Supabase Realtime. It needs no tables:
+
+1. Create a free Supabase project.
+2. In its Realtime settings, make sure public access to channels is allowed.
+3. Copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key. Never the secret key. Set the same two on your host, then rebuild.
+
+What keeps rooms decent: messages of at most 500 characters, a limit on how fast anyone can post, links and code shown as plain text, mute, and report (three people take a message down, or one in a room of two or three). With the site's own server these are enforced by the server. With Supabase they are enforced in each visitor's browser, so someone determined could get round the speed limit or use another person's name. There is no word filter and no moderator: add both before inviting a crowd.
 
 ## House rules
 

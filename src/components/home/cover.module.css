@@ -16,10 +16,10 @@
   -webkit-text-stroke: .09em #0c0c0d; paint-order: stroke fill;
   text-shadow: .02em .025em 0 #e4232b, .04em .05em 0 #e4232b, .06em .075em 0 #e4232b, .075em .095em 0 #0c0c0d, .09em .115em 0 #0c0c0d;
 }
-.lineLeft, .lineRight { position: absolute; bottom: 9vh; max-width: 250px; padding: 14px 18px 16px; border: 5px solid #0c0c0d; background: #fff; color: #0c0c0d; font: 600 21px/1.15 var(--font-ui); }
+.lineLeft, .lineRight { position: absolute; bottom: 9vh; max-width: 290px; padding: 14px 18px 16px; border: 5px solid #0c0c0d; background: #fff; color: #0c0c0d; font: 600 21px/1.15 var(--font-ui); }
 .lineLeft strong, .lineRight strong { display: block; margin-bottom: 4px; font: 400 25px/1.02 var(--font-masthead); }
 .lineLeft { left: var(--gutter); rotate: -3deg; }
-.lineRight { right: var(--gutter); rotate: 2.500deg; background: #e4232b; color: #fff; }
+.lineRight { right: max(var(--gutter), 128px); rotate: 2.500deg; background: #e4232b; color: #fff; }
 .hint { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; padding: 7px 14px; background: #0c0c0d; color: #fff; font: 600 17px/1.2 var(--font-ui); white-space: nowrap; }
 .inside { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 var(--gutter); color: #0c0c0d;
   background: radial-gradient(circle at 50% 50%, #ffd51f 0 34%, #ffd51f00 34%), repeating-conic-gradient(from 3deg at 50% 50%, #ffd51f 0 6deg, #ffc400 6deg 12deg); }

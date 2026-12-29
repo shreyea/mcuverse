@@ -5,13 +5,13 @@ import { Brand } from "./Brand";
 import s from "./frame.module.css";
 
 const reels: [string, [string, string][]][] = [
-  ["Watch", [["/timeline", "All 39 films"], ["/star-map", "Star map"], ["/box-office", "Plan a marathon"]]],
+  ["Watch", [["/timeline", "All 39 films"], ["/star-map", "Star map"], ["/jarvis", "Plan a marathon"]]],
   ["Read", [["/stories", "The newsstand"], ["/stories#primer", "Two-minute version"], ["/facts", "Fact machine"]]],
   ["Play", [["/quiz", "The time loop"], ["/vault", "The vault"], ["/mixtape", "The mixtape"]]],
   ["Talk", [["/assemble", "Assemble"], ["/jarvis", "Ask J.A.R.V.I.S."], ["/profile", "Your TVA card"]]],
 ];
 
-/** The end credits: where to go next, then everything else in order, then a row of stones. */
+/** The end credits: where to go next, then everything else in order. */
 export function SiteFooter({ next }: { next: { href: string; label: string; line: string } }) {
   return (
     <footer className={s.footer}>
@@ -30,7 +30,6 @@ export function SiteFooter({ next }: { next: { href: string; label: string; line
           <div className={s.cast}><h2>Starring</h2><ul>{roster.map((h) => <li key={h.id}><Link href={"href" in h ? h.href : `/stories/heroes/${h.id}`}>{h.name}</Link></li>)}</ul></div>
         </nav>
       </div>
-      <div className={s.seats} aria-hidden="true" />
     </footer>
   );
 }

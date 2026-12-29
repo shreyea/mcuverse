@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Old address, from when marathons had their own page.
+  redirects: async () => [{ source: "/box-office", destination: "/jarvis", permanent: true }],
   cacheComponents: true,
   partialPrefetching: true,
 };

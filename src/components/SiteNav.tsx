@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useRef, useState, type CSSProperties } from "react";
 import { Brand } from "@/components/Brand";
 import { FilmGlyph } from "@/components/FilmGlyph";
-import { callAuntie, useAuntieAway } from "@/components/host/Host";
+import { callClock, useClockAway } from "@/components/host/Host";
 import { heroLook } from "@/components/profile/heroLook";
 import { roster } from "@/lib/characters";
 import s from "./frame.module.css";
@@ -22,13 +22,12 @@ const places: { href: string; name: string; line: string; ground: string; ink: s
   { href: "/vault", name: "The vault", line: "Eleven relics, one door", ground: "#07142e", ink: "#dcebff", font: "var(--font-auction)", size: "small" },
   { href: "/mixtape", name: "The mixtape", line: "Every song that mattered", ground: "#ff7a1a", ink: "#1a1108", font: "var(--font-stereo)", size: "small" },
   { href: "/assemble", name: "Assemble", line: "Talk about it with someone", ground: "#1b1220", ink: "#ff9b8a", font: "var(--font-neon)", size: "small" },
-  { href: "/jarvis", name: "J.A.R.V.I.S.", line: "Ask him anything", ground: "#04213a", ink: "#8fe0ff", font: "var(--font-butler)", size: "small" },
-  { href: "/box-office", name: "Box office", line: "Plan a marathon", ground: "#6a2465", ink: "#ffc93d", font: "var(--font-ticket)", size: "small" },
+  { href: "/jarvis", name: "J.A.R.V.I.S.", line: "Ask him anything, or plan a marathon", ground: "#04213a", ink: "#8fe0ff", font: "var(--font-butler)", size: "small" },
   { href: "/profile", name: "Your TVA card", line: "Name, rank, films seen", ground: "#a5531c", ink: "#fbe9c8", font: "var(--font-crt)", size: "small" },
 ];
 
 export function SiteNav() {
-  const path = usePathname(), menu = useRef<HTMLDialogElement>(null), away = useAuntieAway(), [open, setOpen] = useState(false), close = () => menu.current?.close();
+  const path = usePathname(), menu = useRef<HTMLDialogElement>(null), away = useClockAway(), [open, setOpen] = useState(false), close = () => menu.current?.close();
   return (
     <header className={s.nav}>
       <a className={s.skip} href="#main">Skip to content</a>
@@ -42,7 +41,7 @@ export function SiteNav() {
         <div className={s.menuTop}><Brand /><button type="button" onClick={close}>Close</button></div>
         <ul className={s.tiles}>{places.map((p, i) => <li key={p.href} data-size={p.size} style={{ "--g": p.ground, "--i": p.ink, "--n": i } as CSSProperties}><Link href={p.href} aria-current={path === p.href ? "page" : undefined}><strong style={{ fontFamily: p.font }}>{p.name}</strong><span>{p.line}</span></Link></li>)}</ul>
         <ul className={s.faces}>{roster.map((h) => { const l = heroLook[h.id]; return <li key={h.id} style={{ "--g": l.ground, "--i": l.ink, "--glyph-accent": l.accent, "--glyph-ground": l.ground } as CSSProperties}><Link href={"href" in h ? h.href : `/stories/heroes/${h.id}`}><i><FilmGlyph slug={l.glyph} /></i>{h.name}</Link></li>; })}</ul>
-        {away && <button type="button" className={s.recall} onClick={() => { callAuntie(); close(); }}>Call Auntie Meridiem back from tea</button>}
+        {away && <button type="button" className={s.recall} onClick={() => { callClock(); close(); }}>Call Miss Time back from tea</button>}
       </dialog>
     </header>
   );

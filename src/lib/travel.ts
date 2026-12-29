@@ -22,9 +22,8 @@ const places = [
   place("/vault", "The vault", "#0f1f19", "#ffd983", "vault", "relics", "auction"),
   place("/mixtape", "The mixtape", "#16294f", "#ff9a4a", "mixtape", "songs", "music", "soundtrack", "tape"),
   place("/assemble", "Assemble", "#1b1220", "#ff6a58", "assemble", "discussion", "discuss", "chat", "shawarma", "shop"),
-  place("/box-office", "The box office", "#3a1238", "#ffc93d", "box office", "marathon", "tickets", "planner"),
   place("/profile", "Your card", "#2a0f04", "#ff9a4a", "profile", "card", "tva card", "account", "id"),
-  place("/jarvis", "J.A.R.V.I.S.", "#04182b", "#5fd3ff", "jarvis", "full display"),
+  place("/jarvis", "J.A.R.V.I.S.", "#04182b", "#5fd3ff", "jarvis", "full display", "marathon", "planner"),
 ];
 const heroStops = roster.map((h) => ({ stop: { href: "href" in h && h.href ? h.href : `/stories/heroes/${h.id}`, name: h.name, effect: effects[h.id] ?? ("warp" as Effect), from: tint[h.id]?.[0] ?? "#04182b", to: tint[h.id]?.[1] ?? "#5fd3ff" }, words: nicknames[h.id] ?? [] }));
 const tidy = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’.*]/g, "").replace(/[^a-z0-9]+/g, " ").trim();

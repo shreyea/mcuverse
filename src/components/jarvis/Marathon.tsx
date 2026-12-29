@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { calendar, length, schedule, type Plan } from "@/lib/marathon";
 import s from "./jarvis.module.css";
 
@@ -15,7 +14,7 @@ export function Marathon({ plan }: { plan: Plan }) {
     <div className={s.plan}>
       <ol>{first.map((d) => <li key={+d.date}><time dateTime={d.date.toLocaleDateString("en-CA")}>{d.date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</time><span>{d.films.map((f) => f.title).join(", then ")}</span><em>{length(d.minutes)}</em></li>)}</ol>
       {rest > 0 && <p>And {rest} more {rest === 1 ? "day" : "days"} after that.</p>}
-      <button type="button" className={s.go} onClick={save}>Save to my calendar</button> <Link href="/box-office" className={s.more}>Change it at the box office</Link>
+      <button type="button" className={s.go} onClick={save}>Save to my calendar</button>
     </div>
   );
 }

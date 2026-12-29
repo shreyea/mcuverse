@@ -10,9 +10,7 @@ import { heroLook } from "@/components/profile/heroLook";
 import { SiteFooter } from "@/components/SiteFooter";
 import { KaleidoRing } from "@/components/strange/KaleidoRing";
 import { SceneCanvas } from "@/components/SceneCanvas";
-import { Supper } from "@/components/assemble/ShopFront";
-import { SuitCanvas } from "@/components/ironman/SuitCanvas";
-import { Marquee } from "@/components/boxoffice/Marquee";
+import { Supper } from "@/components/assemble/Supper";
 import { roster } from "@/lib/characters";
 import { songs } from "@/lib/songs";
 import s from "@/components/home/home.module.css";
@@ -23,7 +21,10 @@ export default function Home() {
       <main id="main" data-world="cover">
         <PatternDefs />
         <CoverTear>
-          <p className={s.statement}>Every film. Every hero. No two pages drawn the same way.</p>
+          <div className={s.statement}>
+            <p>It started with a man in a cave and <em>a box of scraps.</em></p>
+            <p className={s.why}>Then came the midnight showings, the friend who shushed you, the cinema that lost its mind when a hammer flew into the wrong hand. This archive is for whoever still feels that. Every film retold as a comic, every hero in a world of their own, and a table where somebody is always up for one more theory.</p>
+          </div>
         </CoverTear>
         <Butler />
         <Start />
@@ -43,8 +44,10 @@ export default function Home() {
           <h2 id="heroes">Then pick a hero</h2>
           <div className={s.panels}>
             <Link href="/heroes/iron-man" className={`${s.panel} ${s.iron}`}>
-              <SuitCanvas mode="bust" className={s.bust} label="Iron Man's armour from the chest up" />
-              <div className={s.caption}><h3>Iron Man</h3><p>Scroll until it suits up. Stay for the snap.</p></div>
+              {/* eslint-disable @next/next/no-img-element -- drawn at the size they are shown */}
+              <span className={s.bust}><img src="/ink/iron-man.webp" alt="" loading="lazy" /><img src="/ink/iron-hand.webp" alt="" loading="lazy" /></span>
+              {/* eslint-enable @next/next/no-img-element */}
+              <div className={s.caption}><h3>Iron Man</h3><p>Stand in front of a repulsor. Stay for the snap.</p></div>
             </Link>
             <Link href="/heroes/doctor-strange" className={`${s.panel} ${s.strange}`}>
               <KaleidoRing kind="city" className={s.k1} /><KaleidoRing kind="seal" className={s.k2} />
@@ -93,7 +96,7 @@ export default function Home() {
             <Link href="/assemble" className={`${s.panel} ${s.assemble}`}>
               <strong className={s.neon} aria-hidden="true">Assemble</strong>
               <div className={s.supper} aria-hidden="true">{roster.slice(0, 6).map((h, i) => <span key={h.id}><i style={{ color: heroLook[h.id].ink, background: heroLook[h.id].ground, "--glyph-accent": heroLook[h.id].accent, "--glyph-ground": heroLook[h.id].ground } as CSSProperties}><FilmGlyph slug={heroLook[h.id].glyph} /></i><Supper kind={i} eaten={i === 2} /></span>)}</div>
-              <div className={s.caption}><h3>Assemble</h3><p>Pull up a chair. A booth for every film, with theories, votes and rewatch nights.</p></div>
+              <div className={s.caption}><h3>Assemble</h3><p>Live chat rooms for every film. Join the big table, or meet one other fan.</p></div>
             </Link>
             <Link href="/mixtape" className={`${s.panel} ${s.mixtape}`}>
               <SceneCanvas scene="tape" mode="card" pick="guardians" className={s.cassette} label="A cassette with its reels turning" fallback={<FilmGlyph slug="guardians" />} />
@@ -107,8 +110,6 @@ export default function Home() {
             </Link>
           </div>
         </section>
-
-        <Marquee />
 
       </main>
       <SiteFooter next={{ href: "/stories", label: "The newsstand", line: "Not sure? Start with a story" }} />

@@ -3,7 +3,7 @@ import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type React
 import { useReducedMotion } from "@/lib/motion";
 import s from "./host.module.css";
 
-/** Auntie Meridiem, who runs this place: an original character in the bendy style of 1930s cartoons. Her hands tell the real time. */
+/** Miss Time, who runs this place: an original character in the bendy style of 1930s cartoons. Her hands tell the real time. */
 export type Face = "happy" | "wink" | "wow" | "think" | "proud" | "oops" | "asleep" | "stern" | "laugh" | "love" | "dizzy" | "sly";
 type Hand = "open" | "point" | "thumb" | "fist";
 /** One arm: elbow, hand, how far the glove turns, and what it is doing. */

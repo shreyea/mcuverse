@@ -52,7 +52,7 @@
   .talk { padding: 10px var(--gutter) 10px; } .talk h1 { font-size: 31px; } .talk h1::after { margin: 8px 0 0; } .log { margin-top: 0; } .aloud { margin-top: 0; } .aloud button { font-size: 16px; }
   .plan li { grid-template-columns: 6em minmax(0, 1fr); } .plan em { grid-column: 2; margin-top: -10px; } .more { margin-left: 0; }
   .openers { gap: 6px; margin-bottom: 2px; } .openers button { min-height: 44px; padding: 6px 14px 6px 10px; font-size: 15px; line-height: 1.2; } .openers li:nth-child(n + 5) { display: none; }
-  /* Room for Auntie, who stands in this corner. */
+  /* Room for Miss Time, who stands in this corner. */
   .ask, .aloud { margin-right: 74px; }
 }
 @media (prefers-reduced-motion: reduce) { .topic, .reply, .wait { animation: none; } .aloud i::after, .edge, .talk::before, .room::before { transition: none; } }

@@ -47,7 +47,11 @@ def ink(path, prop):
     res = Image.fromarray(np.dstack([np.clip(out, 0, 255), alpha * 255.]).astype(np.uint8), "RGBA"); f = .8 if prop else .875; res = res.resize((round(W * f), round(H * f)), Image.LANCZOS)
     return res, ([x0 * f, y0 * f] if prop else [0, 0]), f
 
-if sys.argv[1] == "flat":
+if sys.argv[1] == "logos":
+    # python press.py logos PNG_DIR PUBLIC_DIR : square emblems, small enough to use as icons
+    for f in sorted(glob.glob(sys.argv[2] + "/*.png")):
+        m = ink(f, True)[0]; n = max(m.size) + 8; c = Image.new("RGBA", (n, n)); c.alpha_composite(m, ((n - m.width) // 2, (n - m.height) // 2)); c.resize((288, 288), Image.LANCZOS).save(f"{sys.argv[3]}/logo-{os.path.basename(f)[:-4]}.webp", quality=86, method=5)
+elif sys.argv[1] == "flat":
     src, dst, want = sys.argv[2], sys.argv[3], sys.argv[4:]; os.makedirs(dst, exist_ok=True)
     for f in sorted(glob.glob(src + "/*.png")):
         k = os.path.basename(f)[:-4]
@@ -63,7 +67,9 @@ else:
     for f in glob.glob(flat + "/../sets/*.set"):
         to = f"{pub}/{os.path.basename(f)[:-4]}.webp"
         if not os.path.exists(to) or os.path.getmtime(to) < os.path.getmtime(f):
-            tall = f.endswith("-c.set"); Image.frombytes("RGBA", (1680, 1260) if tall else (2100, 788), open(f, "rb").read()).convert("RGB").resize((1260, 945) if tall else (1500, 563), Image.LANCZOS).save(to, quality=80, method=4)
+            tall = f.endswith("-c.set")
+            if f.endswith("-d.set"): Image.frombytes("RGBA", (2400, 1260), open(f, "rb").read()).convert("RGB").resize((1920, 1008), Image.LANCZOS).save(to, quality=78, method=4); continue
+            Image.frombytes("RGBA", (1680, 1260) if tall else (2100, 788), open(f, "rb").read()).convert("RGB").resize((1260, 945) if tall else (1500, 563), Image.LANCZOS).save(to, quality=80, method=4)
     for f in sorted(glob.glob(flat + "/prop-*.json")):
         k = os.path.basename(f)[:-5]; m = json.load(open(f)); all[k] = m; open(f"{pub}/{k}.webp", "wb").write(open(f"{flat}/{k}.webp", "rb").read())
     # Sculpted objects replace their flat versions, and six people make a crowd.

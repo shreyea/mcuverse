@@ -31,12 +31,12 @@ const here: [string, Face, string][] = [
   ["/vault", "stern", "Look with your eyes, dear, not with your hands."],
   ["/jarvis", "proud", "Very clever, that one. Never on time to tea."],
   ["/profile", "proud", "Your card. Do put your name on it."],
-  ["/", "happy", "Welcome in. I’m Auntie Meridiem, and I keep this place on time."],
+  ["/", "happy", "Welcome in. I’m Miss Time, and I keep this place on time."],
 ];
 const antics: Face[] = ["wink", "think", "laugh", "sly", "proud", "love"], told: Face[] = ["laugh", "wow", "sly", "wink", "proud"];
 const away = createStore<boolean>("splash-page:auntie-away", false, (raw) => raw === true);
 
-/** Auntie waits in the corner of every page: a word about where you are, a fact, the quiz, and the spoiler switch. */
+/** Miss Time waits in the corner of every page: a word about where you are, a fact, the quiz, and the spoiler switch. */
 export function Host() {
   const path = usePathname(), [open, setOpen] = useState(false), [fact, setFact] = useState(-1), box = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null);
   const { shield } = useProfile(), safe = useSafe(), fan = useFan(), gone = away.use(), still = useReducedMotion(), [mood, setMood] = useState<Face>("happy"), [was, setWas] = useState(path), play = usePlay(button, box, still);
@@ -57,10 +57,10 @@ export function Host() {
   }, [still, open, gone]);
   const [, face, line] = here.find(([p]) => (p === "/" ? path === "/" : path.startsWith(p))) ?? here[here.length - 1];
   const tell = () => { const ok = facts.map((f, i) => (safe(f.spoils) && i !== fact ? i : -1)).filter((i) => i >= 0); setFact(ok[Math.floor(Math.random() * ok.length)] ?? -1); };
-  if (gone || path === "/quiz" || path === "/box-office") return null;
+  if (gone || path === "/quiz") return null;
   return (
-    <div ref={box} className={s.host} data-open={open || undefined}>
-      {open && <div className={s.panel} role="dialog" aria-label="Auntie Meridiem">
+    <div ref={box} className={s.host} data-companion data-open={open || undefined}>
+      {open && <div className={s.panel} role="dialog" aria-label="Miss Time">
         <p className={s.says} aria-live="polite">{fact >= 0 ? facts[fact].text : line}</p>
         <div className={s.row}><button type="button" onClick={tell}>{fact >= 0 ? "Another one" : "Tell me something"}</button><Link href="/quiz">{fan.best >= 0 ? "Quiz me again" : "Test me"}</Link></div>
         {path.startsWith("/heroes/") && <Link className={s.life} href={`/stories${path}`}>Read this hero’s whole story</Link>}
@@ -70,9 +70,9 @@ export function Host() {
         {play.moved && <button type="button" className={s.shoo} onClick={play.home}>Back to your corner</button>}
         <button type="button" className={s.shoo} onClick={() => away.update(() => true)}>Send her off for tea</button>
       </div>}
-      <button ref={button} type="button" className={s.dock} aria-expanded={open} aria-label={open ? "Close Auntie Meridiem" : "Ask Auntie Meridiem, the clock"} title={open ? undefined : "Click to talk, drag to pick her up"} {...play.on} onClick={() => { if (play.thrown()) return; if (!open && innerWidth < 700) play.home(); setOpen(!open); }}><Clock face={play.face ? play.face : open ? (fact >= 0 ? told[fact % told.length] : face) : mood} /></button>
+      <button ref={button} type="button" className={s.dock} aria-expanded={open} aria-label={open ? "Close Miss Time" : "Ask Miss Time, the clock"} title={open ? undefined : "Click to talk, drag to pick her up"} {...play.on} onClick={() => { if (play.thrown()) return; if (!open && innerWidth < 700) play.home(); setOpen(!open); }}><Clock face={play.face ? play.face : open ? (fact >= 0 ? told[fact % told.length] : face) : mood} /></button>
     </div>
   );
 }
-export const useAuntieAway = away.use;
-export const callAuntie = () => away.update(() => false);
+export const useClockAway = away.use;
+export const callClock = () => away.update(() => false);

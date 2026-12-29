@@ -4,7 +4,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { CoverArt } from "./CoverArt";
-import { roster } from "@/lib/characters";
 import { site } from "@/lib/site";
 import s from "./cover.module.css";
 
@@ -25,8 +24,6 @@ const edge = (shift: number, rough: number, seed: number) =>
 const left = (line: string[]) => `polygon(0% 0%, ${line.join(", ")}, 0% 100%)`;
 const right = (line: string[]) => `polygon(100% 0%, ${line.join(", ")}, 100% 100%)`;
 
-const open = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][roster.filter((h) => "href" in h).length];
-
 const halves = [
   { id: "l", art: left(edge(0.12, 0, 0)), paper: left(edge(1.3, 1.1, 5)) },
   { id: "r", art: right(edge(0, 0, 0)), paper: right(edge(-1.1, 1.3, 9)) },
@@ -37,8 +34,8 @@ function Cover({ copy }: { copy: boolean }) {
     <div className={s.cover} aria-hidden={copy || undefined}>
       <CoverArt className={s.art} />
       {copy ? <p className={s.masthead}><span>{site.words[0]}</span> <span>{site.words[1]}</span></p> : <h1 className={s.masthead}><span>{site.words[0]}</span> <span>{site.words[1]}</span></h1>}
-      <p className={s.lineLeft}><strong>All 39 films, in order.</strong> Your order or theirs.</p>
-      <p className={s.lineRight}><strong>Every hero gets a world.</strong> {open} are open now.</p>
+      <p className={s.lineLeft}><strong>You never leave before the credits do.</strong> Neither do we. Take a seat.</p>
+      <p className={s.lineRight}><strong>Pick a side. Bring a friend.</strong> Read it, rank it, then argue about it all night.</p>
       <div className={s.print} />
       <p className={s.hint}>Scroll to tear it open</p>
     </div>

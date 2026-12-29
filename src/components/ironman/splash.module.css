@@ -1,0 +1,30 @@
+.splash { position: relative; height: 260vh; background: #120f2b; --mx: 0; --my: 0; }
+/* The artwork is one 1440 x 1000 sheet, --w wide. Everything that glows is placed on it in per cent. */
+.stage { --w: max(84vw, 118svh); position: sticky; top: 0; height: 100svh; min-height: 540px; overflow: hidden; background: #120f2b; color: #fff; }
+.city { position: absolute; inset: -3%; background: linear-gradient(#120f2b00 40%, #120f2bcc), radial-gradient(ellipse 60% 60% at 70% 62%, #1b6fae66, #0000), url(/ink/place-night-d.webp) 50% 40%/cover; }
+.rays { position: absolute; left: 73%; top: 66%; width: 260vmax; height: 260vmax; margin: -130vmax; opacity: 0; background: repeating-conic-gradient(#bff4ff2e 0 4deg, #0000 4deg 11deg); mask: radial-gradient(circle, #000 0, #0000 46%); }
+.title { position: absolute; left: 0; right: 0; top: clamp(84px, 12svh, 124px); display: flex; justify-content: center; gap: .16em; font: 900 min(23vw, 48svh)/.76 var(--font-industrial); letter-spacing: -.015em; text-transform: uppercase; color: #ffd21f; -webkit-text-stroke: .085em #110b14; paint-order: stroke fill; text-shadow: .035em .045em 0 #c4161f, .05em .065em 0 #110b14; }
+.art { position: absolute; left: 50%; top: clamp(160px, 26.500svh, 270px); width: var(--w); aspect-ratio: 1440 / 1000; translate: -50.500% 0; }
+.man, .hand { position: absolute; inset: 0; transform-origin: 40% 40%; } .hand { transform-origin: 77.400% 53.300%; } .art img { display: block; width: 100%; height: auto; }
+.lean { position: absolute; inset: 0; transition: translate .4s cubic-bezier(.2, .8, .2, 1); translate: calc(var(--mx) * -14px) calc(var(--my) * -9px); } .hand .lean { translate: calc(var(--mx) * -44px) calc(var(--my) * -28px); }
+.art i { position: absolute; border-radius: 50%; pointer-events: none; }
+.eye { left: 32.600%; top: 27.700%; width: 11%; aspect-ratio: 1.500; margin: -3.650% -5.500%; background: radial-gradient(closest-side, #dffbffd0, #58d8ff66 45%, #0000); mix-blend-mode: screen; } .eye2 { left: 42.500%; }
+.core { left: 39.800%; top: 68.800%; width: 20%; aspect-ratio: 1; margin: -10%; background: radial-gradient(closest-side, #dffbffcc, #58d8ff55 45%, #0000); mix-blend-mode: screen; }
+.palm { left: 77.400%; top: 53.300%; width: 26%; aspect-ratio: 1; margin: -13%; background: radial-gradient(closest-side, #ffffffe6 0 22%, #8ce9ff80 44%, #0000); mix-blend-mode: screen; }
+/* Building power: a hot core with printed dots around it. */
+.charge { left: 77.400%; top: 53.300%; width: 62%; aspect-ratio: 1; margin: -31%; opacity: 0; background: radial-gradient(closest-side, #fff 0 24%, #c9f6ff 34%, #6fe0ff99 52%, #0000), radial-gradient(#d6f8ff 34%, #0000 38%) 0 0/14px 14px; mask: radial-gradient(closest-side, #000 46%, #0000); }
+.ring { left: 77.400%; top: 53.300%; width: 16%; aspect-ratio: 1; margin: -8%; border: 1.200vw solid #fff; box-shadow: 0 0 0 .4vw #110b14, inset 0 0 0 .4vw #110b14; opacity: 0; }
+.words { position: absolute; left: var(--gutter); bottom: clamp(20px, 4.500svh, 44px); max-width: 340px; padding: 12px 18px 14px; background: #fff7dc; color: #110b14; border: 5px solid #110b14; box-shadow: 8px 9px 0 #110b14; font: 600 19px/1.35 var(--font-ui); rotate: -1.200deg; }
+.blast { position: absolute; left: 73%; top: 66%; } .blast i { position: absolute; width: 300vmax; height: 300vmax; left: -150vmax; top: -150vmax; border-radius: 50%; background: radial-gradient(circle, #fff 0 60%, #c9f6ff 66%, #5fdcff 69%, #110b14 69.500% 70%, #0000 70.200%); transform: scale(0); }
+.after { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 var(--gutter); text-align: center; color: #110b14; font: 900 clamp(48px, 9.500vw, 156px)/.88 var(--font-industrial); text-transform: uppercase; opacity: 0; } .after em { font-style: normal; color: #c4161f; }
+/* He wakes up as the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .art img { animation: wake 1.500s steps(5) both; } .eye, .core, .palm { animation: lit 1.500s both, hum 2.600s 1.500s ease-in-out infinite alternate; } .core { animation-delay: -.2s, 1.300s; } .palm { animation-delay: .5s, 2s; }
+  .title span { animation: slam .5s .15s cubic-bezier(.2, 1.4, .4, 1) both; } .title span + span { animation-delay: .32s; }
+  @keyframes wake { from { filter: brightness(.16) saturate(.4); } 60% { filter: brightness(.3) saturate(.6); } } @keyframes lit { 0%, 34% { opacity: 0; } 40% { opacity: 1; } 46% { opacity: .1; } 58%, to { opacity: 1; } } @keyframes hum { to { opacity: .55; } } @keyframes slam { from { opacity: 0; scale: 1.7; } }
+}
+@media (max-width: 760px) {
+  .stage { --w: max(185vw, 92svh); } .title { flex-direction: column; align-items: center; gap: .06em; top: 78px; font-size: min(35vw, 21svh); } .art { top: 31svh; translate: -41% 0; }
+  .hand { translate: -21% 17%; } .rays, .blast { left: 66%; top: 72%; } .words { left: 14px; right: 84px; bottom: 14px; max-width: none; font-size: 17px; padding: 10px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .splash { height: auto; } .stage { position: relative; } .lean { transition: none; translate: none !important; } .after { display: none; } }
